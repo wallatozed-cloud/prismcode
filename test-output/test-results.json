@@ -1,0 +1,40 @@
+{
+  "build": "prismcode-standalone.html",
+  "layers": {
+    "node_codec": {
+      "status": "PASS",
+      "detail": "RS 0/1/8/16 injected errors, grid round trips 6 combos, homography, framing"
+    },
+    "browser_hooks": {
+      "status": "PASS",
+      "detail": "text encode/decode, file payload encode/decode, 4/8-color, 161x161"
+    },
+    "real_ui": {
+      "status": "PASS",
+      "gen": "Ready. Download the PNG and send it to your recipient.",
+      "decode": "Decrypted successfully.",
+      "result": "UI test on final build \u2014 works end to end"
+    },
+    "robustness": {
+      "damage": {
+        "ok": true,
+        "corr": 2
+      },
+      "affine_shear": {
+        "ok": true,
+        "corr": 0
+      },
+      "wrong_password": {
+        "rejected": true
+      },
+      "rotation_90_180_270": {
+        "ok": true
+      }
+    }
+  },
+  "artifacts": {
+    "sample-text.png": "barcode encoding a text message (password test-pass-123)",
+    "sample-file.png": "8-color barcode encoding notes.txt (password file-pass-456)",
+    "sample-damaged.png": "text barcode with 25 painted cells; still decodes"
+  }
+}
