@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PrismCode — Private Plates</title>
+<title>plugNplay code — Private Plates</title>
 <style>
   :root {
     --obsidian: #0b0c0d;
@@ -124,7 +124,7 @@
     <div class="brand">
       <div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div>
-        <h1>PrismCode</h1>
+        <h1>plugNplay code</h1>
         <div class="tag">A private plate for messages, photographs, and files.</div>
       </div>
     </div>
@@ -1123,7 +1123,7 @@
     var id = ctx.getImageData(0, 0, w, h);
     if (log) log('Locating finder markers...');
     var finders = C.detectFinders(id.data, w, h);
-    if (finders.length < 3) throw new Error('No PrismCode found. Show the full barcode with all three corner markers and the lime marker in frame.');
+    if (finders.length < 3) throw new Error('No plugNplay code found. Show the full barcode with all three corner markers and the lime marker in frame.');
     var ordered = orderedFinders(id.data, w, h, finders);
     if (!ordered) throw new Error('Could not identify barcode corners.');
     if (ordered.classified) {
@@ -1257,7 +1257,7 @@
   async function doDecode() {
     try {
       var f = $('decodeFile').files[0];
-      if (!f) throw new Error('Choose or photograph a PrismCode image first.');
+      if (!f) throw new Error('Choose or photograph a plugNplay code image first.');
       $('resultWrap').hidden = true;
       status('Reading barcode...', 'working');
       var out = await decodeImage(f, $('decodePassword').value, function (m) { status(m, 'working'); });
