@@ -33,12 +33,7 @@
 
   header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 30px; }
   .brand { display: flex; align-items: center; gap: 16px; }
-  .mark { width: 42px; height: 42px; border: 1px solid var(--gold-dim); padding: 4px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px; flex: none; }
-  .mark i { display: block; }
-  .mark i:nth-child(1) { background: #0e8ea3; }
-  .mark i:nth-child(2) { background: #a8005c; }
-  .mark i:nth-child(3) { background: #c29500; }
-  .mark i:nth-child(4) { background: #2e8b5b; }
+  .brand-logo { width: 42px; height: 42px; border-radius: 4px; object-fit: cover; flex: none; }
   h1 { font-family: var(--serif); font-size: 23px; font-weight: 500; letter-spacing: .22em; margin: 0; text-transform: uppercase; }
   .tag { font-family: var(--serif); font-style: italic; color: var(--muted); font-size: 14px; margin-top: 4px; }
   .offline { font-family: var(--mono); font-size: 10px; letter-spacing: .18em; color: var(--gold); border: 1px solid var(--gold-dim); padding: 9px 13px; white-space: nowrap; text-transform: uppercase; }
@@ -122,7 +117,7 @@
 <div class="shell">
   <header>
     <div class="brand">
-      <div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <img src="plugnplay-icon.png" alt="plugNplay code" class="brand-logo" />
       <div>
         <h1>plugNplay code</h1>
         <div class="tag">A private plate for messages, photographs, and files.</div>
