@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>plugNplay code — Private Plates</title>
+<meta name="description" content="A private plate for messages, photographs, and files. Encrypt, encode, scan, decrypt.">
+<meta name="theme-color" content="#d4a843">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="plugnplay-icon.png" sizes="any">
+<link rel="apple-touch-icon" href="plugnplay-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="plugNplay code">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -2171,6 +2179,13 @@
     });
 
     autoGrow($('message')); updateCapacity();
+
+    // Register service worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js')
+        .then(function (reg) { console.log('SW registered:', reg.scope); })
+        .catch(function (err) { console.log('SW registration failed:', err); });
+    }
   }
 
   // Expose API

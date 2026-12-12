@@ -1,0 +1,43 @@
+{
+  "name": "plugNplay code",
+  "short_name": "plugNplay",
+  "description": "A private plate for messages, photographs, and files. Encrypt, encode, scan, decrypt.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060709",
+  "theme_color": "#d4a843",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "plugnplay-icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "plugnplay-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["utilities", "productivity", "security"],
+  "shortcuts": [
+    {
+      "name": "Encode",
+      "short_name": "Encode",
+      "description": "Create an encrypted plate",
+      "url": "/?tab=encode",
+      "icons": [{ "src": "plugnplay-icon.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Decode",
+      "short_name": "Decode",
+      "description": "Decode an encrypted plate",
+      "url": "/?tab=decode",
+      "icons": [{ "src": "plugnplay-icon.png", "sizes": "192x192" }]
+    }
+  ],
+  "prefer_related_applications": false
+}
