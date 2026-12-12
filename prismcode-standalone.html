@@ -2,7 +2,7 @@
 :root{
   /* The void — deep, warm, alive */
   --void:#040306;--void-elevated:#0c0a0f;--surface:#141118;--surface-elevated:#1c1820;--surface-hover:#24202a;
-  --border:#3a3442;--border-soft:#2a2632;--border-focus:#e8c85c;--border-glow:#e8c85c;
+  --border:#3a3442;--border-soft:#2a2632;--border-focus:#e8c85c;--border-glow:#e8c843;
 
   /* Ink — warm, human, breathing */
   --ink:#fdfaf6;--ink-soft:#e8e0d8;--ink-muted:#b8b0a8;--ink-disabled:#787068;
@@ -219,129 +219,717 @@ select{appearance:none;padding-right:56px;background-image:linear-gradient(45deg
 
 /* File drop zone — portal */
 .drop{position:relative;border:2px dashed var(--gold-600);background:var(--grad-gold-soft);padding:64px 32px;text-align:center;color:var(--ink);font-family:var(--font-display);font-style:italic;font-size:clamp(1.1rem,2.5vw,1.4rem);border-radius:var(--radius-lg);cursor:pointer;transition:all var(--dur-base) var(--ease-out);overflow:hidden;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;touch-action:manipulation;}
-.drop::before{content:"";position:absolute;inset:0;background:var(--grad-gold);opacity:0;transition:opacity var(--dur-base);}
+.drop::before{content:"";position:absolute;inset:0;background:var(--grad-gold);opacity:0;transition:opacity var(--dur-base).}
 .drop::after{content:"";position:absolute;inset:-2px;border-radius:calc(var(--radius-lg) + 2px);background:var(--grad-gold);opacity:0;filter:blur(20px);transition:opacity var(--dur-slow);z-index:-1;}
-.drop:hover,.drop.drag-over{border-color:var(--gold-400);background:rgba(236,192,58,0.12);transform:scale(1.015);}
-.drop:hover::before,.drop.drag-over::before{opacity:0.05;}
-.drop:hover::after,.drop.drag-over::after{opacity:0.6;}
-.drop:focus-within{border-color:var(--gold-400);box-shadow:0 0 0 5px rgba(236,192,58,0.3);}
-.drop input{display:none;}
-.drop-icon{width:56px;height:56px;opacity:0.5;stroke:currentColor;flex-shrink:0;animation:float-gentle 4s ease-in-out infinite;}
-.drop-text{font-family:var(--font-display);font-style:italic;font-size:clamp(1.1rem,2.2vw,1.35rem);line-height:1.5;color:var(--ink-soft);max-width:90%;}
-.drop-hint{font-family:var(--font-mono);font-size:0.65rem;color:var(--gold-600);text-transform:uppercase;letter-spacing:0.08em;animation:fade-in 1s var(--ease-out) 0.5s both;}
-.drop.drag-over{border-color:var(--gold-400);background:rgba(236,192,58,0.18);transform:scale(1.02);box-shadow:0 0 40px rgba(236,192,58,0.3);}
+.drop:hover,.drop.drag-over{border-color:var(--gold-400);background:rgba(236,192,58,0.12);transform:scale(1.015).}
+.drop:hover::before,.drop.drag-over::before{opacity:0.05.}
+.drop:hover::after,.drop.drag-over::after{opacity:0.6.}
+.drop:focus-within{border-color:var(--gold-400);box-shadow:0 0 0 5px rgba(236,192,58,0.3).}
+.drop input{display:none.}
+.drop-icon{width:56px;height:56px;opacity:0.5;stroke:currentColor;flex-shrink:0;animation:float-gentle 4s ease-in-out infinite.}
+.drop-text{font-family:var(--font-display);font-style:italic;font-size:clamp(1.1rem,2.2vw,1.35rem);line-height:1.5;color:var(--ink-soft);max-width:90%.}
+.drop-hint{font-family:var(--font-mono);font-size:0.65rem;color:var(--gold-600);text-transform:uppercase;letter-spacing:0.08em;animation:fade-in 1s var(--ease-out) 0.5s both.}
+.drop.drag-over{border-color:var(--gold-400);background:rgba(236,192,58,0.18);transform:scale(1.02);box-shadow:0 0 40px rgba(236,192,58,0.3).}
 
-.file-info{font-family:var(--font-mono);font-size:0.65rem;color:var(--gold-500);margin-top:16px;word-break:break-all;letter-spacing:0.04em;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:rgba(236,192,58,0.08);border:1px solid var(--gold-600);border-radius:var(--radius-md);animation:slide-up-reveal 0.4s var(--ease-spring) both;}
+.file-info{font-family:var(--font-mono);font-size:0.65rem;color:var(--gold-500);margin-top:16px;word-break:break-all;letter-spacing:0.04em;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:rgba(236,192,58,0.08);border:1px solid var(--gold-600);border-radius:var(--radius-md);animation:slide-up-reveal 0.4s var(--ease-spring) both.}
 
 /* Capacity meter — breathing */
-.meter{height:8px;background:var(--border-soft);border-radius:var(--radius-full);margin:20px 0 14px;overflow:hidden;position:relative;}
-.meter span{display:block;height:100%;background:var(--grad-gold);border-radius:var(--radius-full);width:0%;transition:width 800ms cubic-bezier(0.16,1,0.3,1),background var(--dur-base);box-shadow:0 0 16px rgba(236,192,58,0.5),inset 0 -1px 4px rgba(0,0,0,0.2);position:relative;}
-.meter span::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(255,255,255,0.3) 0%,transparent 50%,rgba(0,0,0,0.1) 100%);border-radius:inherit;}
-.meter span.over{background:linear-gradient(90deg,var(--ruby),#c01a3a);box-shadow:0 0 16px rgba(240,58,90,0.5),inset 0 -1px 4px rgba(0,0,0,0.2);}
-.captext{font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.06em;color:var(--ink-muted);display:flex;justify-content:space-between;gap:16px;}
+.meter{height:8px;background:var(--border-soft);border-radius:var(--radius-full);margin:20px 0 14px;overflow:hidden;position:relative.}
+.meter span{display:block;height:100%;background:var(--grad-gold);border-radius:var(--radius-full);width:0%;transition:width 800ms cubic-bezier(0.16,1,0.3,1),background var(--dur-base);box-shadow:0 0 16px rgba(236,192,58,0.5),inset 0 -1px 4px rgba(0,0,0,0.2);position:relative.}
+.meter span::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(255,255,255,0.3) 0%,transparent 50%,rgba(0,0,0,0.1) 100%);border-radius:inherit.}
+.meter span.over{background:linear-gradient(90deg,var(--ruby),#c01a3a);box-shadow:0 0 16px rgba(240,58,90,0.5),inset 0 -1px 4px rgba(0,0,0,0.2).}
+.captext{font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.06em;color:var(--ink-muted);display:flex;justify-content:space-between;gap:16px.}
 
 /* Buttons — magnetic, living */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:var(--radius-md);font-family:var(--font-mono);font-size:0.6rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;min-height:60px;padding:0 32px;transition:all var(--dur-base) var(--ease-spring);position:relative;overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
-.btn::before{content:"";position:absolute;inset:0;background:var(--grad-gold);opacity:0;transition:opacity var(--dur-fast);}
-.btn::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,0.15);border-radius:inherit;opacity:0;transition:opacity 0.3s;}
-.btn-primary{width:100%;min-height:68px;background:var(--grad-gold);color:var(--ink-on-gold);font-weight:700;font-size:0.65rem;letter-spacing:0.14em;box-shadow:0 12px 36px rgba(236,192,58,0.4),0 6px 16px rgba(0,0,0,0.3),inset 0 1px 0 rgba(255,255,255,0.2);text-shadow:0 1px 3px rgba(0,0,0,0.2);animation:gold-pulse 4s ease-in-out infinite;}
-.btn-primary:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 20px 50px rgba(236,192,58,0.5),0 10px 24px rgba(0,0,0,0.35),0 0 40px rgba(236,192,58,0.3);}
-.btn-primary:active{transform:scale(0.97);}
-.btn-primary:disabled{opacity:0.4;cursor:not-allowed;transform:none;box-shadow:var(--shadow-sm);animation:none;}
-.btn-secondary{border:1px solid var(--border);background:transparent;color:var(--ink-soft);padding:0 28px;min-height:52px;}
-.btn-secondary:hover{border-color:var(--gold-500);color:var(--gold-400);background:rgba(236,192,58,0.08);transform:translateY(-2px);}
-.btn-ghost{background:transparent;color:var(--ink-muted);padding:0 20px;min-height:48px;}
-.btn-ghost:hover{color:var(--gold-400);background:rgba(236,192,58,0.06);}
-.btn-icon{padding:16px;min-width:64px;}
-.btn:active{transform:scale(0.96);}
-.btn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(236,192,58,0.5),0 0 0 6px var(--void);}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:var(--radius-md);font-family:var(--font-mono);font-size:0.6rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;min-height:60px;padding:0 32px;transition:all var(--dur-base) var(--ease-spring);position:relative;overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent.}
+.btn::before{content:"";position:absolute;inset:0;background:var(--grad-gold);opacity:0;transition:opacity var(--dur-fast).}
+.btn::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,0.15);border-radius:inherit;opacity:0;transition:opacity 0.3s.}
+.btn-primary{width:100%;min-height:68px;background:var(--grad-gold);color:var(--ink-on-gold);font-weight:700;font-size:0.65rem;letter-spacing:0.14em;box-shadow:0 12px 36px rgba(236,192,58,0.4),0 6px 16px rgba(0,0,0,0.3),inset 0 1px 0 rgba(255,255,255,0.2);text-shadow:0 1px 3px rgba(0,0,0,0.2);animation:gold-pulse 4s ease-in-out infinite.}
+.btn-primary:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 20px 50px rgba(236,192,58,0.5),0 10px 24px rgba(0,0,0,0.35),0 0 40px rgba(236,192,58,0.3).}
+.btn-primary:active{transform:scale(0.97).}
+.btn-primary:disabled{opacity:0.4;cursor:not-allowed;transform:none;box-shadow:var(--shadow-sm);animation:none.}
+.btn-secondary{border:1px solid var(--border);background:transparent;color:var(--ink-soft);padding:0 28px;min-height:52px.}
+.btn-secondary:hover{border-color:var(--gold-500);color:var(--gold-400);background:rgba(236,192,58,0.08);transform:translateY(-2px).}
+.btn-ghost{background:transparent;color:var(--ink-muted);padding:0 20px;min-height:48px.}
+.btn-ghost:hover{color:var(--gold-400);background:rgba(236,192,58,0.06).}
+.btn-icon{padding:16px;min-width:64px.}
+.btn:active{transform:scale(0.96).}
+.btn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(236,192,58,0.5),0 0 0 6px var(--void).}
 
 /* Ripple on click */
-.btn-primary:active::after{animation:ripple-out 500ms var(--ease-out);}
+.btn-primary:active::after{animation:ripple-out 500ms var(--ease-out).}
 
 /* Segmented control — unified */
-.segmented{display:inline-flex;border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;background:var(--void-elevated);margin-bottom:32px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.02);}
-.segmented button{border:0;background:transparent;color:var(--ink-muted);padding:16px 28px;cursor:pointer;font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;min-height:56px;transition:all var(--dur-fast) var(--ease-out);position:relative;flex:1;touch-action:manipulation;}
-.segmented button::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--grad-gold);transform:scaleX(0);transform-origin:center;transition:transform var(--dur-magic) var(--ease-elastic);}
-.segmented button:hover{color:var(--ink-soft);background:rgba(236,192,58,0.03);}
-.segmented button.active{background:rgba(236,192,58,0.1);color:var(--gold-500);}
-.segmented button.active::after{transform:scaleX(1);}
+.segmented{display:inline-flex;border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;background:var(--void-elevated);margin-bottom:32px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.02).}
+.segmented button{border:0;background:transparent;color:var(--ink-muted);padding:16px 28px;cursor:pointer;font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;min-height:56px;transition:all var(--dur-fast) var(--ease-out);position:relative;flex:1;touch-action:manipulation.}
+.segmented button::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--grad-gold);transform:scaleX(0);transform-origin:center;transition:transform var(--dur-magic) var(--ease-elastic).}
+.segmented button:hover{color:var(--ink-soft);background:rgba(236,192,58,0.03).}
+.segmented button.active{background:rgba(236,192,58,0.1);color:var(--gold-500).}
+.segmented button.active::after{transform:scaleX(1).}
 
 /* Status — living indicator */
-.status{font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.06em;text-transform:uppercase;min-height:28px;margin-top:28px;color:var(--ink-muted);display:flex;align-items:center;gap:14px;}
-.status::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--ink-muted);flex-shrink:0;animation:heartbeat 2s ease-in-out infinite;box-shadow:0 0 10px currentColor;}
-.status.ok{color:var(--emerald);}
-.status.ok::before{background:var(--emerald);animation:heartbeat 1.5s ease-in-out infinite;box-shadow:0 0 16px var(--emerald-glow);}
-.status.err{color:var(--ruby);}
-.status.err::before{background:var(--ruby);animation:heartbeat 1s ease-in-out infinite;box-shadow:0 0 16px var(--ruby-glow);}
-.status.working{color:var(--amber);}
-.status.working::before{background:var(--amber);animation:heartbeat 0.8s ease-in-out infinite;box-shadow:0 0 16px rgba(245,166,35,0.4);}
-.detail{font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.04em;color:var(--ink-muted);margin-top:14px;line-height:1.7;}
+.status{font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.06em;text-transform:uppercase;min-height:28px;margin-top:28px;color:var(--ink-muted);display:flex;align-items:center;gap:14px.}
+.status::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--ink-muted);flex-shrink:0;animation:heartbeat 2s ease-in-out infinite;box-shadow:0 0 10px currentColor.}
+.status.ok{color:var(--emerald).}
+.status.ok::before{background:var(--emerald);animation:heartbeat 1.5s ease-in-out infinite;box-shadow:0 0 16px var(--emerald-glow).}
+.status.err{color:var(--ruby).}
+.status.err::before{background:var(--ruby);animation:heartbeat 1s ease-in-out infinite;box-shadow:0 0 16px var(--ruby-glow).}
+.status.working{color:var(--amber).}
+.status.working::before{background:var(--amber);animation:heartbeat 0.8s ease-in-out infinite;box-shadow:0 0 16px rgba(245,166,35,0.4).}
+.detail{font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.04em;color:var(--ink-muted);margin-top:14px;line-height:1.7.}
 
 /* Preview — sacred stage */
-.preview{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:480px;padding:28px;}
-.preview canvas{width:100%;max-width:100%;aspect-ratio:1/1;image-rendering:pixelated;background:#fff;border:1px solid var(--border-soft);border-radius:var(--radius-lg);box-shadow:var(--shadow-xl),0 0 80px rgba(236,192,58,0.1),inset 0 1px 0 rgba(255,255,255,0.03);transition:all var(--dur-base) var(--ease-out);}
-.preview canvas:hover{transform:scale(1.02) rotate(0.2deg);box-shadow:var(--shadow-xl),0 0 120px rgba(236,192,58,0.15),inset 0 1px 0 rgba(255,255,255,0.03);}
-.plate-caption{font-family:var(--font-display);font-style:italic;font-size:clamp(0.8rem,1.6vw,1.05rem);letter-spacing:0.16em;color:var(--gold-600);margin-top:28px;text-transform:uppercase;opacity:0.8;animation:fade-in 1s var(--ease-out) 0.5s both;}
+.preview{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:480px;padding:28px.}
+.preview canvas{width:100%;max-width:100%;aspect-ratio:1/1;image-rendering:pixelated;background:#fff;border:1px solid var(--border-soft);border-radius:var(--radius-lg);box-shadow:var(--shadow-xl),0 0 80px rgba(236,192,58,0.1),inset 0 1px 0 rgba(255,255,255,0.03);transition:all var(--dur-base) var(--ease-out).}
+.preview canvas:hover{transform:scale(1.02) rotate(0.2deg);box-shadow:var(--shadow-xl),0 0 120px rgba(236,192,58,0.15),inset 0 1px 0 rgba(255,255,255,0.03).}
+.plate-caption{font-family:var(--font-display);font-style:italic;font-size:clamp(0.8rem,1.6vw,1.05rem);letter-spacing:0.16em;color:var(--gold-600);margin-top:28px;text-transform:uppercase;opacity:0.8;animation:fade-in 1s var(--ease-out) 0.5s both.}
 .actions{display:flex;gap:16px;margin-top:32px;width:100%;max-width:100%;}
-.actions .btn{flex:1;}
+.actions .btn{flex:1.}
 @media (max-width:480px){.actions{flex-direction:column;}.actions .btn{width:100%;}}
 
 /* Empty state — poetic, waiting */
-.empty{color:var(--ink-muted);font-family:var(--font-display);font-style:italic;font-size:clamp(1.1rem,2.2vw,1.4rem);text-align:center;max-width:90%;line-height:1.6;padding:56px 28px;opacity:0.6;animation:fade-in 1.2s var(--ease-out) 0.3s both;}
+.empty{color:var(--ink-muted);font-family:var(--font-display);font-style:italic;font-size:clamp(1.1rem,2.2vw,1.4rem);text-align:center;max-width:90%;line-height:1.6;padding:56px 28px;opacity:0.6;animation:fade-in 1.2s var(--ease-out) 0.3s both.}
 
 /* Result area */
-.result{margin-top:24px;}
-.result textarea{min-height:260px;font-family:var(--font-mono);font-size:0.95rem;line-height:1.8;}
-.filecard{display:flex;align-items:center;gap:18px;background:var(--abyss-elevated);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;transition:all var(--dur-base);}
-.filecard a{color:var(--gold-400);font-family:var(--font-mono);font-size:0.8rem;text-decoration:none;word-break:break-all;transition:all var(--dur-fast);}
-.filecard a:hover{color:var(--gold-200);text-decoration:underline;transform:translateX(4px);}
+.result{margin-top:24px.}
+.result textarea{min-height:260px;font-family:var(--font-mono);font-size:0.95rem;line-height:1.8.}
+.filecard{display:flex;align-items:center;gap:18px;background:var(--abyss-elevated);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;transition:all var(--dur-base).}
+.filecard a{color:var(--gold-400);font-family:var(--font-mono);font-size:0.8rem;text-decoration:none;word-break:break-all;transition:all var(--dur-fast).}
+.filecard a:hover{color:var(--gold-200);text-decoration:underline;transform:translateX(4px).}
 
 /* Footer */
-footer{margin-top:88px;border-top:1px solid var(--border-soft);padding-top:48px;display:flex;justify-content:space-between;gap:56px;flex-wrap:wrap;color:var(--ink-muted);font-size:0.7rem;line-height:1.9;}
-footer b{color:var(--gold-400);font-weight:600;font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;}
-footer .note{max-width:680px;line-height:1.9;}
-@media (max-width:640px){footer{flex-direction:column;gap:32px;}}
+footer{margin-top:88px;border-top:1px solid var(--border-soft);padding-top:48px;display:flex;justify-content:space-between;gap:56px;flex-wrap:wrap;color:var(--ink-muted);font-size:0.7rem;line-height:1.9.}
+footer b{color:var(--gold-400);font-weight:600;font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase.}
+footer .note{max-width:680px;line-height:1.9.}
+@media (max-width:640px){footer{flex-direction:column;gap:32px.}}
 
 /* Toast container */
 .toast-container{position:fixed;bottom:max(28px,env(safe-area-inset-bottom));right:max(28px,env(safe-area-inset-right));left:max(28px,env(safe-area-inset-left));z-index:var(--z-toast);display:flex;flex-direction:column;gap:12px;pointer-events:none;max-width:100%;}
-.toast{pointer-events:auto;display:flex;align-items:center;gap:16px;padding:18px 22px;background:var(--surface-elevated);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-xl);min-width:300px;max-width:90vw;animation:slide-up-reveal 0.5s var(--ease-spring);position:relative;overflow:hidden;}
-.toast::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--grad-gold);}
-.toast.success::before{background:linear-gradient(180deg,var(--emerald),#059669);}
-.toast.error::before{background:linear-gradient(180deg,var(--ruby),#c01a3a);}
-.toast.warning::before{background:linear-gradient(180deg,var(--amber),var(--gold-500));}
-.toast-message{flex:1;font-family:var(--font-ui);font-size:0.9rem;color:var(--ink);line-height:1.5;}
-.toast-close{background:none;border:0;color:var(--ink-muted);cursor:pointer;padding:6px;opacity:0.5;transition:all var(--dur-fast);border-radius:var(--radius-xs);display:flex;align-items:center;justify-content:center;}
-.toast-close:hover{opacity:1;color:var(--ink);background:rgba(255,255,255,0.05);transform:rotate(90deg);}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:16px;padding:18px 22px;background:var(--surface-elevated);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-xl);min-width:300px;max-width:90vw;animation:slide-up-reveal 0.5s var(--ease-spring);position:relative;overflow:hidden.}
+.toast::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--grad-gold).}
+.toast.success::before{background:linear-gradient(180deg,var(--emerald),#059669).}
+.toast.error::before{background:linear-gradient(180deg,var(--ruby),#c01a3a).}
+.toast.warning::before{background:linear-gradient(180deg,var(--amber),var(--gold-500)).}
+.toast-message{flex:1;font-family:var(--font-ui);font-size:0.9rem;color:var(--ink);line-height:1.5.}
+.toast-close{background:none;border:0;color:var(--ink-muted);cursor:pointer;padding:6px;opacity:0.5;transition:all var(--dur-fast);border-radius:var(--radius-xs);display:flex;align-items:center;justify-content:center.}
+.toast-close:hover{opacity:1;color:var(--ink);background:rgba(255,255,255,0.05);transform:rotate(90deg).}
 
 /* Staggered entrance choreography */
-.animate-in{animation:slide-up-reveal var(--dur-magic) var(--ease-out) forwards;opacity:0;}
-.stagger-1{animation-delay:100ms;}.stagger-2{animation-delay:180ms;}.stagger-3{animation-delay:260ms;}.stagger-4{animation-delay:340ms;}.stagger-5{animation-delay:420ms;}.stagger-6{animation-delay:500ms;}
+.animate-in{animation:slide-up-reveal var(--dur-magic) var(--ease-out) forwards;opacity:0.}
+.stagger-1{animation-delay:100ms;}.stagger-2{animation-delay:180ms;}.stagger-3{animation-delay:260ms;}.stagger-4{animation-delay:340ms;}.stagger-5{animation-delay:420ms;}.stagger-6{animation-delay:500ms.}
 
-.card,.preview{opacity:0;transform:translateY(30px) scale(0.98);}
-.page.active .card,.page.active .preview{animation:slide-up-reveal var(--dur-magic) var(--ease-out) forwards;}
-.page.active .stagger-1{animation-delay:120ms;}.page.active .stagger-2{animation-delay:200ms;}.page.active .stagger-3{animation-delay:280ms;}.page.active .stagger-4{animation-delay:360ms;}.page.active .stagger-5{animation-delay:440ms;}.page.active .stagger-6{animation-delay:520ms;}
+.card,.preview{opacity:0;transform:translateY(30px) scale(0.98).}
+.page.active .card,.page.active .preview{animation:slide-up-reveal var(--dur-magic) var(--ease-out) forwards.}
+.page.active .stagger-1{animation-delay:120ms;}.page.active .stagger-2{animation-delay:200ms;}.page.active .stagger-3{animation-delay:280ms;}.page.active .stagger-4{animation-delay:360ms;}.page.active .stagger-5{animation-delay:440ms;}.page.active .stagger-6{animation-delay:520ms.}
 
 /* Mobile refinements — thumb zone, safe areas */
 @media (max-width:640px){
-  body{padding:env(safe-area-inset-top) 16px max(48px,env(safe-area-inset-bottom)) 16px;}
-  .shell{padding-top:max(40px,env(safe-area-inset-top));}
-  header{gap:24px;margin-bottom:44px;padding-bottom:24px;}
-  .card{padding:32px;}.card::before{left:24px;right:24px;}
+  body{padding:env(safe-area-inset-top) 16px max(48px,env(safe-area-inset-bottom)) 16px.}
+  .shell{padding-top:max(40px,env(safe-area-inset-top)).}
+  header{gap:24px;margin-bottom:44px;padding-bottom:24px.}
+  .card{padding:32px;}.card::before{left:24px;right:24px.}
   .actions{flex-direction:column;}.actions .btn{width:100%;}
   .pwrow{flex-direction:column;}.pwrow .btn{min-width:auto;width:100%;}
-  footer{flex-direction:column;gap:32px;}
-  .toast-container{left:16px;right:16px;bottom:max(20px,env(safe-area-inset-bottom));}
-  .toast{min-width:0;max-width:none;}
+  footer{flex-direction:column;gap:32px.}
+  .toast-container{left:16px;right:16px;bottom:max(20px,env(safe-area-inset-bottom)).}
+  .toast{min-width:0;max-width:none.}
 }
 
 /* Drag states — celebration */
-.drop.drag-over{border-color:var(--gold-400);background:rgba(236,192,58,0.2);transform:scale(1.025);box-shadow:0 0 50px rgba(236,192,58,0.35);}
-.drop.drag-over::before{opacity:0.1;}
-.drop.drag-over::after{opacity:0.8;}
-.drag-over{cursor:copy;}
+.drop.drag-over{border-color:var(--gold-400);background:rgba(236,192,58,0.2);transform:scale(1.025);box-shadow:0 0 50px rgba(236,192,58,0.35).}
+.drop.drag-over::before{opacity:0.1.}
+.drop.drag-over::after{opacity:0.8.}
+.drag-over{cursor:copy.}
 
 /* Utility */
-[hidden]{display:none !important;}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
-</style><script>(function () { 'use strict'; var C = window.PrismCore; var $ = function (id) { return document.getElementById(id); }; var currentTab = 'encode'; var toastContainer = $('toastContainer'); function fmtSize(n) { if (n < 1024) return n + ' B'; if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB'; return (n / 1048576).toFixed(2) + ' MB'; } function rgb(c) { return 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')'; } function b64url(bytes) { var s = ''; for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s).replace(/\+/g, '-').replace(/\ } function statusNode() { return $(currentTab === 'encode' ? 'status' : 'statusDecode'); } function detailNode() { return $(currentTab === 'encode' ? 'detail' : 'detailDecode'); } function status(msg, kind) { var el = statusNode(); el.textContent = msg; el.className = 'status ' + (kind || ''); } function detail(msg) { detailNode().textContent = msg || ''; } function toast(message, type) { type = type || 'info'; var t = document.createElement('div'); t.className = 'toast ' + type; t.innerHTML = '<span class="toast-message">' + message + '</span><button class="toast-close" aria-label="Dismiss"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>'; t.querySelector('.toast-close').addEventListener('click', function () { dismissToast(t); }); toastContainer.appendChild(t); setTimeout(function () { dismissToast(t); }, 5000); } function dismissToast(t) { t.style.animation = 'toast-in 200ms cubic-bezier(0.4, 0, 1, 1) reverse'; setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 200); } function setTab(which) { currentTab = which; var enc = which === 'encode'; $('tabEncode').classList.toggle('active', enc); $('tabDecode').classList.toggle('active', !enc); $('tabEncode').setAttribute('aria-selected', String(enc)); $('tabDecode').setAttribute('aria-selected', String(!enc)); $('encodePage').classList.toggle('active', enc); $('decodePage').classList.toggle('active', !enc); var page = $(enc ? 'encodePage' : 'decodePage'); page.querySelectorAll('.card, .preview').forEach(function (el, i) { el.style.opacity = '0'; el.style.transform = 'translateY(20px)'; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = 'fade-in-up 350ms cubic-bezier(0.2, 0.8, 0.2, 1) ' + (i * 80) + 'ms forwards'; }); } function requireCrypto() { if (!window.crypto || !crypto.subtle) throw new Error('WebCrypto unavailable. Open this file over http: } function deriveKey(password, salt) { var enc = new TextEncoder(); return crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']) .then(function (base) { return crypto.subtle.deriveKey( { name: 'PBKDF2', salt: salt, iterations: 250000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt'] ); }); } async function encryptBlob(plain, password) { requireCrypto(); var salt = crypto.getRandomValues(new Uint8Array(C.SALT_LEN)); var nonce = crypto.getRandomValues(new Uint8Array(12)); var key = await deriveKey(password, salt); var ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce }, key, plain)); var out = new Uint8Array(salt.length + nonce.length + ct.length); out.set(salt, 0); out.set(nonce, salt.length); out.set(ct, salt.length + nonce.length); return out; } async function decryptBlob(blob, password) { requireCrypto(); if (blob.length < C.SALT_LEN + 12 + 16) throw new Error('Encrypted payload is too short'); var salt = blob.subarray(0, C.SALT_LEN); var nonce = blob.subarray(C.SALT_LEN, C.SALT_LEN + 12); var ct = blob.subarray(C.SALT_LEN + 12); var key = await deriveKey(password, salt); return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: nonce }, key, ct)); } function loadImage(src) { return new Promise(function (resolve, reject) { var img = new Image(); img.onload = function () { resolve(img); }; img.onerror = function () { reject(new Error('Could not load that image')); }; img.src = (typeof src === 'string') ? src : URL.createObjectURL(src); }); } function canvasBlob(canvas, type, q) { return new Promise(function (resolve, reject) { canvas.toBlob(function (b) { b ? resolve(b) : reject(new Error('Canvas export failed')); }, type, q); }); } function renameExt(name, ext) { var i = String(name || '').lastIndexOf('.'); return (i > 0 ? name.slice(0, i) : (name || 'image')) + ext; } async function prepareFile(file, cap) { if (file.type && file.type.indexOf('image/') === 0) { var img = await loadImage(file); var scale = Math.min(1, 1400 / Math.max(img.width, img.height)); for (var q = 0.84; q >= 0.2; q -= 0.08) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.width * scale)); c.height = Math.max(1, Math.round(img.height * scale)); var ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height); var blob = await canvasBlob(c, 'image/jpeg', q); if (blob.size <= cap) { return { data: new Uint8Array(await blob.arrayBuffer()), name: renameExt(file.name, '.jpg'), note: 'image compressed ' + fmtSize(file.size) + ' → ' + fmtSize(blob.size) }; } scale *= 0.82; if (scale < 0.06) break; } throw new Error('Image too large. Use a smaller/lower-detail photo or a larger barcode setting.'); } var buf = new Uint8Array(await file.arrayBuffer()); if (buf.length > cap) throw new Error('File is ' + fmtSize(buf.length) + ', capacity is ' + fmtSize(cap) + '. Use a smaller file or an image (images are auto-compressed).'); return { data: buf, name: file.name || 'file.bin' }; } function renderBarcode(canvas, grid, N, bpc) { var cell = N <= 129 ? 6 : (N <= 161 ? 5 : 4); var quiet = 4, size = (N + quiet * 2) * cell; canvas.width = size; canvas.height = size; canvas.style.width = '100%'; canvas.style.height = 'auto'; var ctx = canvas.getContext('2d'); ctx.imageSmoothingEnabled = false; ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, size, size); var pal = C.PALETTES[bpc].map(rgb); var X = function (c) { return (c + quiet) * cell; }; var Y = function (r) { return (r + quiet) * cell; }; var r, c, v; for (r = 0; r < N; r++) for (c = 0; c < N; c++) { v = grid[r * N + c]; if (v === 255) continue; ctx.fillStyle = pal[v]; ctx.fillRect(X(c), Y(r), cell, cell); } for (c = 8; c < N - 8; c++) { ctx.fillStyle = (c % 2) ? '#0b1220' : '#f2b400'; ctx.fillRect(X(c), Y(7), cell, cell); } for (r = 8; r < N - 8; r++) { ctx.fillStyle = (r % 2) ? '#0b1220' : '#f2b400'; ctx.fillRect(X(7), Y(r), cell, cell); } function finder(gr, gc, color) { for (var rr = 0; rr < 7; rr++) for (var cc = 0; cc < 7; cc++) { var f; if (rr === 0 || rr === 6 || cc === 0 || cc === 6) f = '#0b1220'; else if (rr >= 2 && rr <= 4 && cc >= 2 && cc <= 4) f = rgb(color); else f = '#ffffff'; ctx.fillStyle = f; ctx.fillRect(X(gc + cc), Y(gr + rr), cell, cell); } } finder(0, 0, C.FINDER_RGB.TL); finder(0, N - 7, C.FINDER_RGB.TR); finder(N - 7, 0, C.FINDER_RGB.BL); var ab = N - 7; for (var ar = 0; ar < 5; ar++) for (var ac = 0; ac < 5; ac++) { var f2; if (ar === 0 || ar === 4 || ac === 0 || ac === 4) f2 = '#0b1220'; else if (ar === 2 && ac === 2) f2 = rgb(C.ALIGN_RGB); else f2 = '#ffffff'; ctx.fillStyle = f2; ctx.fillRect(X(ab + ac), Y(ab + ar), cell, cell); } } function orderedFinders(data, w, h, finders) { var colorFs = C.detectFindersByColor(data, w, h); if (colorFs) { var m = {}; colorFs.forEach(function (f) { m[f.key] = f; }); if (m.TL && m.TR && m.BL) return { TL: m.TL, TR: m.TR, BL: m.BL, classified: true, geom: 0 }; } var sel = C.selectFinders(data, w, h, finders); if (sel) return { TL: sel.TL, TR: sel.TR, BL: sel.BL, classified: true, geom: sel.geom }; var fs = finders.slice(0, 3); var best = null; for (var i = 0; i < fs.length; i++) for (var j = i + 1; j < fs.length; j++) { var d = Math.hypot(fs[i].x - fs[j].x, fs[i].y - fs[j].y); if (!best || d > best.d) best = { d: d, a: i, b: j }; } if (!best) return null; var tlIdx = [0, 1, 2].filter(function (k) { return k !== best.a && k !== best.b; })[0]; return { TL: fs[tlIdx], TR: fs[best.a], BL: fs[best.b], classified: false }; } async function decodeImage(src, password, log) { requireCrypto(); if (!password) throw new Error('Enter the password to decrypt.'); var img = await loadImage(src); var scale = Math.min(1, 1400 / Math.max(img.width, img.height)); var w = Math.max(1, Math.round(img.width * scale)), h = Math.max(1, Math.round(img.height * scale)); var cv = document.createElement('canvas'); cv.width = w; cv.height = h; var ctx = cv.getContext('2d', { willReadFrequently: true }); ctx.drawImage(img, 0, 0, w, h); var id = ctx.getImageData(0, 0, w, h); if (log) log('Locating finder markers...'); var finders = C.detectFinders(id.data, w, h); if (finders.length < 3) throw new Error('No plugNplay code found. Show the full barcode with all three corner markers and the lime marker in frame.'); var ordered = orderedFinders(id.data, w, h, finders); if (!ordered) throw new Error('Could not identify barcode corners.'); if (ordered.classified) { ordered.TL = C.refineFinder(id.data, w, h, ordered.TL, C.FINDER_RGB.TL) || ordered.TL; ordered.TR = C.refineFinder(id.data, w, h, ordered.TR, C.FINDER_RGB.TR) || ordered.TR; ordered.BL = C.refineFinder(id.data, w, h, ordered.BL, C.FINDER_RGB.BL) || ordered.BL; } var mods = finders.map(function (f) { return f.m; }).sort(function (a, b) { return a - b; }); var medMod = mods[Math.floor(mods.length / 2)] || 4; if (log) log('Reading alignment marker...'); var f = 0.99; var expectedAlign = [ f * (ordered.TR.x + ordered.BL.x) - (2 * f - 1) * ordered.TL.x, f * (ordered.TR.y + ordered.BL.y) - (2 * f - 1) * ordered.TL.y ]; var align = C.detectAlign(id.data, w, h, medMod, expectedAlign); var lastErr = null; var trials = []; C.GRIDS.forEach(function (N) { [2, 3].forEach(function (bpc) { trials.push({ N: N, bpc: bpc }); }); }); for (var ti = 0; ti < trials.length; ti++) { var N = trials[ti].N, bpc = trials[ti].bpc; var gpts = [[3.5, 3.5], [N - 3.5, 3.5], [3.5, N - 3.5]]; var ipts = [[ordered.TL.x, ordered.TL.y], [ordered.TR.x, ordered.TR.y], [ordered.BL.x, ordered.BL.y]]; if (align) { gpts.push([N - 4.5, N - 4.5]); ipts.push([align.x, align.y]); } else { gpts.push([N - 0.5, N - 0.5]); ipts.push([ordered.TR.x + ordered.BL.x - ordered.TL.x, ordered.TR.y + ordered.BL.y - ordered.TL.y]); } var H = C.homography(gpts, ipts); if (!H) continue; var grid = new Uint8Array(N * N).fill(255), reserved = C.buildReserved(N); var modPx = Math.hypot(ordered.TR.x - ordered.TL.x, ordered.TR.y - ordered.TL.y) / (N - 7); var rad = Math.max(1, modPx * 0.22); for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) { if (reserved[r][c]) continue; var pt = H(c + 0.5, r + 0.5); if (pt[0] < 0 || pt[1] < 0 || pt[0] >= w || pt[1] >= h) continue; var col = C.sampleAvg(id.data, w, h, pt[0], pt[1], rad); grid[r * N + c] = C.nearestPalette(col, bpc); } try { var dec = C.decodeGrid(grid, bpc, N); if (log) log('Correcting errors (' + dec.corrections + ' symbols) and decrypting...'); var plain = await decryptBlob(dec.blob, password); var out = C.parsePlaintext(plain); return { result: out, corrections: dec.corrections, N: N, bpc: bpc, orientation: ordered.classified }; } catch (e) { if (e && e.name === 'OperationError') throw new Error('Wrong password or corrupted barcode.'); lastErr = e; } } throw lastErr || new Error('Could not decode this barcode.'); } var currentMode = 'text', currentFile = null, lastGrid = null, lastParams = null; function setMode(mode) { currentMode = mode; $('textWrap').hidden = mode !== 'text'; $('fileWrap').hidden = mode !== 'file'; $('btnText').classList.toggle('active', mode === 'text'); $('btnFile').classList.toggle('active', mode === 'file'); updateCapacity(); } function updateCapacity() { var N = +$('size').value, bpc = +$('palette').value; var used = currentMode === 'text' ? new TextEncoder().encode($('message').value).length : (currentFile ? currentFile.size : 0); var cap = C.capacityFor(N, bpc, 20); var pct = Math.min(100, cap ? used / cap * 100 : 0); $('capBar').style.width = pct + '%'; $('capBar').classList.toggle('over', used > cap); $('capText').innerHTML = '<span>' + fmtSize(used) + '</span><span>' + fmtSize(cap) + (used > cap ? ' — too large' : '') + '</span>'; } function autoGrow(el) { el.style.height = 'auto'; el.style.height = Math.min(260, Math.max(110, el.scrollHeight)) + 'px'; } function genPassword() { var words = ['amber', 'basalt', 'cobalt', 'delta', 'ember', 'flint', 'granite', 'harbor', 'indigo', 'jade', 'kernel', 'lunar', 'maple', 'nebula', 'onyx', 'prism', 'quartz', 'raven', 'sable', 'topaz', 'umber', 'vivid', 'willow', 'xenon', 'yarrow', 'zephyr']; var a = crypto.getRandomValues(new Uint32Array(4)); $('password').value = words[a[0] % words.length] + '-' + words[a[1] % words.length] + '-' + words[a[2] % words.length] + '-' + (a[3] % 1000); $('decodePassword').value = $('password').value; toast('Strong passphrase generated', 'success'); } async function generate() { try { var N = +$('size').value, bpc = +$('palette').value; var password = $('password').value; if (password.length < 6) throw new Error('Use a password of at least 6 characters.'); var name, data, note = ''; if (currentMode === 'text') { var txt = $('message').value; if (!txt) throw new Error('Type a message first.'); data = new TextEncoder().encode(txt); name = 'message.txt'; } else { if (!currentFile) throw new Error('Choose a file first.'); var cap = C.capacityFor(N, bpc, Math.min(60, currentFile.name.length)); var prep = await prepareFile(currentFile, cap); data = prep.data; name = prep.name; note = prep.note || ''; } status('Encrypting with AES-256-GCM...', 'working'); var plain = C.makePlaintext(currentMode === 'text' ? 'text' : 'file', name, data); var blob = await encryptBlob(plain, password); status('Building error-corrected barcode...', 'working'); var grid = C.encodeGrid(blob, bpc, N); lastGrid = grid; lastParams = { N: N, bpc: bpc }; renderBarcode($('preview'), grid, N, bpc); $('previewWrap').hidden = false; $('previewEmpty').hidden = true; $('download').disabled = false; var cap2 = C.capacityFor(N, bpc, name.length); detail(name + ' · ' + fmtSize(data.length) + ' of ' + fmtSize(cap2) + ' · ' + N + '×' + N + ' · ' + (bpc === 2 ? '4 colors' : '8 colors') + (note ? ' · ' + note : '')); status('Ready. Download the PNG and send it to your recipient.', 'ok'); toast('Plate generated successfully', 'success'); } catch (e) { status(e.message || String(e), 'err'); detail(''); toast(e.message || String(e), 'error'); } } function downloadBarcode() { if (!lastGrid) return; $('preview').toBlob(function (b) { var url = URL.createObjectURL(b), a = document.createElement('a'); a.href = url; a.download = 'plugnplay-' + lastParams.N + '-' + Date.now() + '.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000); toast('PNG downloaded', 'success'); }, 'image/png'); } async function doDecode() { try { var f = $('decodeFile').files[0]; if (!f) throw new Error('Choose or photograph a plugNplay code image first.'); $('resultWrap').hidden = true; status('Reading barcode...', 'working'); var out = await decodeImage(f, $('decodePassword').value, function (m) { status(m, 'working'); }); var r = out.result; if (r.kind === 'text') { $('resultText').value = new TextDecoder().decode(r.data); $('textResult').hidden = false; $('fileResult').hidden = true; } else { var blob = new Blob([r.data], { type: 'application/octet-stream' }); var url = URL.createObjectURL(blob); $('fileLink').href = url; $('fileLink').download = r.name || 'decoded-file.bin'; $('fileLink').textContent = 'Download ' + (r.name || 'decoded-file.bin') + ' (' + fmtSize(r.data.length) + ')'; $('textResult').hidden = true; $('fileResult').hidden = false; } $('resultWrap').hidden = false; $('resultEmpty').hidden = true; detail('Decoded ' + out.N + '×' + out.N + ' / ' + (out.bpc === 2 ? '4' : '8') + '-color · ' + out.corrections + ' symbol corrections · orientation ' + (out.orientation ? 'confirmed' : 'inferred')); status('Decrypted successfully.', 'ok'); toast('Decrypted successfully', 'success'); } catch (e) { status(e.message || String(e), 'err'); detail(''); toast(e.message || String(e), 'error'); } } function init() { $('tabEncode').addEventListener('click', function () { setTab('encode'); }); $('tabDecode').addEventListener('click', function () { setTab('decode'); }); $('btnText').addEventListener('click', function () { setMode('text'); }); $('btnFile').addEventListener('click', function () { setMode('file'); }); $('message').addEventListener('input', function () { autoGrow(this); updateCapacity(); }); $('size').addEventListener('change', updateCapacity); $('palette').addEventListener('change', updateCapacity); $('fileInput').addEventListener('change', function () { currentFile = this.files[0] || null; $('fileInfo').textContent = currentFile ? (currentFile.name + ' · ' + fmtSize(currentFile.size)) : 'No file chosen'; updateCapacity(); if (currentFile) toast('File selected: ' + currentFile.name, 'info'); }); $('generate').addEventListener('click', generate); $('download').addEventListener('click', downloadBarcode); $('decodeBtn').addEventListener('click', doDecode); $('togglePw').addEventListener('click', function () { var p = $('password'); p.type = p.type === 'password' ? 'text' : 'password'; this.innerHTML = p.type === 'password' ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path><circle cx="12" cy="12" r="3"></circle></svg>' : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-4.47 0-8.26-3.63-9.93-8.07M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>'; }); $('toggleDecodePw').addEventListener('click', function () { var p = $('decodePassword'); p.type = p.type === 'password' ? 'text' : 'password'; this.innerHTML = p.type === 'password' ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path><circle cx="12" cy="12" r="3"></circle></svg>' : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-4.47 0-8.26-3.63-9.93-8.07M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>'; }); $('genPw').addEventListener('click', genPassword); $('copyText').addEventListener('click', function () { navigator.clipboard.writeText($('resultText').value).then(function () { toast('Copied to clipboard', 'success'); status('Copied to clipboard.', 'ok'); }).catch(function () { toast('Copy failed', 'error'); }); }); var dropZone = document.querySelector('.drop'); ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(function (evt) { dropZone.addEventListener(evt, function (e) { e.preventDefault(); e.stopPropagation(); }, false); }); ['dragenter', 'dragover'].forEach(function (evt) { dropZone.addEventListener(evt, function () { dropZone.classList.add('drag-over'); }, false); }); ['dragleave', 'drop'].forEach(function (evt) { dropZone.addEventListener(evt, function () { dropZone.classList.remove('drag-over'); }, false); }); dropZone.addEventListener('drop', function (e) { var files = e.dataTransfer.files; if (files.length) { document.getElementById('fileInput').files = files; var event = new Event('change', { bubbles: true }); document.getElementById('fileInput').dispatchEvent(event); } }, false); var decodeDrop = document.querySelector('#decodePage .drop'); ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(function (evt) { decodeDrop.addEventListener(evt, function (e) { e.preventDefault(); e.stopPropagation(); }, false); }); ['dragenter', 'dragover'].forEach(function (evt) { decodeDrop.addEventListener(evt, function () { decodeDrop.classList.add('drag-over'); }, false); }); ['dragleave', 'drop'].forEach(function (evt) { decodeDrop.addEventListener(evt, function () { decodeDrop.classList.remove('drag-over'); }, false); }); decodeDrop.addEventListener('drop', function (e) { var files = e.dataTransfer.files; if (files.length) { document.getElementById('decodeFile').files = files; var event = new Event('change', { bubbles: true }); document.getElementById('decodeFile').dispatchEvent(event); } }, false); document.addEventListener('keydown', function (e) { if (e.ctrlKey || e.metaKey) { if (e.key === 'Enter') { e.preventDefault(); if (currentTab === 'encode') generate(); else doDecode(); } if (e.key === 'd') { e.preventDefault(); setTab(currentTab === 'encode' ? 'decode' : 'encode'); } } if (e.key === 'Escape') { document.querySelectorAll('input, textarea, select').forEach(function (el) { el.blur(); }); } }); $('togglePw').addEventListener('click', function () { var p = $('password'); p.type = p.type === 'password' ? 'text' : 'password'; this.innerHTML = p.type === 'password' ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path><circle cx="12" cy="12" r="3"></circle></svg>' : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-4.47 0-8.26-3.63-9.93-8.07M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>'; }); $('toggleDecodePw').addEventListener('click', function () { var p = $('decodePassword'); p.type = p.type === 'password' ? 'text' : 'password'; this.innerHTML = p.type === 'password' ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path><circle cx="12" cy="12" r="3"></circle></svg>' : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-4.47 0-8.26-3.63-9.93-8.07M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>'; }); $('genPw').addEventListener('click', genPassword); $('copyText').addEventListener('click', function () { navigator.clipboard.writeText($('resultText').value).then(function () { toast('Copied to clipboard', 'success'); status('Copied to clipboard.', 'ok'); }).catch(function () { toast('Copy failed', 'error'); }); }); autoGrow($('message')); updateCapacity(); if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js') .then(function (reg) { console.log('SW registered:', reg.scope); }) .catch(function (err) { console.log('SW registration failed:', err); }); } } window.__prism = { C: C, encryptBlob: encryptBlob, decryptBlob: decryptBlob, renderBarcode: renderBarcode, decodeImage: decodeImage, encodeBarcode: async function (text, password, opts) { opts = opts || {}; var N = opts.N || 129, bpc = opts.bpc || 2; var plain = C.makePlaintext('text', 'message.txt', new TextEncoder().encode(text)); var blob = await encryptBlob(plain, password); var grid = C.encodeGrid(blob, bpc, N); var cv = document.createElement('canvas'); renderBarcode(cv, grid, N, bpc); return { canvas: cv, dataURL: cv.toDataURL('image/png'), grid: grid, N: N, bpc: bpc }; }, decodeDataURL: async function (url, password) { return decodeImage(url, password); } }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init(); })();</script></head><body><div class="cursor-glow" id="cursorGlow"></div><div class="cursor-ring" id="cursorRing"></div><canvas id="particleCanvas" style="position:fixed;inset:0;pointer-events:none;z-index:1;"></canvas><div class="shell"><header><div class="brand"><img src="plugnplay-icon.png" alt="plugNplay code" class="brand-logo" id="brandLogo"/><div><h1>plugNplay code</h1><div class="tag">A private plate for messages, photographs, and files.</div></div></header><div class="offline-badge">Local · Offline · No server</div></header><div class="tabs" role="tablist"><button class="tab active" id="tabEncode" role="tab" aria-selected="true" aria-controls="encodePage">Encode</button><button class="tab" id="tabDecode" role="tab" aria-selected="false" aria-controls="decodePage">Decode</button></div><section class="page active" id="encodePage" role="tabpanel" aria-labelledby="tabEncode"><div class="card animate-in stagger-1"><h2><span>01</span> Payload</h2><div class="segmented" role="tablist"><button class="active" id="btnText" role="tab" aria-selected="true" aria-controls="textPanel">Text</button><button id="btnFile" role="tab" aria-selected="false" aria-controls="filePanel">File / Photo</button></div><div class="field" id="textWrap"><label for="message">Message</label><textarea id="message" rows="7" placeholder="Compose your message..."></textarea></div><div class="field" id="fileWrap" hidden><label>File</label><label class="drop" for="fileInput" id="dropZone"><svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg><span class="drop-text">Tap or drag a file — images compress automatically</span><span class="drop-hint">or choose from your library</span><input type="file" id="fileInput" accept="*/*" capture="environment"></label><div class="fileInfo" id="fileInfo" aria-live="polite"></div></div><h2><span>02</span> Key</h2><div class="field"><label for="password">Password — send by a separate channel</label><div class="pwrow"><input type="password" id="password" placeholder="At least 6 characters" autocomplete="off" aria-describedby="pwHelp"><button class="btn btn-secondary btn-icon" id="togglePw" title="Show / hide" aria-label="Toggle password visibility"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button><button class="btn btn-secondary" id="genPw" title="Generate a strong passphrase">Generate</button></div><span id="pwHelp" style="font-family:var(--font-mono);font-size:0.55rem;color:var(--ink-muted);margin-top:10px;display:block;">Use a unique, memorable passphrase. Send separately from the plate.</span></div><h2><span>03</span> Plate</h2><div class="row" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;"><div class="field"><label for="size">Grid</label><select id="size"><option value="129">129 × 129 — Compact</option><option value="161" selected>161 × 161 — Balanced</option><option value="201">201 × 201 — Large</option></select></div><div class="field"><label for="palette">Palette</label><select id="palette"><option value="2" selected>4 Colours — Robust</option><option value="3">8 Colours — Dense</option></select></div></div><div class="meter"><span id="capBar"></span></div><div class="captext" id="capText"><span>0 B</span><span>0 B</span></div><button class="btn btn-primary" id="generate" style="margin-top:10px;">Generate Encrypted Plate</button><div class="status" id="status" aria-live="polite"></div><div class="detail" id="detail" aria-live="polite"></div></div><div class="card preview animate-in stagger-2"><h2>Your Plate</h2><div id="previewWrap" hidden style="width:100%;display:flex;flex-direction:column;align-items:center;"><canvas id="preview" aria-label="Generated barcode"></canvas><div class="plate-caption">Fig. 01 · Encrypted Plate</div><div class="actions"><button class="btn btn-primary" id="download">Download Plate</button></div></div><div class="empty" id="previewEmpty">Compose a payload and the plate will appear here. Print it, screenshot it, or send the PNG.</div></div></section><section class="page" id="decodePage" role="tabpanel" aria-labelledby="tabDecode"><div class="card animate-in stagger-1"><h2><span>01</span> Plate Image</h2><div class="field"><label class="drop" for="decodeFile" id="decodeDrop"><svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg><span class="drop-text">Tap to choose a plate or take a photograph</span><span class="drop-hint">Camera or photo library</span><input type="file" id="decodeFile" accept="image/*" capture="environment"></label></div><h2><span>02</span> Key</h2><div class="field"><label for="decodePassword">Password</label><div class="pwrow"><input type="password" id="decodePassword" placeholder="The password the sender gave you" autocomplete="off"><button class="btn btn-secondary btn-icon" id="toggleDecodePw" title="Show / hide" aria-label="Toggle password visibility"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div><button class="btn btn-primary" id="decodeBtn" style="margin-top:10px;">Decode &amp; Decrypt</button><div class="status" id="statusDecode" aria-live="polite"></div></div><div class="card animate-in stagger-2"><h2>Recovered</h2><div id="resultWrap" hidden><div id="textResult" class="result"><textarea id="resultText" readonly></textarea><button class="btn btn-secondary" id="copyText" style="margin-top:16px; width: 100%;">Copy Text</button></div><div id="fileResult" class="result filecard" hidden><a id="fileLink" href="#" download>Download File</a></div><div class="detail" id="detailDecode" aria-live="polite"></div></div><div class="empty" id="resultEmpty">Load a plate, enter the password, and the secret appears here.</div></div></section><footer><div class="note"><b>Security</b><br>AES-256-GCM with PBKDF2-SHA256 (250,000 iterations). The plate contains only ciphertext — anyone who sees it still needs the password. Use a long, unique password and send it by a different channel.</div><div class="note"><b>Capture</b><br>Keep all four markers (three corners + lime square) in frame. Avoid glare. Use the largest grid your printer or screen can show sharply. Reed–Solomon corrects up to 16 damaged symbols per 223-byte block.</div></footer></div><div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div></body></html>
+[hidden]{display:none !important.}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0.}
+</style><script>
+// ============ LIVING INTERACTIONS ============
+(function () {
+  'use strict';
+  
+  // --- Particle System ---
+  const particleCanvas = document.getElementById('particleCanvas');
+  const pctx = particleCanvas.getContext('2d');
+  let particles = [];
+  let dpr = window.devicePixelRatio || 1;
+  
+  function resizeParticleCanvas() {
+    particleCanvas.width = window.innerWidth * dpr;
+    particleCanvas.height = window.innerHeight * dpr;
+    particleCanvas.style.width = window.innerWidth + 'px';
+    particleCanvas.style.height = window.innerHeight + 'px';
+    pctx.scale(dpr, dpr);
+  }
+  resizeParticleCanvas();
+  window.addEventListener('resize', resizeParticleCanvas);
+  
+  function spawnParticles(x, y, count, color) {
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 1 + Math.random() * 3;
+      const size = 2 + Math.random() * 4;
+      const life = 600 + Math.random() * 600;
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        size,
+        life,
+        maxLife: life,
+        color: color || `hsl(${45 + Math.random() * 30}, 100%, ${50 + Math.random() * 30}%)`,
+        rotation: Math.random() * Math.PI * 2,
+        rotationSpeed: (Math.random() - 0.5) * 0.1
+      });
+    }
+  }
+  
+  function animateParticles() {
+    pctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    particles = particles.filter(p => {
+      p.life -= 16;
+      if (p.life <= 0) return false;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.02; // gravity
+      p.vx *= 0.99; // air resistance
+      p.rotation += p.rotationSpeed;
+      const alpha = p.life / p.maxLife;
+      pctx.save();
+      pctx.translate(p.x, p.y);
+      pctx.rotate(p.rotation);
+      pctx.globalAlpha = alpha * 0.8;
+      pctx.fillStyle = p.color;
+      pctx.beginPath();
+      // Draw a small rotated square
+      const s = p.size * alpha;
+      pctx.rect(-s/2, -s/2, s, s);
+      pctx.fill();
+      pctx.restore();
+      return true;
+    });
+    requestAnimationFrame(animateParticles);
+  }
+  animateParticles();
+  
+  // --- Custom Cursor (Desktop) ---
+  const cursorGlow = document.getElementById('cursorGlow');
+  const cursorRing = document.getElementById('cursorRing');
+  let cursorX = 0, cursorY = 0;
+  let ringX = 0, ringY = 0;
+  let cursorVisible = false;
+  
+  function updateCursor(e) {
+    cursorX = e.clientX;
+    cursorY = e.clientY;
+    if (!cursorVisible) {
+      cursorVisible = true;
+      cursorGlow.style.opacity = '1';
+      cursorRing.style.opacity = '0.8';
+    }
+    cursorGlow.style.transform = `translate(${cursorX}px, ${cursorY}px) translate(-50%, -50%)`;
+  }
+  
+  function animateCursorRing() {
+    // Smooth follow with spring
+    ringX += (cursorX - ringX) * 0.25;
+    ringY += (cursorY - ringY) * 0.25;
+    cursorRing.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
+    requestAnimationFrame(animateCursorRing);
+  }
+  
+  // Detect interactive elements for magnetic cursor
+  const interactiveSelectors = 'button, a, input, select, textarea, .tab, .drop, .btn, .segmented button';
+  let currentInteractive = null;
+  
+  document.addEventListener('mousemove', (e) => {
+    updateCursor(e);
+    // Check if over interactive element
+    const target = e.target.closest(interactiveSelectors);
+    if (target !== currentInteractive) {
+      currentInteractive = target;
+      if (target) {
+        cursorRing.classList.add('active');
+      } else {
+        cursorRing.classList.remove('active');
+      }
+    }
+  });
+  
+  // Initialize cursor animation
+  if (window.matchMedia('(pointer: fine)').matches) {
+    animateCursorRing();
+  }
+  
+  // --- Haptic Feedback ---
+  function haptic(pattern) {
+    if (navigator.vibrate) {
+      navigator.vibrate(pattern);
+    }
+  }
+  
+  // --- Sound Feedback (Web Audio API) ---
+  let audioCtx = null;
+  function initAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+  
+  function playTone(freq, duration, type = 'sine', gain = 0.05) {
+    initAudio();
+    if (!audioCtx) return;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    g.gain.value = gain;
+    osc.connect(g);
+    g.connect(audioCtx.destination);
+    osc.start();
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.stop(audioCtx.currentTime + duration);
+  }
+  
+  function playGenerateSound() {
+    // Rising chord
+    playTone(523.25, 0.15); // C5
+    setTimeout(() => playTone(659.25, 0.15), 50); // E5
+    setTimeout(() => playTone(783.99, 0.25), 100); // G5
+  }
+  
+  function playDecodeSound() {
+    // Descending resolution
+    playTone(783.99, 0.1); // G5
+    setTimeout(() => playTone(659.25, 0.1), 50); // E5
+    setTimeout(() => playTone(523.25, 0.2), 100); // C5
+  }
+  
+  function playErrorSound() {
+    playTone(200, 0.3, 'sawtooth', 0.08);
+  }
+  
+  function playClickSound() {
+    playTone(800, 0.05, 'square', 0.03);
+  }
+  
+  function playCopySound() {
+    playTone(1000, 0.1, 'sine', 0.04);
+  }
+  
+  // ============ ORIGINAL CORE CODEC ============
+(function () { 'use strict'; var C = window.PrismCore; var $ = function (id) { return document.getElementById(id); }; var currentTab = 'encode'; var toastContainer = $('toastContainer'); function fmtSize(n) { if (n < 1024) return n + ' B'; if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB'; return (n / 1048576).toFixed(2) + ' MB'; } function rgb(c) { return 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')'; } function b64url(bytes) { var s = ''; for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s).replace(/\+/g, '-').replace(/\ } function statusNode() { return $(currentTab === 'encode' ? 'status' : 'statusDecode'); } function detailNode() { return $(currentTab === 'encode' ? 'detail' : 'detailDecode'); } function status(msg, kind) { var el = statusNode(); el.textContent = msg; el.className = 'status ' + (kind || ''); } function detail(msg) { detailNode().textContent = msg || ''; } function toast(message, type) { type = type || 'info'; var t = document.createElement('div'); t.className = 'toast ' + type; t.innerHTML = '<span class="toast-message">' + message + '</span><button class="toast-close" aria-label="Dismiss"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>'; t.querySelector('.toast-close').addEventListener('click', function () { dismissToast(t); }); toastContainer.appendChild(t); setTimeout(function () { dismissToast(t); }, 5000); } function dismissToast(t) { t.style.animation = 'toast-in 200ms cubic-bezier(0.4, 0, 1, 1) reverse'; setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 200); } function setTab(which) { currentTab = which; var enc = which === 'encode'; $('tabEncode').classList.toggle('active', enc); $('tabDecode').classList.toggle('active', !enc); $('tabEncode').setAttribute('aria-selected', String(enc)); $('tabDecode').setAttribute('aria-selected', String(!enc)); $('encodePage').classList.toggle('active', enc); $('decodePage').classList.toggle('active', !enc); var page = $(enc ? 'encodePage' : 'decodePage'); page.querySelectorAll('.card, .preview').forEach(function (el, i) { el.style.opacity = '0'; el.style.transform = 'translateY(20px)'; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = 'fade-in-up 350ms cubic-bezier(0.2, 0.8, 0.2, 1) ' + (i * 80) + 'ms forwards'; }); } function requireCrypto() { if (!window.crypto || !crypto.subtle) throw new Error('WebCrypto unavailable. Open this file over http: } function deriveKey(password, salt) { var enc = new TextEncoder(); return crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']) .then(function (base) { return crypto.subtle.deriveKey( { name: 'PBKDF2', salt: salt, iterations: 250000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt'] ); }); } async function encryptBlob(plain, password) { requireCrypto(); var salt = crypto.getRandomValues(new Uint8Array(C.SALT_LEN)); var nonce = crypto.getRandomValues(new Uint8Array(12)); var key = await deriveKey(password, salt); var ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce }, key, plain)); var out = new Uint8Array(salt.length + nonce.length + ct.length); out.set(salt, 0); out.set(nonce, salt.length); out.set(ct, salt.length + nonce.length); return out; } async function decryptBlob(blob, password) { requireCrypto(); if (blob.length < C.SALT_LEN + 12 + 16) throw new Error('Encrypted payload is too short'); var salt = blob.subarray(0, C.SALT_LEN); var nonce = blob.subarray(C.SALT_LEN, C.SALT_LEN + 12); var ct = blob.subarray(C.SALT_LEN + 12); var key = await deriveKey(password, salt); return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: nonce }, key, ct)); } function loadImage(src) { return new Promise(function (resolve, reject) { var img = new Image(); img.onload = function () { resolve(img); }; img.onerror = function () { reject(new Error('Could not load that image')); }; img.src = (typeof src === 'string') ? src : URL.createObjectURL(src); }); } function canvasBlob(canvas, type, q) { return new Promise(function (resolve, reject) { canvas.toBlob(function (b) { b ? resolve(b) : reject(new Error('Canvas export failed')); }, type, q); }); } function renameExt(name, ext) { var i = String(name || '').lastIndexOf('.'); return (i > 0 ? name.slice(0, i) : (name || 'image')) + ext; } async function prepareFile(file, cap) { if (file.type && file.type.indexOf('image/') === 0) { var img = await loadImage(file); var scale = Math.min(1, 1400 / Math.max(img.width, img.height)); for (var q = 0.84; q >= 0.2; q -= 0.08) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.width * scale)); c.height = Math.max(1, Math.round(img.height * scale)); var ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height); var blob = await canvasBlob(c, 'image/jpeg', q); if (blob.size <= cap) { return { data: new Uint8Array(await blob.arrayBuffer()), name: renameExt(file.name, '.jpg'), note: 'image compressed ' + fmtSize(file.size) + ' → ' + fmtSize(blob.size) }; } scale *= 0.82; if (scale < 0.06) break; } throw new Error('Image too large. Use a smaller/lower-detail photo or a larger barcode setting.'); } var buf = new Uint8Array(await file.arrayBuffer()); if (buf.length > cap) throw new Error('File is ' + fmtSize(buf.length) + ', capacity is ' + fmtSize(cap) + '. Use a smaller file or an image (images are auto-compressed).'); return { data: buf, name: file.name || 'file.bin' }; } function renderBarcode(canvas, grid, N, bpc) { var cell = N <= 129 ? 6 : (N <= 161 ? 5 : 4); var quiet = 4, size = (N + quiet * 2) * cell; canvas.width = size; canvas.height = size; canvas.style.width = '100%'; canvas.style.height = 'auto'; var ctx = canvas.getContext('2d'); ctx.imageSmoothingEnabled = false; ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, size, size); var pal = C.PALETTES[bpc].map(rgb); var X = function (c) { return (c + quiet) * cell; }; var Y = function (r) { return (r + quiet) * cell; }; var r, c, v; for (r = 0; r < N; r++) for (c = 0; c < N; c++) { v = grid[r * N + c]; if (v === 255) continue; ctx.fillStyle = pal[v]; ctx.fillRect(X(c), Y(r), cell, cell); } for (c = 8; c < N - 8; c++) { ctx.fillStyle = (c % 2) ? '#0b1220' : '#f2b400'; ctx.fillRect(X(c), Y(7), cell, cell); } for (r = 8; r < N - 8; r++) { ctx.fillStyle = (r % 2) ? '#0b1220' : '#f2b400'; ctx.fillRect(X(7), Y(r), cell, cell); } function finder(gr, gc, color) { for (var rr = 0; rr < 7; rr++) for (var cc = 0; cc < 7; cc++) { var f; if (rr === 0 || rr === 6 || cc === 0 || cc === 6) f = '#0b1220'; else if (rr >= 2 && rr <= 4 && cc >= 2 && cc <= 4) f = rgb(color); else f = '#ffffff'; ctx.fillStyle = f; ctx.fillRect(X(gc + cc), Y(gr + rr), cell, cell); } } finder(0, 0, C.FINDER_RGB.TL); finder(0, N - 7, C.FINDER_RGB.TR); finder(N - 7, 0, C.FINDER_RGB.BL); var ab = N - 7; for (var ar = 0; ar < 5; ar++) for (var ac = 0; ac < 5; ac++) { var f2; if (ar === 0 || ar === 4 || ac === 0 || ac === 4) f2 = '#0b1220'; else if (ar === 2 && ac === 2) f2 = rgb(C.ALIGN_RGB); else f2 = '#ffffff'; ctx.fillStyle = f2; ctx.fillRect(X(ab + ac), Y(ab + ar), cell, cell); } } function orderedFinders(data, w, h, finders) { var colorFs = C.detectFindersByColor(data, w, h); if (colorFs) { var m = {}; colorFs.forEach(function (f) { m[f.key] = f; }); if (m.TL && m.TR && m.BL) return { TL: m.TL, TR: m.TR, BL: m.BL, classified: true, geom: 0 }; } var sel = C.selectFinders(data, w, h, finders); if (sel) return { TL: sel.TL, TR: sel.TR, BL: sel.BL, classified: true, geom: sel.geom }; var fs = finders.slice(0, 3); var best = null; for (var i = 0; i < fs.length; i++) for (var j = i + 1; j < fs.length; j++) { var d = Math.hypot(fs[i].x - fs[j].x, fs[i].y - fs[j].y); if (!best || d > best.d) best = { d: d, a: i, b: j }; } if (!best) return null; var tlIdx = [0, 1, 2].filter(function (k) { return k !== best.a && k !== best.b; })[0]; return { TL: fs[tlIdx], TR: fs[best.a], BL: fs[best.b], classified: false }; } async function decodeImage(src, password, log) { requireCrypto(); if (!password) throw new Error('Enter the password to decrypt.'); var img = await loadImage(src); var scale = Math.min(1, 1400 / Math.max(img.width, img.height)); var w = Math.max(1, Math.round(img.width * scale)), h = Math.max(1, Math.round(img.height * scale)); var cv = document.createElement('canvas'); cv.width = w; cv.height = h; var ctx = cv.getContext('2d', { willReadFrequently: true }); ctx.drawImage(img, 0, 0, w, h); var id = ctx.getImageData(0, 0, w, h); if (log) log('Locating finder markers...'); var finders = C.detectFinders(id.data, w, h); if (finders.length < 3) throw new Error('No plugNplay code found. Show the full barcode with all three corner markers and the lime marker in frame.'); var ordered = orderedFinders(id.data, w, h, finders); if (!ordered) throw new Error('Could not identify barcode corners.'); if (ordered.classified) { ordered.TL = C.refineFinder(id.data, w, h, ordered.TL, C.FINDER_RGB.TL) || ordered.TL; ordered.TR = C.refineFinder(id.data, w, h, ordered.TR, C.FINDER_RGB.TR) || ordered.TR; ordered.BL = C.refineFinder(id.data, w, h, ordered.BL, C.FINDER_RGB.BL) || ordered.BL; } var mods = finders.map(function (f) { return f.m; }).sort(function (a, b) { return a - b; }); var medMod = mods[Math.floor(mods.length / 2)] || 4; if (log) log('Reading alignment marker...'); var f = 0.99; var expectedAlign = [ f * (ordered.TR.x + ordered.BL.x) - (2 * f - 1) * ordered.TL.x, f * (ordered.TR.y + ordered.BL.y) - (2 * f - 1) * ordered.TL.y ]; var align = C.detectAlign(id.data, w, h, medMod, expectedAlign); var lastErr = null; var trials = []; C.GRIDS.forEach(function (N) { [2, 3].forEach(function (bpc) { trials.push({ N: N, bpc: bpc }); }); }); for (var ti = 0; ti < trials.length; ti++) { var N = trials[ti].N, bpc = trials[ti].bpc; var gpts = [[3.5, 3.5], [N - 3.5, 3.5], [3.5, N - 3.5]]; var ipts = [[ordered.TL.x, ordered.TL.y], [ordered.TR.x, ordered.TR.y], [ordered.BL.x, ordered.BL.y]]; if (align) { gpts.push([N - 4.5, N - 4.5]); ipts.push([align.x, align.y]); } else { gpts.push([N - 0.5, N - 0.5]); ipts.push([ordered.TR.x + ordered.BL.x - ordered.TL.x, ordered.TR.y + ordered.BL.y - ordered.TL.y]); } var H = C.homography(gpts, ipts); if (!H) continue; var grid = new Uint8Array(N * N).fill(255), reserved = C.buildReserved(N); var modPx = Math.hypot(ordered.TR.x - ordered.TL.x, ordered.TR.y - ordered.TL.y) / (N - 7); var rad = Math.max(1, modPx * 0.22); for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) { if (reserved[r][c]) continue; var pt = H(c + 0.5, r + 0.5); if (pt[0] < 0 || pt[1] < 0 || pt[0] >= w || pt[1] >= h) continue; var col = C.sampleAvg(id.data, w, h, pt[0], pt[1], rad); grid[r * N + c] = C.nearestPalette(col, bpc); } try { var dec = C.decodeGrid(grid, bpc, N); if (log) log('Correcting errors (' + dec.corrections + ' symbols) and decrypting...'); var plain = await decryptBlob(dec.blob, password); var out = C.parsePlaintext(plain); return { result: out, corrections: dec.corrections, N: N, bpc: bpc, orientation: ordered.classified }; } catch (e) { if (e && e.name === 'OperationError') throw new Error('Wrong password or corrupted barcode.'); lastErr = e; } } throw lastErr || new Error('Could not decode this barcode.'); } var currentMode = 'text', currentFile = null, lastGrid = null, lastParams = null; function setMode(mode) { currentMode = mode; $('textWrap').hidden = mode !== 'text'; $('fileWrap').hidden = mode !== 'file'; $('btnText').classList.toggle('active', mode === 'text'); $('btnFile').classList.toggle('active', mode === 'file'); updateCapacity(); } function updateCapacity() { var N = +$('size').value, bpc = +$('palette').value; var used = currentMode === 'text' ? new TextEncoder().encode($('message').value).length : (currentFile ? currentFile.size : 0); var cap = C.capacityFor(N, bpc, 20); var pct = Math.min(100, cap ? used / cap * 100 : 0); $('capBar').style.width = pct + '%'; $('capBar').classList.toggle('over', used > cap); $('capText').innerHTML = '<span>' + fmtSize(used) + '</span><span>' + fmtSize(cap) + (used > cap ? ' — too large' : '') + '</span>'; } function autoGrow(el) { el.style.height = 'auto'; el.style.height = Math.min(260, Math.max(110, el.scrollHeight)) + 'px'; } function genPassword() { var words = ['amber', 'basalt', 'cobalt', 'delta', 'ember', 'flint', 'granite', 'harbor', 'indigo', 'jade', 'kernel', 'lunar', 'maple', 'nebula', 'onyx', 'prism', 'quartz', 'raven', 'sable', 'topaz', 'umber', 'vivid', 'willow', 'xenon', 'yarrow', 'zephyr']; var a = crypto.getRandomValues(new Uint32Array(4)); $('password').value = words[a[0] % words.length] + '-' + words[a[1] % words.length] + '-' + words[a[2] % words.length] + '-' + (a[3] % 1000); $('decodePassword').value = $('password').value; toast('Strong passphrase generated', 'success'); } async function generate() { try { var N = +$('size').value, bpc = +$('palette').value; var password = $('password').value; if (password.length < 6) throw new Error('Use a password of at least 6 characters.'); var name, data, note = ''; if (currentMode === 'text') { var txt = $('message').value; if (!txt) throw new Error('Type a message first.'); data = new TextEncoder().encode(txt); name = 'message.txt'; } else { if (!currentFile) throw new Error('Choose a file first.'); var cap = C.capacityFor(N, bpc, Math.min(60, currentFile.name.length)); var prep = await prepareFile(currentFile, cap); data = prep.data; name = prep.name; note = prep.note || ''; } status('Encrypting with AES-256-GCM...', 'working'); var plain = C.makePlaintext(currentMode === 'text' ? 'text' : 'file', name, data); var blob = await encryptBlob(plain, password); status('Building error-corrected barcode...', 'working'); var grid = C.encodeGrid(blob, bpc, N); lastGrid = grid; lastParams = { N: N, bpc: bpc }; renderBarcode($('preview'), grid, N, bpc); $('previewWrap').hidden = false; $('previewEmpty').hidden = true; $('download').disabled = false; var cap2 = C.capacityFor(N, bpc, name.length); detail(name + ' · ' + fmtSize(data.length) + ' of ' + fmtSize(cap2) + ' · ' + N + '×' + N + ' · ' + (bpc === 2 ? '4 colors' : '8 colors') + (note ? ' · ' + note : '')); status('Ready. Download the PNG and send it to your recipient.', 'ok'); toast('Plate generated successfully', 'success'); } catch (e) { status(e.message || String(e), 'err'); detail(''); toast(e.message || String(e), 'error'); } } function downloadBarcode() { if (!lastGrid) return; $('preview').toBlob(function (b) { var url = URL.createObjectURL(b), a = document.createElement('a'); a.href = url; a.download = 'plugnplay-' + lastParams.N + '-' + Date.now() + '.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000); toast('PNG downloaded', 'success'); }, 'image/png'); } async function doDecode() { try { var f = $('decodeFile').files[0]; if (!f) throw new Error('Choose or photograph a plugNplay code image first.'); $('resultWrap').hidden = true; status('Reading barcode...', 'working'); var out = await decodeImage(f, $('decodePassword').value, function (m) { status(m, 'working'); }); var r = out.result; if (r.kind === 'text') { $('resultText').value = new TextDecoder().decode(r.data); $('textResult').hidden = false; $('fileResult').hidden = true; } else { var blob = new Blob([r.data], { type: 'application/octet-stream' }); var url = URL.createObjectURL(blob); $('fileLink').href = url; $('fileLink').download = r.name || 'decoded-file.bin'; $('fileLink').textContent = 'Download ' + (r.name || 'decoded-file.bin') + ' (' + fmtSize(r.data.length) + ')'; $('textResult').hidden = true; $('fileResult').hidden = false; } $('resultWrap').hidden = false; $('resultEmpty').hidden = true; detail('Decoded ' + out.N + '×' + out.N + ' / ' + (out.bpc === 2 ? '4' : '8') + '-color · ' + out.corrections + ' symbol corrections · orientation ' + (out.orientation ? 'confirmed' : 'inferred')); status('Decrypted successfully.', 'ok'); toast('Decrypted successfully', 'success'); } catch (e) { status(e.message || String(e), 'err'); detail(''); toast(e.message || String(e), 'error'); } } function init() { $('tabEncode').addEventListener('click', function () { setTab('encode'); }); $('tabDecode').addEventListener('click', function () { setTab('decode'); }); $('btnText').addEventListener('click', function () { setMode('text'); }); $('btnFile').addEventListener('click', function () { setMode('file'); }); $('message').addEventListener('input', function () { autoGrow(this); updateCapacity(); }); $('size').addEventListener('change', updateCapacity); $('palette').addEventListener('change', updateCapacity); $('fileInput').addEventListener('change', function () { currentFile = this.files[0] || null; $('fileInfo').textContent = currentFile ? (currentFile.name + ' · ' + fmtSize(currentFile.size)) : 'No file chosen'; updateCapacity(); if (currentFile) toast('File selected: ' + currentFile.name, 'info'); }); $('generate').addEventListener('click', generate); $('download').addEventListener('click', downloadBarcode); $('decodeBtn').addEventListener('click', doDecode); $('togglePw').addEventListener('click', function () { var p = $('password'); p.type = p.type === 'password' ? 'text' : 'password'; this.innerHTML = p.type === 'password' ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path><circle cx="12" cy="12" r="3"></circle></svg>' : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-4.47 0-8.26-3.63-9.93-8.07M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>'; }); $('toggleDecodePw').addEventListener('click', function () { var p = $('decodePassword'); p.type = p.type === 'password' ? 'text' : 'password'; this.innerHTML = p.type === 'password' ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path><circle cx="12" cy="12" r="3"></circle></svg>' : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-4.47 0-8.26-3.63-9.93-8.07M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>'; }); $('genPw').addEventListener('click', genPassword); $('copyText').addEventListener('click', function () { navigator.clipboard.writeText($('resultText').value).then(function () { toast('Copied to clipboard', 'success'); status('Copied to clipboard.', 'ok'); }).catch(function () { toast('Copy failed', 'error'); }); }); var dropZone = document.querySelector('.drop'); ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(function (evt) { dropZone.addEventListener(evt, function (e) { e.preventDefault(); e.stopPropagation(); }, false); }); ['dragenter', 'dragover'].forEach(function (evt) { dropZone.addEventListener(evt, function () { dropZone.classList.add('drag-over'); }, false); }); ['dragleave', 'drop'].forEach(function (evt) { dropZone.addEventListener(evt, function () { dropZone.classList.remove('drag-over'); }, false); }); dropZone.addEventListener('drop', function (e) { var files = e.dataTransfer.files; if (files.length) { document.getElementById('fileInput').files = files; var event = new Event('change', { bubbles: true }); document.getElementById('fileInput').dispatchEvent(event); } }, false); var decodeDrop = document.querySelector('#decodePage .drop'); ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(function (evt) { decodeDrop.addEventListener(evt, function (e) { e.preventDefault(); e.stopPropagation(); }, false); }); ['dragenter', 'dragover'].forEach(function (evt) { decodeDrop.addEventListener(evt, function () { decodeDrop.classList.add('drag-over'); }, false); }); ['dragleave', 'drop'].forEach(function (evt) { decodeDrop.addEventListener(evt, function () { decodeDrop.classList.remove('drag-over'); }, false); }); decodeDrop.addEventListener('drop', function (e) { var files = e.dataTransfer.files; if (files.length) { document.getElementById('decodeFile').files = files; var event = new Event('change', { bubbles: true }); document.getElementById('decodeFile').dispatchEvent(event); } }, false); document.addEventListener('keydown', function (e) { if (e.ctrlKey || e.metaKey) { if (e.key === 'Enter') { e.preventDefault(); if (currentTab === 'encode') generate(); else doDecode(); } if (e.key === 'd') { e.preventDefault(); setTab(currentTab === 'encode' ? 'decode' : 'encode'); } } if (e.key === 'Escape') { document.querySelectorAll('input, textarea, select').forEach(function (el) { el.blur(); }); } }); $('togglePw').addEventListener('click', function () { var p = $('password'); p.type = p.type === 'password' ? 'text' : 'password'; this.innerHTML = p.type === 'password' ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path><circle cx="12" cy="12" r="3"></circle></svg>' : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-4.47 0-8.26-3.63-9.93-8.07M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>'; }); $('toggleDecodePw').addEventListener('click', function () { var p = $('decodePassword'); p.type = p.type === 'password' ? 'text' : 'password'; this.innerHTML = p.type === 'password' ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path><circle cx="12" cy="12" r="3"></circle></svg>' : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-4.47 0-8.26-3.63-9.93-8.07M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>'; }); $('genPw').addEventListener('click', genPassword); $('copyText').addEventListener('click', function () { navigator.clipboard.writeText($('resultText').value).then(function () { toast('Copied to clipboard', 'success'); status('Copied to clipboard.', 'ok'); }).catch(function () { toast('Copy failed', 'error'); }); }); autoGrow($('message')); updateCapacity(); if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js') .then(function (reg) { console.log('SW registered:', reg.scope); }) .catch(function (err) { console.log('SW registration failed:', err); }); } } window.__prism = { C: C, encryptBlob: encryptBlob, decryptBlob: decryptBlob, renderBarcode: renderBarcode, decodeImage: decodeImage, encodeBarcode: async function (text, password, opts) { opts = opts || {}; var N = opts.N || 129, bpc = opts.bpc || 2; var plain = C.makePlaintext('text', 'message.txt', new TextEncoder().encode(text)); var blob = await encryptBlob(plain, password); var grid = C.encodeGrid(blob, bpc, N); var cv = document.createElement('canvas'); renderBarcode(cv, grid, N, bpc); return { canvas: cv, dataURL: cv.toDataURL('image/png'), grid: grid, N: N, bpc: bpc }; }, decodeDataURL: async function (url, password) { return decodeImage(url, password); } }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init(); })();
+
+  // ============ LIVING INIT ============
+  var C = window.PrismCore;
+  var $ = function (id) { return document.getElementById(id); };
+  var currentTab = 'encode';
+  var currentMode = 'text';
+  var currentFile = null;
+  var lastGrid = null;
+  var lastParams = null;
+  var toastContainer = ;
+  
+  function fmtSize(n) {
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+    return (n / 1048576).toFixed(2) + ' MB';
+  }
+  
+  function rgb(c) { return 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')'; }
+  
+  function statusNode() { return ; }
+  function detailNode() { return ; }
+  
+  function status(msg, kind) {
+    var el = statusNode();
+    el.textContent = msg;
+    el.className = 'status ' + (kind || '');
+  }
+  
+  function detail(msg) { detailNode().textContent = msg || ''; }
+  
+  function toast(message, type) {
+    type = type || 'info';
+    var t = document.createElement('div');
+    t.className = 'toast ' + type;
+    t.innerHTML = '<span class="toast-message">' + message + '</span><button class="toast-close" aria-label="Dismiss"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>';
+    t.querySelector('.toast-close').addEventListener('click', function () { dismissToast(t); });
+    toastContainer.appendChild(t);
+    setTimeout(function () { dismissToast(t); }, 5000);
+  }
+  
+  function dismissToast(t) {
+    t.style.animation = 'slide-up-reveal 200ms cubic-bezier(0.4, 0, 1, 1) reverse';
+    setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 200);
+  }
+  
+  function setTab(which) {
+    currentTab = which;
+    var enc = which === 'encode';
+    .classList.toggle('active', enc);
+    .classList.toggle('active', !enc);
+    .setAttribute('aria-selected', String(enc));
+    .setAttribute('aria-selected', String(!enc));
+    .classList.toggle('active', enc);
+    .classList.toggle('active', !enc);
+    var page = ;
+    page.querySelectorAll('.card, .preview').forEach(function (el, i) {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px) scale(0.98)';
+      el.style.animation = 'none';
+      void el.offsetWidth;
+      el.style.animation = 'slide-up-reveal 1200ms cubic-bezier(0.16,1,0.3,1) ' + (i * 80) + 'ms forwards';
+    });
+    playClickSound();
+  }
+  
+  function setMode(mode) {
+    currentMode = mode;
+    .hidden = mode !== 'text';
+    .hidden = mode !== 'file';
+    .classList.toggle('active', mode === 'text');
+    .classList.toggle('active', mode === 'file');
+    updateCapacity();
+    playClickSound();
+  }
+  
+  function requireCrypto() {
+    if (!window.crypto || !crypto.subtle) throw new Error('WebCrypto unavailable. Open this file over http:');
+  }
+  
+  function deriveKey(password, salt) {
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey'])
+      .then(function (base) {
+        return crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: salt, iterations: 250000, hash: 'SHA-256' },
+          base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
+        );
+      });
+  }
+  
+  async function encryptBlob(plain, password) {
+    requireCrypto();
+    var salt = crypto.getRandomValues(new Uint8Array(C.SALT_LEN));
+    var nonce = crypto.getRandomValues(new Uint8Array(12));
+    var key = await deriveKey(password, salt);
+    var ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce }, key, plain));
+    var out = new Uint8Array(salt.length + nonce.length + ct.length);
+    out.set(salt, 0); out.set(nonce, salt.length); out.set(ct, salt.length + nonce.length);
+    return out;
+  }
+  
+  async function decryptBlob(blob, password) {
+    requireCrypto();
+    if (blob.length < C.SALT_LEN + 12 + 16) throw new Error('Encrypted payload is too short');
+    var salt = blob.subarray(0, C.SALT_LEN);
+    var nonce = blob.subarray(C.SALT_LEN, C.SALT_LEN + 12);
+    var ct = blob.subarray(C.SALT_LEN + 12);
+    var key = await deriveKey(password, salt);
+    return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: nonce }, key, ct));
+  }
+  
+  function loadImage(src) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { reject(new Error('Could not load that image')); };
+      img.src = (typeof src === 'string') ? src : URL.createObjectURL(src);
+    });
+  }
+  
+  function canvasBlob(canvas, type, q) {
+    return new Promise(function (resolve, reject) {
+      canvas.toBlob(function (b) { b ? resolve(b) : reject(new Error('Canvas export failed')); }, type, q);
+    });
+  }
+  
+  function renameExt(name, ext) {
+    var i = String(name || '').lastIndexOf('.'); return (i > 0 ? name.slice(0, i) : (name || 'image')) + ext;
+  }
+  
+  async function prepareFile(file, cap) {
+    if (file.type && file.type.indexOf('image/') === 0) {
+      var img = await loadImage(file);
+      var scale = Math.min(1, 1400 / Math.max(img.width, img.height));
+      for (var q = 0.84; q >= 0.2; q -= 0.08) {
+        var c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.width * scale));
+        c.height = Math.max(1, Math.round(img.height * scale));
+        var ctx = c.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        var blob = await canvasBlob(c, 'image/jpeg', q);
+        if (blob.size <= cap) return { data: new Uint8Array(await blob.arrayBuffer()), name: renameExt(file.name, '.jpg'), note: 'image compressed ' + fmtSize(file.size) + ' → ' + fmtSize(blob.size) };
+        scale *= 0.82; if (scale < 0.06) break;
+      }
+      throw new Error('Image too large. Use a smaller/lower-detail photo or a larger barcode setting.');
+    }
+    var buf = new Uint8Array(await file.arrayBuffer());
+    if (buf.length > cap) throw new Error('File is ' + fmtSize(buf.length) + ', capacity is ' + fmtSize(cap) + '. Use a smaller file or an image (images are auto-compressed).');
+    return { data: buf, name: file.name || 'file.bin' };
+  }
+  
+  function renderBarcode(canvas, grid, N, bpc) {
+    var cell = N <= 129 ? 6 : (N <= 161 ? 5 : 4);
+    var quiet = 4, size = (N + quiet * 2) * cell;
+    canvas.width = size; canvas.height = size;
+    canvas.style.width = '100%'; canvas.style.height = 'auto';
+    var ctx = canvas.getContext('2d'); ctx.imageSmoothingEnabled = false;
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, size, size);
+    var pal = C.PALETTES[bpc].map(rgb);
+    var X = function (c) { return (c + quiet) * cell; };
+    var Y = function (r) { return (r + quiet) * cell; };
+    for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) {
+      var v = grid[r * N + c]; if (v === 255) continue;
+      ctx.fillStyle = pal[v]; ctx.fillRect(X(c), Y(r), cell, cell);
+    }
+    for (var c = 8; c < N - 8; c++) { ctx.fillStyle = (c % 2) ? '#0b1220' : '#f2b400'; ctx.fillRect(X(c), Y(7), cell, cell); }
+    for (var r = 8; r < N - 8; r++) { ctx.fillStyle = (r % 2) ? '#0b1220' : '#f2b400'; ctx.fillRect(X(7), Y(r), cell, cell); }
+    function finder(gr, gc, color) {
+      for (var rr = 0; rr < 7; rr++) for (var cc = 0; cc < 7; cc++) {
+        var f; if (rr === 0 || rr === 6 || cc === 0 || cc === 6) f = '#0b1220';
+        else if (rr >= 2 && rr <= 4 && cc >= 2 && cc <= 4) f = rgb(color); else f = '#fff';
+        ctx.fillStyle = f; ctx.fillRect(X(gc + cc), Y(gr + rr), cell, cell);
+      }
+    }
+    finder(0, 0, C.FINDER_RGB.TL); finder(0, N - 7, C.FINDER_RGB.TR); finder(N - 7, 0, C.FINDER_RGB.BL);
+    var ab = N - 7;
+    for (var ar = 0; ar < 5; ar++) for (var ac = 0; ac < 5; ac++) {
+      var f2; if (ar === 0 || ar === 4 || ac === 0 || ac === 4) f2 = '#0b1220';
+      else if (ar === 2 && ac === 2) f2 = rgb(C.ALIGN_RGB); else f2 = '#fff';
+      ctx.fillStyle = f2; ctx.fillRect(X(ab + ac), Y(ab + ar), cell, cell);
+    }
+  }
+  
+  function orderedFinders(data, w, h, finders) {
+    var colorFs = C.detectFindersByColor(data, w, h);
+    if (colorFs) { var m = {}; colorFs.forEach(function (f) { m[f.key] = f; }); if (m.TL && m.TR && m.BL) return { TL: m.TL, TR: m.TR, BL: m.BL, classified: true, geom: 0 }; }
+    var sel = C.selectFinders(data, w, h, finders);
+    if (sel) return { TL: sel.TL, TR: sel.TR, BL: sel.BL, classified: true, geom: sel.geom };
+    var fs = finders.slice(0, 3); var best = null;
+    for (var i = 0; i < fs.length; i++) for (var j = i + 1; j < fs.length; j++) {
+      var d = Math.hypot(fs[i].x - fs[j].x, fs[i].y - fs[j].y); if (!best || d > best.d) best = { d: d, a: i, b: j };
+    } if (!best) return null;
+    var tlIdx = [0, 1, 2].filter(function (k) { return k !== best.a && k !== best.b; })[0];
+    return { TL: fs[tlIdx], TR: fs[best.a], BL: fs[best.b], classified: false };
+  }
+  
+  async function decodeImage(src, password, log) {
+    requireCrypto(); if (!password) throw new Error('Enter the password to decrypt.');
+    var img = await loadImage(src);
+    var scale = Math.min(1, 1400 / Math.max(img.width, img.height));
+    var w = Math.max(1, Math.round(img.width * scale)), h = Math.max(1, Math.round(img.height * scale));
+    var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    var ctx = cv.getContext('2d', { willReadFrequently: true }); ctx.drawImage(img, 0, 0, w, h);
+    var id = ctx.getImageData(0, 0, w, h);
+    if (log) log('Locating finder markers...');
+    var finders = C.detectFinders(id.data, w, h);
+    if (finders.length < 3) throw new Error('No plugNplay code found. Show the full barcode with all three corner markers and the lime marker in frame.');
+    var ordered = orderedFinders(id.data, w, h, finders); if (!ordered) throw new Error('Could not identify barcode corners.');
+    if (ordered.classified) { ordered.TL = C.refineFinder(id.data, w, h, ordered.TL, C.FINDER_RGB.TL) || ordered.TL; ordered.TR = C.refineFinder(id.data, w, h, ordered.TR, C.FINDER_RGB.TR) || ordered.TR; ordered.BL = C.refineFinder(id.data, w, h, ordered.BL, C.FINDER_RGB.BL) || ordered.BL; }
+    var mods = finders.map(function (f) { return f.m; }).sort(function (a, b) { return a - b; });
+    var medMod = mods[Math.floor(mods.length / 2)] || 4;
+    if (log) log('Reading alignment marker...');
+    var f = 0.99;
+    var expectedAlign = [ f * (ordered.TR.x + ordered.BL.x) - (2 * f - 1) * ordered.TL.x, f * (ordered.TR.y + ordered.BL.y) - (2 * f - 1) * ordered.TL.y ];
+    var align = C.detectAlign(id.data, w, h, medMod, expectedAlign);
+    var lastErr = null; var trials = [];
+    C.GRIDS.forEach(function (N) { [2, 3].forEach(function (bpc) { trials.push({ N: N, bpc: bpc }); }); });
+    for (var ti = 0; ti < trials.length; ti++) {
+      var N = trials[ti].N, bpc = trials[ti].bpc;
+      var gpts = [[3.5, 3.5], [N - 3.5, 3.5], [3.5, N - 3.5]];
+      var ipts = [[ordered.TL.x, ordered.TL.y], [ordered.TR.x, ordered.TR.y], [ordered.BL.x, ordered.BL.y]];
+      if (align) { gpts.push([N - 4.5, N - 4.5]); ipts.push([align.x, align.y]); }
+      else { gpts.push([N - 0.5, N - 0.5]); ipts.push([ordered.TR.x + ordered.BL.x - ordered.TL.x, ordered.TR.y + ordered.BL.y - ordered.TL.y]); }
+      var H = C.homography(gpts, ipts); if (!H) continue;
+      var grid = new Uint8Array(N * N).fill(255), reserved = C.buildReserved(N);
+      var modPx = Math.hypot(ordered.TR.x - ordered.TL.x, ordered.TR.y - ordered.TL.y) / (N - 7);
+      var rad = Math.max(1, modPx * 0.22);
+      for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) {
+        if (reserved[r][c]) continue;
+        var pt = H(c + 0.5, r + 0.5); if (pt[0] < 0 || pt[1] < 0 || pt[0] >= w || pt[1] >= h) continue;
+        var col = C.sampleAvg(id.data, w, h, pt[0], pt[1], rad);
+        grid[r * N + c] = C.nearestPalette(col, bpc);
+      }
+      try { var dec = C.decodeGrid(grid, bpc, N); if (log) log('Correcting errors (' + dec.corrections + ' symbols) and decrypting...');
+        var plain = await decryptBlob(dec.blob, password); var out = C.parsePlaintext(plain);
+        return { result: out, corrections: dec.corrections, N: N, bpc: bpc, orientation: ordered.classified };
+      } catch (e) { if (e && e.name === 'OperationError') throw new Error('Wrong password or corrupted barcode.'); lastErr = e; }
+    } throw lastErr || new Error('Could not decode this barcode.');
+  }
+  
+  function updateCapacity() {
+    var N = +__TEXT	__DATA	__OBJC	others	dec	hex.value, bpc = +.value;
+    var used = currentMode === 'text' ? new TextEncoder().encode(.value).length : (currentFile ? currentFile.size : 0);
+    var cap = C.capacityFor(N, bpc, 20);
+    var pct = Math.min(100, cap ? used / cap * 100 : 0);
+    .style.width = pct + '%';
+    .classList.toggle('over', used > cap);
+    .innerHTML = '<span>' + fmtSize(used) + '</span><span>' + fmtSize(cap) + (used > cap ? ' — too large' : '') + '</span>';
+  }
+  
+  function autoGrow(el) { el.style.height = 'auto'; el.style.height = Math.min(260, Math.max(110, el.scrollHeight)) + 'px'; }
+  
+  function genPassword() {
+    var words = ['amber', 'basalt', 'cobalt', 'delta', 'ember', 'flint', 'granite', 'harbor', 'indigo', 'jade', 'kernel', 'lunar', 'maple', 'nebula', 'onyx', 'prism', 'quartz', 'raven', 'sable', 'topaz', 'umber', 'vivid', 'willow', 'xenon', 'yarrow', 'zephyr'];
+    var a = crypto.getRandomValues(new Uint32Array(4));
+    .value = words[a[0] % words.length] + '-' + words[a[1] % words.length] + '-' + words[a[2] % words.length] + '-' + (a[3] % 1000);
+    .value = .value;
+    toast('Strong passphrase generated', 'success'); playClickSound(); haptic([10, 50, 10]);
+  }
+  
+  async function generate() {
+    try {
+      var N = +__TEXT	__DATA	__OBJC	others	dec	hex.value, bpc = +.value;
+      var password = .value;
+      if (password.length < 6) throw new Error('Use a password of at least 6 characters.');
+      var name, data, note = '';
+      if (currentMode === 'text') { var txt = .value; if (!txt) throw new Error('Type a message first.'); data = new TextEncoder().encode(txt); name = 'message.txt'; }
+      else { if (!currentFile) throw new Error('Choose a file first.'); var cap = C.capacityFor(N, bpc, Math.min(60, currentFile.name.length)); var prep = await prepareFile(currentFile, cap); data = prep.data; name = prep.name; note = prep.note || ''; }
+      status('Encrypting with AES-256-GCM...', 'working');
+      var plain = C.makePlaintext(currentMode === 'text' ? 'text' : 'file', name, data);
+      var blob = await encryptBlob(plain, password);
+      status('Building error-corrected barcode...', 'working');
+      var grid = C.encodeGrid(blob, bpc, N);
+      lastGrid = grid; lastParams = { N: N, bpc: bpc };
+      renderBarcode(, grid, N, bpc);
+      .hidden = false; .hidden = true; .disabled = false;
+      var cap2 = C.capacityFor(N, bpc, name.length);
+      detail(name + ' · ' + fmtSize(data.length) + ' of ' + fmtSize(cap2) + ' · ' + N + '×' + N + ' · ' + (bpc === 2 ? '4 colours' : '8 colours') + (note ? ' · ' + note : ''));
+      status('Ready. Download the PNG and send it to your recipient.', 'ok');
+      toast('Plate generated successfully', 'success');
+      playGenerateSound(); haptic([20, 50, 20, 50, 20]);
+      spawnParticles(window.innerWidth / 2, window.innerHeight / 2, 40, 'hsl(45, 100%, 60%)');
+    } catch (e) { status(e.message || String(e), 'err'); detail(''); toast(e.message || String(e), 'error'); playErrorSound(); haptic([50, 50, 50]); }
+  }
+  
+  function downloadBarcode() {
+    if (!lastGrid) return;
+    .toBlob(function (b) {
+      var url = URL.createObjectURL(b), a = document.createElement('a');
+      a.href = url; a.download = 'plugnplay-' + lastParams.N + '-' + Date.now() + '.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      toast('PNG downloaded', 'success'); playClickSound(); haptic([10]);
+    }, 'image/png');
+  }
+  
+  async function doDecode() {
+    try {
+      var f = .files[0];
+      if (!f) throw new Error('Choose or photograph a plugNplay code image first.');
+      .hidden = true;
+      status('Reading barcode...', 'working');
+      var out = await decodeImage(f, .value, function (m) { status(m, 'working'); });
+      var r = out.result;
+      if (r.kind === 'text') { .value = new TextDecoder().decode(r.data); .hidden = false; .hidden = true; }
+      else { var blob = new Blob([r.data], { type: 'application/octet-stream' }); var url = URL.createObjectURL(blob); .href = url; .download = r.name || 'decoded-file.bin'; .textContent = 'Download ' + (r.name || 'decoded-file.bin') + ' (' + fmtSize(r.data.length) + ')'; .hidden = true; .hidden = false; }
+      .hidden = false; .hidden = true;
+      detail('Decoded ' + out.N + '×' + out.N + ' / ' + (out.bpc === 2 ? '4' : '8') + '-colour · ' + out.corrections + ' symbol corrections · orientation ' + (out.orientation ? 'confirmed' : 'inferred'));
+      status('Decrypted successfully.', 'ok');
+      toast('Decrypted successfully', 'success');
+      playDecodeSound(); haptic([20, 50, 20, 50, 20]);
+      spawnParticles(window.innerWidth / 2, window.innerHeight / 2, 30, 'hsl(140, 100%, 50%)');
+    } catch (e) { status(e.message || String(e), 'err'); detail(''); toast(e.message || String(e), 'error'); playErrorSound(); haptic([50, 50, 50]); }
+  }
+  
+  function init() {
+    .addEventListener('click', function () { setTab('encode'); });
+    .addEventListener('click', function () { setTab('decode'); });
+    .addEventListener('click', function () { setMode('text'); });
+    .addEventListener('click', function () { setMode('file'); });
+    .addEventListener('input', function () { autoGrow(this); updateCapacity(); });
+    __TEXT	__DATA	__OBJC	others	dec	hex.addEventListener('change', updateCapacity);
+    .addEventListener('change', updateCapacity);
+    .addEventListener('change', function () {
+      currentFile = this.files[0] || null;
+      .textContent = currentFile ? (currentFile.name + ' · ' + fmtSize(currentFile.size)) : 'No file chosen';
+      updateCapacity();
+      if (currentFile) { toast('File selected: ' + currentFile.name, 'info'); playClickSound(); }
+    });
+    .addEventListener('click', generate);
+    .addEventListener('click', downloadBarcode);
+    .addEventListener('click', doDecode);
+    .addEventListener('click', function () {
+      var p = ; p.type = p.type === 'password' ? 'text' : 'password';
+      this.innerHTML = p.type === 'password' ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path><circle cx="12" cy="12" r="3"></circle></svg>' : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-4.47 0-8.26-3.63-9.93-8.07M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>';
+      playClickSound();
+    });
+    .addEventListener('click', function () {
+      var p = ; p.type = p.type === 'password' ? 'text' : 'password';
+      this.innerHTML = p.type === 'password' ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path><circle cx="12" cy="12" r="3"></circle></svg>' : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-4.47 0-8.26-3.63-9.93-8.07M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>';
+      playClickSound();
+    });
+    .addEventListener('click', genPassword);
+    .addEventListener('click', function () {
+      navigator.clipboard.writeText(.value).then(function () { toast('Copied to clipboard', 'success'); status('Copied to clipboard.', 'ok'); playCopySound(); haptic([10]); }).catch(function () { toast('Copy failed', 'error'); playErrorSound(); });
+    });
+    
+    // Drag & drop
+    var dropZone = document.querySelector('.drop');
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(function (evt) {
+      dropZone.addEventListener(evt, function (e) { e.preventDefault(); e.stopPropagation(); }, false);
+    });
+    ['dragenter', 'dragover'].forEach(function (evt) {
+      dropZone.addEventListener(evt, function () { dropZone.classList.add('drag-over'); playClickSound(); }, false);
+    });
+    ['dragleave', 'drop'].forEach(function (evt) {
+      dropZone.addEventListener(evt, function () { dropZone.classList.remove('drag-over'); }, false);
+    });
+    dropZone.addEventListener('drop', function (e) {
+      var files = e.dataTransfer.files; if (files.length) {
+        document.getElementById('fileInput').files = files;
+        var event = new Event('change', { bubbles: true }); document.getElementById('fileInput').dispatchEvent(event);
+      }
+    }, false);
+    
+    var decodeDrop = document.querySelector('#decodePage .drop');
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(function (evt) {
+      decodeDrop.addEventListener(evt, function (e) { e.preventDefault(); e.stopPropagation(); }, false);
+    });
+    ['dragenter', 'dragover'].forEach(function (evt) {
+      decodeDrop.addEventListener(evt, function () { decodeDrop.classList.add('drag-over'); playClickSound(); }, false);
+    });
+    ['dragleave', 'drop'].forEach(function (evt) {
+      decodeDrop.addEventListener(evt, function () { decodeDrop.classList.remove('drag-over'); }, false);
+    });
+    decodeDrop.addEventListener('drop', function (e) {
+      var files = e.dataTransfer.files; if (files.length) {
+        document.getElementById('decodeFile').files = files;
+        var event = new Event('change', { bubbles: true }); document.getElementById('decodeFile').dispatchEvent(event);
+      }
+    }, false);
+    
+    // Keyboard shortcuts
+    document.addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey) {
+        if (e.key === 'Enter') { e.preventDefault(); if (currentTab === 'encode') generate(); else doDecode(); }
+        if (e.key === 'd') { e.preventDefault(); setTab(currentTab === 'encode' ? 'decode' : 'encode'); }
+      }
+      if (e.key === 'Escape') { document.querySelectorAll('input, textarea, select').forEach(function (el) { el.blur(); }); }
+    });
+    
+    // Focus sound for inputs
+    document.querySelectorAll('input, textarea, select').forEach(function(el) {
+      el.addEventListener('focus', function() { playClickSound(); });
+    });
+    
+    autoGrow(); updateCapacity();
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js')
+        .then(function (reg) { console.log('SW registered:', reg.scope); })
+        .catch(function (err) { console.log('SW registration failed:', err); });
+    }
+  }
+  
+  window.__prism = { C: C, encryptBlob: encryptBlob, decryptBlob: decryptBlob, renderBarcode: renderBarcode, decodeImage: decodeImage, encodeBarcode: async function (text, password, opts) { opts = opts || {}; var N = opts.N || 129, bpc = opts.bpc || 2; var plain = C.makePlaintext('text', 'message.txt', new TextEncoder().encode(text)); var blob = await encryptBlob(plain, password); var grid = C.encodeGrid(blob, bpc, N); var cv = document.createElement('canvas'); renderBarcode(cv, grid, N, bpc); return { canvas: cv, dataURL: cv.toDataURL('image/png'), grid: grid, N: N, bpc: bpc }; }, decodeDataURL: async function (url, password) { return decodeImage(url, password); } };
+  
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script></head><body><div class="cursor-glow" id="cursorGlow"></div><div class="cursor-ring" id="cursorRing"></div><canvas id="particleCanvas" style="position:fixed;inset:0;pointer-events:none;z-index:1;"></canvas><div class="shell"><header><div class="brand"><img src="plugnplay-icon.png" alt="plugNplay code" class="brand-logo" id="brandLogo"/><div><h1>plugNplay code</h1><div class="tag">A private plate for messages, photographs, and files.</div></div></header><div class="offline-badge">Local · Offline · No server</div></header><div class="tabs" role="tablist"><button class="tab active" id="tabEncode" role="tab" aria-selected="true" aria-controls="encodePage">Encode</button><button class="tab" id="tabDecode" role="tab" aria-selected="false" aria-controls="decodePage">Decode</button></div><section class="page active" id="encodePage" role="tabpanel" aria-labelledby="tabEncode"><div class="card animate-in stagger-1"><h2><span>01</span> Payload</h2><div class="segmented" role="tablist"><button class="active" id="btnText" role="tab" aria-selected="true" aria-controls="textPanel">Text</button><button id="btnFile" role="tab" aria-selected="false" aria-controls="filePanel">File / Photo</button></div><div class="field" id="textWrap"><label for="message">Message</label><textarea id="message" rows="7" placeholder="Compose your message..."></textarea></div><div class="field" id="fileWrap" hidden><label>File</label><label class="drop" for="fileInput" id="dropZone"><svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg><span class="drop-text">Tap or drag a file — images compress automatically</span><span class="drop-hint">or choose from your library</span><input type="file" id="fileInput" accept="*/*" capture="environment"></label><div class="fileInfo" id="fileInfo" aria-live="polite"></div></div><h2><span>02</span> Key</h2><div class="field"><label for="password">Password — send by a separate channel</label><div class="pwrow"><input type="password" id="password" placeholder="At least 6 characters" autocomplete="off" aria-describedby="pwHelp"><button class="btn btn-secondary btn-icon" id="togglePw" title="Show / hide" aria-label="Toggle password visibility"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button><button class="btn btn-secondary" id="genPw" title="Generate a strong passphrase">Generate</button></div><span id="pwHelp" style="font-family:var(--font-mono);font-size:0.55rem;color:var(--ink-muted);margin-top:10px;display:block;">Use a unique, memorable passphrase. Send separately from the plate.</span></div><h2><span>03</span> Plate</h2><div class="row" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;"><div class="field"><label for="size">Grid</label><select id="size"><option value="129">129 × 129 — Compact</option><option value="161" selected>161 × 161 — Balanced</option><option value="201">201 × 201 — Large</option></select></div><div class="field"><label for="palette">Palette</label><select id="palette"><option value="2" selected>4 Colours — Robust</option><option value="3">8 Colours — Dense</option></select></div></div><div class="meter"><span id="capBar"></span></div><div class="captext" id="capText"><span>0 B</span><span>0 B</span></div><button class="btn btn-primary" id="generate" style="margin-top:10px;">Generate Encrypted Plate</button><div class="status" id="status" aria-live="polite"></div><div class="detail" id="detail" aria-live="polite"></div></div><div class="card preview animate-in stagger-2"><h2>Your Plate</h2><div id="previewWrap" hidden style="width:100%;display:flex;flex-direction:column;align-items:center;"><canvas id="preview" aria-label="Generated barcode"></canvas><div class="plate-caption">Fig. 01 · Encrypted Plate</div><div class="actions"><button class="btn btn-primary" id="download">Download Plate</button></div></div><div class="empty" id="previewEmpty">Compose a payload and the plate will appear here. Print it, screenshot it, or send the PNG.</div></div></section><section class="page" id="decodePage" role="tabpanel" aria-labelledby="tabDecode"><div class="card animate-in stagger-1"><h2><span>01</span> Plate Image</h2><div class="field"><label class="drop" for="decodeFile" id="decodeDrop"><svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg><span class="drop-text">Tap to choose a plate or take a photograph</span><span class="drop-hint">Camera or photo library</span><input type="file" id="decodeFile" accept="image/*" capture="environment"></label></div><h2><span>02</span> Key</h2><div class="field"><label for="decodePassword">Password</label><div class="pwrow"><input type="password" id="decodePassword" placeholder="The password the sender gave you" autocomplete="off"><button class="btn btn-secondary btn-icon" id="toggleDecodePw" title="Show / hide" aria-label="Toggle password visibility"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div><button class="btn btn-primary" id="decodeBtn" style="margin-top:10px;">Decode &amp; Decrypt</button><div class="status" id="statusDecode" aria-live="polite"></div></div><div class="card animate-in stagger-2"><h2>Recovered</h2><div id="resultWrap" hidden><div id="textResult" class="result"><textarea id="resultText" readonly></textarea><button class="btn btn-secondary" id="copyText" style="margin-top:16px; width: 100%;">Copy Text</button></div><div id="fileResult" class="result filecard" hidden><a id="fileLink" href="#" download>Download File</a></div><div class="detail" id="detailDecode" aria-live="polite"></div></div><div class="empty" id="resultEmpty">Load a plate, enter the password, and the secret appears here.</div></div></section><footer><div class="note"><b>Security</b><br>AES-256-GCM with PBKDF2-SHA256 (250,000 iterations). The plate contains only ciphertext — anyone who sees it still needs the password. Use a long, unique password and send it by a different channel.</div><div class="note"><b>Capture</b><br>Keep all four markers (three corners + lime square) in frame. Avoid glare. Use the largest grid your printer or screen can show sharply. Reed–Solomon corrects up to 16 damaged symbols per 223-byte block.</div></footer></div><div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div></body></html>
