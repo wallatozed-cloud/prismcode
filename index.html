@@ -350,21 +350,29 @@ footer .note{max-width:680px;line-height:1.9.}
 (function () {
   'use strict';
   
-  // --- Particle System ---
-  const particleCanvas = document.getElementById('particleCanvas');
-  const pctx = particleCanvas.getContext('2d');
+  // --- Particle System (initialized in init) ---
+  let particleCanvas = null;
+  let pctx = null;
   let particles = [];
   let dpr = window.devicePixelRatio || 1;
   
+  function initParticleCanvas() {
+    particleCanvas = document.getElementById('particleCanvas');
+    if (!particleCanvas) return;
+    pctx = particleCanvas.getContext('2d');
+    resizeParticleCanvas();
+    window.addEventListener('resize', resizeParticleCanvas);
+    animateParticles();
+  }
+  
   function resizeParticleCanvas() {
+    if (!particleCanvas) return;
     particleCanvas.width = window.innerWidth * dpr;
     particleCanvas.height = window.innerHeight * dpr;
     particleCanvas.style.width = window.innerWidth + 'px';
     particleCanvas.style.height = window.innerHeight + 'px';
     pctx.scale(dpr, dpr);
   }
-  resizeParticleCanvas();
-  window.addEventListener('resize', resizeParticleCanvas);
   
   function spawnParticles(x, y, count, color) {
     for (let i = 0; i < count; i++) {
