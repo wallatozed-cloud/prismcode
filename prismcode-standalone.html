@@ -1,519 +1,1576 @@
-<!doctype html><html lang="en"><head><!-- plugNplay code - Private Plates | MIT License | (c) 2024 plugNplay Studios | https://github.com/wallatozed-cloud/prismcode --><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>plugNplay code - Private Plates</title><meta name="description" content="A private plate for messages, photographs, and files. Encrypt, encode, scan, decrypt."><meta name="theme-color" content="#0a0a0a"><link rel="manifest" href="manifest.json"><link rel="icon" href="plugnplay-icon.png" sizes="any"><link rel="apple-touch-icon" href="plugnplay-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="plugNplay code"><meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"><style>/* ============ PLUGNPLAY CODE - LIVING EDITION ============ */
+<!doctype html>
+<!--
+  MIT License — © plugNplay Studios
+  plugNplay code: private plates for messages, photographs, and files.
+  Fully client-side. No server, no upload, no tracking.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#030305">
+<meta name="description" content="plugNplay code — a private plate for messages, photographs, and files. AES-256-GCM, offline, no server.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="plugNplay">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="plugnplay-icon.png">
+<link rel="apple-touch-icon" href="plugnplay-icon.png">
+<title>🐴 plugNplay code - Private Plates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ===== Luxury tier design tokens ===== */
 :root{
-  /* The void - deep, warm, alive */
-  --void:#040306;--void-elevated:#0c0a0f;--surface:#141118;--surface-elevated:#1c1820;--surface-hover:#24202a;
-  --border:#3a3442;--border-soft:#2a2632;--border-focus:#e8c85c;--border-glow:#e8c843;
-
-  /* Ink - warm, human, breathing */
-  --ink:#fdfaf6;--ink-soft:#e8e0d8;--ink-muted:#b8b0a8;--ink-disabled:#787068;
-  --ink-on-gold:#1a140c;--ink-on-void:#fefbf7;
-
-  /* Gold - the soul color, warm honey amber */
-  --gold-50:#fffef8;--gold-100:#fef9eb;--gold-200:#fdf0c8;--gold-300:#fae490;
-  --gold-400:#f5d45c;--gold-500:#ecc03a;--gold-600:#c8a02e;--gold-700:#9d7d24;
-  --gold-800:#735c1c;--gold-900:#4d3d12;--gold-950:#2e240a;
-
-  /* Accent jewels - rare, precious */
-  --emerald:#0ec97a;--emerald-glow:rgba(14,201,122,0.35);
-  --ruby:#f03a5a;--ruby-glow:rgba(240,58,90,0.35);
-  --amber:#f5a623;--sapphire:#3a8eff;
-
-  /* Gradients - dimensional, breathing */
-  --grad-gold:linear-gradient(135deg,#fdf0c8 0%,#f5d45c 20%,#ecc03a 40%,#c8a02e 60%,#9d7d24 80%,#735c1c 100%);
-  --grad-gold-soft:linear-gradient(135deg,rgba(236,192,58,0.1) 0%,rgba(236,192,58,0.02) 100%);
-  --grad-gold-radial:radial-gradient(ellipse at center,rgba(236,192,58,0.2) 0%,transparent 70%);
-  --grad-surface:linear-gradient(155deg,#1a1622 0%,#0f0d14 100%);
-  --grad-void:radial-gradient(ellipse 120% 80% at 50% -40%,rgba(236,192,58,0.06) 0%,transparent 55%),radial-gradient(ellipse 80% 60% at 100% 120%,rgba(14,201,122,0.025) 0%,transparent 50%),radial-gradient(ellipse 60% 40% at -20% 40%,rgba(58,142,255,0.015) 0%,transparent 45%),#040306;
-  --grad-gold-text:linear-gradient(135deg,#fffef8 0%,#fdf0c8 20%,#f5d45c 40%,#ecc03a 60%,#c8a02e 80%,#9d7d24 100%);
-  --grad-card:linear-gradient(155deg,#1e1a28 0%,#121018 100%);
-  --grad-breath:linear-gradient(180deg,rgba(236,192,58,0.03) 0%,transparent 50%,rgba(14,201,122,0.02) 100%);
-
-  /* Shadows - deep, mysterious, golden */
-  --shadow-xs:0 1px 3px rgba(0,0,0,0.5),0 1px 1px rgba(0,0,0,0.3);
-  --shadow-sm:0 3px 8px rgba(0,0,0,0.55),0 1px 3px rgba(0,0,0,0.35);
-  --shadow-md:0 10px 32px rgba(0,0,0,0.6),0 4px 16px rgba(0,0,0,0.4);
-  --shadow-lg:0 24px 64px rgba(0,0,0,0.65),0 12px 32px rgba(0,0,0,0.45);
-  --shadow-xl:0 40px 100px rgba(0,0,0,0.7),0 20px 48px rgba(0,0,0,0.5);
-  --shadow-gold:0 0 40px rgba(236,192,58,0.25),0 0 80px rgba(236,192,58,0.1);
-  --shadow-gold-strong:0 0 60px rgba(236,192,58,0.4),0 0 120px rgba(236,192,58,0.2);
-  --shadow-inner:inset 0 2px 12px rgba(0,0,0,0.5),inset 0 1px 1px rgba(255,255,255,0.02);
-
-  /* Radii - organic, generous */
-  --radius-xs:8px;--radius-sm:12px;--radius-md:16px;--radius-lg:22px;
-  --radius-xl:28px;--radius-2xl:36px;--radius-full:9999px;
-
-  /* Motion - organic, springy, alive */
-  --ease-out:cubic-bezier(0.16,1,0.3,1);--ease-spring:cubic-bezier(0.25,1.4,0.5,1);
-  --ease-snappy:cubic-bezier(0.2,0,0,1);--ease-gentle:cubic-bezier(0.25,0.46,0.45,0.94);
-  --ease-bounce:cubic-bezier(0.34,1.6,0.64,1);--ease-elastic:cubic-bezier(0.175,0.885,0.32,1.275);
-  --dur-fast:100ms;--dur-base:200ms;--dur-slow:400ms;--dur-luxury:700ms;--dur-magic:1200ms;
-
-  /* Z-depth */
-  --z-bg:-2;--z-base:1;--z-raised:10;--z-sticky:50;--z-overlay:100;
-  --z-modal:300;--z-toast:400;--z-tooltip:500;--z-cursor:9999;
-
-  /* Typography - expressive, human */
+  --abyss:#030305; --abyss-elevated:#08090c;
+  --surface:#0d0f12; --surface-elevated:#121418; --surface-hover:#1a1d22;
+  --border:#2a2e35; --border-soft:#1e2228; --border-focus:#d4a843;
+  --ink:#faf8f5; --ink-soft:#d4d0c8; --ink-muted:#9a958c; --ink-disabled:#6a655c;
+  --ink-on-gold:#0f0c08;
+  --gold-100:#fdf1d8; --gold-200:#f9e3ac; --gold-300:#f2d580; --gold-400:#eccc5a;
+  --gold-500:#e5c04a; --gold-600:#c9a03d; --gold-700:#a38230; --gold-800:#7d6425; --gold-950:#3d2e12;
+  --emerald:#10b981; --emerald-glow:rgba(16,185,129,.4);
+  --ruby:#f43f5e; --ruby-glow:rgba(244,63,94,.4); --amber:#fbbf24;
+  --grad-gold:linear-gradient(135deg,#f9e3ac 0%,#eccc5a 25%,#d4a843 50%,#b88d36 75%,#946f2b 100%);
+  --grad-gold-soft:linear-gradient(135deg,rgba(228,200,74,.12) 0%,rgba(212,168,67,.06) 100%);
+  --grad-gold-text:linear-gradient(135deg,#fff8e7 0%,#f2d580 30%,#e5c04a 60%,#b88d36 100%);
+  --grad-card:linear-gradient(145deg,#14181d 0%,#0e1115 100%);
+  --grad-void:radial-gradient(ellipse 80% 60% at 50% -20%,rgba(212,168,67,.08) 0%,transparent 60%),#030305;
+  --shadow-sm:0 2px 6px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.3);
+  --shadow-md:0 8px 24px rgba(0,0,0,.5),0 4px 12px rgba(0,0,0,.35);
+  --shadow-lg:0 20px 48px rgba(0,0,0,.55),0 8px 24px rgba(0,0,0,.4);
+  --shadow-gold:0 0 30px rgba(212,168,67,.3),0 0 60px rgba(212,168,67,.15);
+  --shadow-inner:inset 0 2px 8px rgba(0,0,0,.4),inset 0 1px 1px rgba(255,255,255,.03);
+  --radius-sm:10px; --radius-md:14px; --radius-lg:18px; --radius-xl:24px; --radius-full:9999px;
+  --ease-out:cubic-bezier(.16,1,.3,1); --ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --ease-elastic:cubic-bezier(.175,.885,.32,1.275);
+  --dur-fast:120ms; --dur-base:220ms; --dur-slow:380ms; --dur-luxury:600ms;
   --font-display:"Cormorant Garamond",Georgia,serif;
   --font-ui:"Space Grotesk",system-ui,-apple-system,sans-serif;
   --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
 }
-
-/* Light mode - warm paper, golden hour */
-@media (prefers-color-scheme:light){
-  :root{
-    --void:#fefbf6;--void-elevated:#ffffff;--surface:#faf7f2;--surface-elevated:#ffffff;--surface-hover:#f0ebe0;
-    --border:#e8e0d0;--border-soft:#efe8da;--ink:#1a1610;--ink-soft:#4a4338;--ink-muted:#8a8478;
-    --ink-on-gold:#1a140c;--ink-on-void:#1a1610;
-    --grad-void:radial-gradient(ellipse 120% 80% at 50% -40%,rgba(236,192,58,0.05) 0%,transparent 55%),radial-gradient(ellipse 80% 60% at 100% 120%,rgba(14,201,122,0.02) 0%,transparent 50%),radial-gradient(ellipse 60% 40% at -20% 40%,rgba(58,142,255,0.015) 0%,transparent 45%),#fefbf6;
-    --grad-surface:linear-gradient(155deg,#ffffff 0%,#faf7f2 100%);
-    --grad-card:linear-gradient(155deg,#fefefe 0%,#f5f0e8 100%);
-    --shadow-xs:0 1px 3px rgba(0,0,0,0.06),0 1px 1px rgba(0,0,0,0.04);
-    --shadow-sm:0 3px 8px rgba(0,0,0,0.07),0 1px 3px rgba(0,0,0,0.05);
-    --shadow-md:0 10px 32px rgba(0,0,0,0.08),0 4px 16px rgba(0,0,0,0.06);
-    --shadow-lg:0 24px 64px rgba(0,0,0,0.1),0 12px 32px rgba(0,0,0,0.08);
-    --shadow-xl:0 40px 100px rgba(0,0,0,0.12),0 20px 48px rgba(0,0,0,0.1);
-  }
-}
-
-/* Reduced motion - respect always */
-@media (prefers-reduced-motion:reduce){
-  *, *::before, *::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}
-  html{scroll-behavior:auto;}
-}
-
-/* ============ RESET & FOUNDATION ============ */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{font-size:16px;scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
-@media (max-width:480px){html{font-size:15px;}}
-@media (max-width:360px){html{font-size:14px;}}
-
-@keyframes breathe{0%,100%{transform:scale(1);opacity:0.4;}50%{transform:scale(1.02);opacity:0.6;}}
-@keyframes float-gentle{0%,100%{transform:translateY(0) rotate(0deg);}33%{transform:translateY(-8px) rotate(0.3deg);}66%{transform:translateY(-4px) rotate(-0.2deg);}}
-@keyframes pulse-ring{0%{transform:scale(1);opacity:0.5;}100%{transform:scale(3);opacity:0;}}
-@keyframes shimmer-slow{0%{background-position:-200% 0;}100%{background-position:200% 0;}}
-@keyframes aurora{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
-@keyframes heartbeat{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
-@keyframes ripple-out{0%{transform:scale(0);opacity:0.6;}100%{transform:scale(4);opacity:0;}}
-@keyframes slide-up-reveal{from{opacity:0;transform:translateY(30px) scale(0.98);}to{opacity:1;transform:translateY(0) scale(1);}}
-@keyframes slide-down-reveal{from{opacity:0;transform:translateY(-30px) scale(0.98);}to{opacity:1;transform:translateY(0) scale(1);}}
-@keyframes fade-in{from{opacity:0;}to{opacity:1;}}
-@keyframes scale-in{from{opacity:0;transform:scale(0.9);}to{opacity:1;transform:scale(1);}}
-@keyframes text-reveal{from{opacity:0;transform:translateY(100%);}to{opacity:1;transform:translateY(0);}}
-@keyframes gold-pulse{0%,100%{box-shadow:0 0 20px rgba(236,192,58,0.3),0 0 40px rgba(236,192,58,0.1);}50%{box-shadow:0 0 40px rgba(236,192,58,0.5),0 0 80px rgba(236,192,58,0.25);}}
-@keyframes magnetic-draw{0%{transform:translate(var(--mx,0),var(--my,0)) scale(1);}50%{transform:translate(calc(var(--mx,0)*0.25),calc(var(--my,0)*0.25)) scale(1.02);}100%{transform:translate(0,0) scale(1);}}
-@keyframes particle-burst{0%{opacity:1;transform:scale(1) translate(0,0) rotate(0deg);}100%{opacity:0;transform:scale(0) translate(var(--tx,0),var(--ty,0)) rotate(var(--tr,0deg));}}
-@keyframes typewriter{from{width:0;}to{width:100%;}}
-@keyframes blink-caret{0%,50%{border-color:transparent;}51%,100%{border-color:var(--gold-500);}}
-
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-  font-family:var(--font-ui);font-size:1rem;line-height:1.7;color:var(--ink);
-  background:var(--grad-void);min-height:100vh;min-height:100dvh;
-  padding:env(safe-area-inset-top) max(24px,env(safe-area-inset-right)) max(48px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));
-  overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;
-  font-feature-settings:"cv02","cv03","cv04","cv11","ss01","ss03","ss05","zero","onum";
-  position:relative;
+  background:var(--abyss);color:var(--ink);font-family:var(--font-ui);
+  min-height:100dvh;line-height:1.5;
+  padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);
 }
-
-/* Living atmosphere - breathes */
+/* breathing atmosphere */
 body::before{
-  content:"";position:fixed;inset:0;z-index:var(--z-bg);pointer-events:none;
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:
-    radial-gradient(ellipse 150% 100% at 50% -50%,rgba(236,192,58,0.05) 0%,transparent 50%),
-    radial-gradient(ellipse 100% 80% at 120% 130%,rgba(14,201,122,0.02) 0%,transparent 45%),
-    radial-gradient(ellipse 80% 60% at -30% 40%,rgba(58,142,255,0.015) 0%,transparent 40%),
+    radial-gradient(ellipse 150% 100% at 50% -50%,rgba(236,192,58,.05) 0%,transparent 50%),
+    radial-gradient(ellipse 100% 80% at 120% 130%,rgba(14,201,122,.02) 0%,transparent 45%),
+    radial-gradient(ellipse 80% 60% at -30% 40%,rgba(58,142,255,.015) 0%,transparent 40%),
     var(--grad-void);
   animation:breathe 20s ease-in-out infinite;
 }
-body::after{
-  content:"";position:fixed;top:0;left:0;right:0;height:1px;z-index:var(--z-sticky);
-  background:linear-gradient(90deg,transparent 10%,rgba(236,192,58,0.3) 50%,transparent 90%);
-  opacity:0.4;pointer-events:none;animation:shimmer-slow 8s linear infinite;
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.02);opacity:.75}}
+::selection{background:rgba(212,168,67,.3)}
+button{font-family:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit}
+:focus-visible{outline:2px solid var(--gold-500);outline-offset:2px}
+
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 90px}
+
+/* Header */
+header{display:flex;align-items:center;gap:16px;padding:20px 0 8px;flex-wrap:wrap}
+.logo{width:56px;height:56px;border-radius:var(--radius-md);flex:none;
+  box-shadow:var(--shadow-gold);overflow:hidden;position:relative;
+  animation:logo-breathe 5s ease-in-out infinite}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes logo-breathe{0%,100%{box-shadow:0 0 20px rgba(212,168,67,.25)}50%{box-shadow:0 0 38px rgba(212,168,67,.45)}}
+.brand h1{font-family:var(--font-display);font-size:clamp(30px,5vw,44px);font-weight:700;
+  background:var(--grad-gold-text);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;letter-spacing:.5px;line-height:1.05}
+.brand p{color:var(--ink-muted);font-size:12px;letter-spacing:.22em;text-transform:uppercase;margin-top:3px}
+.badges{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.badge{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-300);
+  border:1px solid var(--gold-800);border-radius:var(--radius-full);padding:6px 13px;
+  background:rgba(212,168,67,.05);backdrop-filter:blur(4px)}
+
+/* Tabs */
+.tabs{display:flex;gap:4px;margin:28px 0 26px;border-bottom:1px solid var(--border-soft)}
+.tab{background:none;border:none;color:var(--ink-muted);font-size:14px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;padding:14px 26px;position:relative;
+  transition:color var(--dur-base) var(--ease-out);min-height:52px}
+.tab::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;
+  background:var(--grad-gold);transform:scaleX(0);
+  transition:transform var(--dur-luxury) var(--ease-elastic)}
+.tab:hover{color:var(--ink-soft)}
+.tab.active{color:var(--gold-400)}
+.tab.active::after{transform:scaleX(1)}
+
+/* Layout */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.full{grid-column:1/-1}
+
+/* Cards — living vessels */
+.card{background:var(--grad-card);border:1px solid var(--border-soft);border-radius:var(--radius-xl);
+  padding:26px;box-shadow:var(--shadow-md),inset 0 1px 0 rgba(255,255,255,.02);
+  position:relative;transition:border-color var(--dur-slow) var(--ease-out),box-shadow var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out)}
+.card::before{content:"";position:absolute;top:0;left:28px;right:28px;height:1px;
+  background:var(--grad-gold);opacity:.55;border-radius:1px}
+.card:hover{border-color:var(--gold-800);
+  box-shadow:var(--shadow-lg),0 0 50px rgba(236,192,58,.08),inset 0 1px 0 rgba(255,255,255,.03);
+  transform:translateY(-3px)}
+.card h2{font-family:var(--font-display);font-size:clamp(22px,3vw,26px);color:var(--gold-300);
+  margin-bottom:4px;display:flex;align-items:baseline;gap:12px}
+.card h2 .num{font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);letter-spacing:.14em}
+.card .sub{color:var(--ink-muted);font-size:13px;margin-bottom:20px}
+
+/* Mode toggle */
+.modes{display:flex;gap:8px;margin-bottom:18px}
+.mode{flex:1;background:var(--abyss-elevated);border:1px solid var(--border);color:var(--ink-muted);
+  border-radius:var(--radius-md);padding:12px;font-size:12px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;transition:all var(--dur-base) var(--ease-spring);min-height:52px}
+.mode:hover{border-color:var(--gold-800);color:var(--ink-soft);transform:translateY(-1px)}
+.mode.active{background:var(--grad-gold-soft);border-color:var(--gold-600);color:var(--gold-300);
+  box-shadow:0 0 20px rgba(212,168,67,.12)}
+
+/* Inputs */
+textarea,input[type=password],input[type=text],select{
+  width:100%;background:var(--abyss-elevated);border:1px solid var(--border);border-radius:var(--radius-md);
+  color:var(--ink);padding:14px 15px;font-size:16px;box-shadow:var(--shadow-inner);
+  transition:border-color var(--dur-fast),box-shadow var(--dur-fast),transform var(--dur-fast)}
+textarea{min-height:150px;resize:vertical;line-height:1.65}
+textarea:focus,input:focus,select:focus{
+  border-color:var(--border-focus);outline:none;background:var(--surface);
+  box-shadow:0 0 0 5px rgba(236,192,58,.14),var(--shadow-md);transform:scale(1.004)}
+textarea::placeholder,input::placeholder{color:var(--ink-disabled)}
+label.lbl{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted);margin:0 0 9px;transition:color var(--dur-base)}
+.field{margin-bottom:20px}
+.field:focus-within .lbl{color:var(--gold-400)}
+.pw-row{display:flex;gap:8px}
+.pw-row input{flex:1}
+.icon-btn{flex:none;width:52px;min-height:52px;background:var(--abyss-elevated);border:1px solid var(--border);
+  border-radius:var(--radius-md);color:var(--ink-muted);display:grid;place-items:center;
+  transition:all var(--dur-base) var(--ease-spring)}
+.icon-btn:hover{border-color:var(--gold-700);color:var(--gold-400);transform:translateY(-1px)}
+.mini-btn{flex:none;background:var(--abyss-elevated);border:1px solid var(--gold-800);color:var(--gold-300);
+  border-radius:var(--radius-md);padding:0 18px;font-size:11px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;transition:all var(--dur-base) var(--ease-spring);min-height:52px}
+.mini-btn:hover{background:var(--grad-gold-soft);border-color:var(--gold-500);transform:translateY(-1px)}
+.hint{font-size:12px;color:var(--ink-muted);margin-top:9px}
+
+/* Password strength */
+.pw-meter{margin-top:10px}
+.pw-track{height:4px;background:var(--abyss);border-radius:var(--radius-full);overflow:hidden;border:1px solid var(--border-soft)}
+.pw-bar{height:100%;width:0%;border-radius:var(--radius-full);transition:width var(--dur-slow) var(--ease-out),background var(--dur-slow)}
+.pw-bar.weak{background:linear-gradient(90deg,var(--ruby),var(--amber))}
+.pw-bar.mid{background:linear-gradient(90deg,var(--amber),var(--gold-500))}
+.pw-bar.strong{background:var(--grad-gold);box-shadow:0 0 12px rgba(212,168,67,.5)}
+.pw-label{font-family:var(--font-mono);font-size:10px;color:var(--ink-muted);margin-top:5px;min-height:13px;letter-spacing:.06em}
+
+/* Dropzone */
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  border:1.5px dashed var(--border);border-radius:var(--radius-lg);padding:38px 20px;text-align:center;
+  color:var(--ink-muted);cursor:pointer;position:relative;min-height:150px;
+  transition:all var(--dur-base) var(--ease-spring)}
+.drop::after{content:"";position:absolute;inset:-2px;border-radius:calc(var(--radius-lg) + 2px);
+  background:var(--grad-gold);opacity:0;filter:blur(22px);transition:opacity var(--dur-slow);z-index:-1}
+.drop:hover,.drop.drag-over{border-color:var(--gold-600);background:rgba(236,192,58,.08);color:var(--ink-soft);transform:scale(1.01)}
+.drop:hover::after,.drop.drag-over::after{opacity:.5}
+.drop.drag-over{transform:scale(1.02);box-shadow:0 0 50px rgba(236,192,58,.3)}
+.drop svg{width:36px;height:36px;opacity:.55}
+.drop .file-name{color:var(--gold-300);font-family:var(--font-mono);font-size:13px;word-break:break-all}
+.drop input{display:none}
+
+/* Selects */
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23e5c04a'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 15px center;cursor:pointer;min-height:52px}
+
+/* Capacity meter */
+.cap{margin:8px 0 20px}
+.cap-labels{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);margin-bottom:7px}
+.cap-labels .used{color:var(--gold-300)}
+.cap-track{height:6px;background:var(--abyss);border-radius:var(--radius-full);overflow:hidden;border:1px solid var(--border-soft)}
+.cap-bar{height:100%;width:0%;background:var(--grad-gold);border-radius:var(--radius-full);transition:width var(--dur-slow) var(--ease-out)}
+.cap-bar.over{background:linear-gradient(90deg,var(--amber),var(--ruby))}
+.cap-hint{font-size:11px;color:var(--amber);margin-top:6px;min-height:14px;font-family:var(--font-mono)}
+
+/* CTA — pulsing gold aura */
+.cta{width:100%;border:none;border-radius:var(--radius-lg);background:var(--grad-gold);color:var(--ink-on-gold);
+  font-size:14px;font-weight:700;letter-spacing:.18em;padding:18px;min-height:56px;position:relative;overflow:hidden;
+  text-transform:uppercase;transition:transform var(--dur-base) var(--ease-spring);
+  animation:gold-pulse 4s ease-in-out infinite}
+@keyframes gold-pulse{
+  0%,100%{box-shadow:0 12px 36px rgba(236,192,58,.25),0 6px 16px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.2)}
+  50%{box-shadow:0 16px 44px rgba(236,192,58,.4),0 10px 24px rgba(0,0,0,.35),0 0 40px rgba(236,192,58,.2),inset 0 1px 0 rgba(255,255,255,.2)}}
+.cta:hover{transform:translateY(-2px) scale(1.005)}
+.cta:active{transform:translateY(0) scale(.995)}
+.cta:disabled{opacity:.35;cursor:not-allowed;transform:none;animation:none}
+.cta.secondary{background:var(--abyss-elevated);color:var(--gold-300);border:1px solid var(--gold-800);animation:none;box-shadow:var(--shadow-sm)}
+.cta.secondary:hover{border-color:var(--gold-500);box-shadow:0 0 24px rgba(212,168,67,.15)}
+.cta-row{display:flex;gap:10px}
+.cta-row .cta{flex:1}
+
+/* Preview */
+.preview-box{border:1px solid var(--border-soft);border-radius:var(--radius-lg);background:var(--abyss-elevated);
+  min-height:300px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:var(--shadow-inner)}
+.preview-box canvas{max-width:100%;height:auto;display:block;image-rendering:pixelated;border-radius:var(--radius-sm)}
+.preview-box img{max-width:100%;max-height:320px;object-fit:contain;border-radius:var(--radius-sm)}
+.preview-empty{text-align:center;color:var(--ink-muted);padding:44px 20px}
+.preview-empty .fig{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;color:var(--gold-800);margin-bottom:12px;text-transform:uppercase}
+.preview-empty p{font-size:13px;max-width:300px;margin:0 auto}
+
+/* Status with heartbeat */
+.status{font-family:var(--font-mono);font-size:12px;margin:16px 0;min-height:18px;color:var(--ink-muted);
+  display:flex;align-items:center;gap:10px}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ink-disabled);flex:none;
+  transition:background var(--dur-base)}
+.status.ok{color:var(--emerald)}
+.status.ok::before{background:var(--emerald);box-shadow:0 0 14px var(--emerald-glow);animation:heartbeat 1.6s ease-in-out infinite}
+.status.err{color:var(--ruby)}
+.status.err::before{background:var(--ruby);box-shadow:0 0 14px var(--ruby-glow);animation:heartbeat 1s ease-in-out infinite}
+.status.working{color:var(--gold-400)}
+.status.working::before{background:var(--gold-500);box-shadow:0 0 14px rgba(212,168,67,.5);animation:heartbeat .8s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+.status:empty{display:none}
+.detail{font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);margin-bottom:16px;min-height:14px}
+
+/* Result */
+.result-text{width:100%;min-height:130px;font-family:var(--font-mono);font-size:14px;background:var(--abyss-elevated)}
+.result-actions{display:flex;gap:10px;margin-top:14px}
+.result-actions .cta{flex:1}
+
+/* Info footer */
+.info{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:800px){.info{grid-template-columns:1fr}}
+.info .card h3{font-family:var(--font-display);color:var(--gold-300);font-size:19px;margin-bottom:10px}
+.info .card p{font-size:13px;color:var(--ink-soft);line-height:1.75}
+.info .card strong{color:var(--gold-400);font-weight:600}
+.kbd-row{margin-top:14px;display:flex;gap:14px;flex-wrap:wrap}
+.kbd-row span{font-size:11px;color:var(--ink-muted)}
+kbd{font-family:var(--font-mono);font-size:10px;background:var(--abyss-elevated);border:1px solid var(--border);
+  border-bottom-width:2px;border-radius:6px;padding:2px 7px;color:var(--gold-300)}
+
+/* Toasts */
+.toast-container{position:fixed;bottom:24px;right:24px;z-index:400;display:flex;flex-direction:column;gap:10px;max-width:min(360px,90vw)}
+.toast{background:var(--surface-elevated);border:1px solid var(--border);border-left:3px solid var(--gold-500);
+  border-radius:var(--radius-md);padding:14px 16px;font-size:13px;box-shadow:var(--shadow-lg);
+  display:flex;align-items:center;gap:12px;animation:toast-in var(--dur-luxury) var(--ease-spring)}
+.toast.success{border-left-color:var(--emerald)}
+.toast.error{border-left-color:var(--ruby)}
+.toast.warning{border-left-color:var(--amber)}
+.toast-message{flex:1}
+.toast-close{background:none;border:none;color:var(--ink-muted);font-size:17px;line-height:1;padding:4px}
+.toast-close:hover{color:var(--ink)}
+.toast.out{animation:toast-out var(--dur-base) var(--ease-out) forwards}
+@keyframes toast-in{from{opacity:0;transform:translateX(40px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes toast-out{to{opacity:0;transform:translateX(40px)}}
+
+/* Cursor (desktop) */
+@media(pointer:fine){
+  .cursor-glow{position:fixed;width:300px;height:300px;border-radius:50%;pointer-events:none;z-index:290;
+    background:radial-gradient(circle,rgba(236,192,58,.1) 0%,transparent 70%);
+    mix-blend-mode:screen;opacity:0;transition:opacity .4s}
+  .cursor-ring{position:fixed;width:40px;height:40px;border:1.5px solid var(--gold-500);border-radius:50%;
+    pointer-events:none;z-index:291;opacity:.7;
+    transition:width .3s var(--ease-spring),height .3s var(--ease-spring),opacity .2s,border-color .3s}
+  .cursor-ring.active{width:58px;height:58px;border-color:var(--gold-300);opacity:.4}
 }
+@media(pointer:coarse){.cursor-glow,.cursor-ring{display:none}}
 
-/* Scrollbar - organic gold */
-::-webkit-scrollbar{width:10px;height:10px;}
-::-webkit-scrollbar-track{background:var(--void);}
-::-webkit-scrollbar-thumb{background:var(--grad-gold);border-radius:var(--radius-full);border:3px solid var(--void);transition:all var(--dur-base);}
-::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--gold-400),var(--gold-600));}
-::-webkit-scrollbar-corner{background:var(--void);}
+/* Particles */
+#fx{position:fixed;inset:0;pointer-events:none;z-index:280}
 
-/* Selection - warm gold */
-::selection{background:var(--gold-500);color:var(--ink-on-gold);}
-::-moz-selection{background:var(--gold-500);color:var(--ink-on-gold);}
+/* Entrance choreography */
+.animate-in{animation:slide-up-reveal var(--dur-luxury) var(--ease-out) forwards;opacity:0}
+.stagger-1{animation-delay:80ms}.stagger-2{animation-delay:170ms}.stagger-3{animation-delay:260ms}.stagger-4{animation-delay:350ms}
+@keyframes slide-up-reveal{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes fade-in-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
-/* Focus - magnetic gold ring */
-:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(236,192,58,0.4),0 0 0 6px var(--void);border-radius:var(--radius-xs);}
+[hidden]{display:none!important}
 
-/* Custom cursor - desktop magic */
-@media (pointer:fine){
-  .cursor-glow{position:fixed;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(236,192,58,0.12) 0%,transparent 70%);pointer-events:none;z-index:var(--z-cursor);transform:translate(-50%,-50%);transition:transform 0.1s linear,opacity 0.3s;opacity:0;mix-blend-mode:screen;}
-  .cursor-ring{position:fixed;width:40px;height:40px;border:2px solid var(--gold-500);border-radius:50%;pointer-events:none;z-index:var(--z-cursor);transform:translate(-50%,-50%);transition:transform 0.08s ease-out,opacity 0.2s,width 0.3s var(--ease-spring),height 0.3s var(--ease-spring);opacity:0.8;}
-  .cursor-ring.active{width:60px;height:60px;border-color:var(--gold-300);opacity:0.5;}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
-
-/* ============ LAYOUT ============ */
-.shell{max-width:100%;margin:0 auto;padding-top:max(48px,env(safe-area-inset-top));position:relative;z-index:var(--z-base);padding-bottom:max(100px,env(safe-area-inset-bottom));}
-
-/* ============ HEADER - LIVING JEWEL ============ */
-header{display:flex;align-items:flex-end;justify-content:space-between;gap:max(24px,5vw);flex-wrap:wrap;margin-bottom:56px;padding-bottom:32px;border-bottom:1px solid var(--border-soft);position:relative;}
-header::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:1px;background:var(--grad-gold);opacity:0.7;animation:shimmer-slow 6s linear infinite;}
-.brand{display:flex;align-items:center;gap:24px;flex-shrink:0;}
-.brand-logo{width:64px;height:64px;border-radius:var(--radius-md);object-fit:cover;flex:none;filter:drop-shadow(0 8px 24px rgba(236,192,58,0.2)) drop-shadow(0 0 30px rgba(236,192,58,0.1));transition:transform var(--dur-slow) var(--ease-spring),filter var(--dur-slow) var(--ease-spring);animation:float-gentle 6s ease-in-out infinite;}
-.brand-logo:hover{transform:scale(1.08) rotate(-3deg);filter:drop-shadow(0 16px 40px rgba(236,192,58,0.4)) drop-shadow(0 0 50px rgba(236,192,58,0.2));}
-h1{font-family:var(--font-display);font-size:clamp(2.2rem,7vw,5rem);font-weight:300;letter-spacing:0.12em;margin:0;text-transform:uppercase;background:var(--grad-gold-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1;text-wrap:balance;filter:drop-shadow(0 4px 24px rgba(236,192,58,0.15));}
-.tag{font-family:var(--font-display);font-style:italic;font-size:clamp(1rem,2vw,1.4rem);color:var(--ink-soft);margin-top:8px;line-height:1.4;opacity:0.85;text-wrap:balance;animation:text-reveal 1s var(--ease-out) 0.4s both;}
-.offline-badge{font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.1em;color:var(--gold-500);border:1px solid var(--gold-600);background:rgba(236,192,58,0.08);padding:10px 18px;border-radius:var(--radius-full);white-space:nowrap;text-transform:uppercase;font-weight:500;box-shadow:inset 0 1px 0 rgba(236,192,58,0.2),0 1px 1px rgba(0,0,0,0.3);transition:all var(--dur-base) var(--ease-out);animation:fade-in 0.8s var(--ease-out) 0.6s both;}
-.offline-badge:hover{background:rgba(236,192,58,0.15);box-shadow:inset 0 1px 0 rgba(236,192,58,0.3),0 0 20px rgba(236,192,58,0.25);}
-
-/* ============ TABS - MAGNETIC, ALIVE ============ */
-.tabs{display:flex;gap:6px;margin:52px 0 40px;border-bottom:1px solid var(--border-soft);padding-bottom:8px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:12px;}
-.tabs::-webkit-scrollbar{display:none;}
-.tab{border:0;background:transparent;color:var(--ink-muted);padding:20px 12px 18px;margin-bottom:-4px;font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;min-height:60px;position:relative;transition:color var(--dur-fast) var(--ease-out),transform var(--dur-fast);flex-shrink:0;white-space:nowrap;touch-action:manipulation;}
-.tab::after{content:"";position:absolute;bottom:-5px;left:50%;width:0;height:3px;background:var(--grad-gold);transform:translateX(-50%);border-radius:var(--radius-full);transition:width var(--dur-magic) var(--ease-elastic);}
-.tab:hover{color:var(--ink-soft);transform:translateY(-2px);}
-.tab.active{color:var(--gold-400);text-shadow:0 0 30px rgba(236,192,58,0.5);}
-.tab.active::after{width:100%;}
-.tab:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(236,192,58,0.5),0 0 0 6px var(--void);border-radius:var(--radius-xs);}
-
-/* ============ PAGES - STAGE ============ */
-.page{display:none;opacity:0;transform:translateY(20px);transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out);pointer-events:none;}
-.page.active{display:grid;opacity:1;transform:translateY(0);pointer-events:auto;}
-.page.active{grid-template-columns:1fr;gap:32px;align-items:start;}
-@media (min-width:768px){.page.active{grid-template-columns:minmax(400px,1fr) minmax(480px,1.2fr);gap:44px;align-items:start;}}
-
-/* ============ CARD - LIVING VESSEL ============ */
-.card{background:var(--grad-card);border:1px solid var(--border);border-radius:var(--radius-xl);padding:max(36px,6vw);position:relative;overflow:hidden;box-shadow:var(--shadow-lg),inset 0 1px 0 rgba(255,255,255,0.02);transition:all var(--dur-slow) var(--ease-out);}
-.card::before{content:"";position:absolute;top:0;left:32px;right:32px;height:1px;background:var(--grad-gold);opacity:0.8;}
-.card::after{content:"";position:absolute;inset:0;background:var(--grad-breath);opacity:0;border-radius:inherit;pointer-events:none;transition:opacity var(--dur-slow);}
-.card:hover{border-color:var(--gold-500);box-shadow:var(--shadow-xl),0 0 50px rgba(236,192,58,0.15),inset 0 1px 0 rgba(255,255,255,0.03);transform:translateY(-4px) scale(1.002);}
-.card:hover::after{opacity:1;}
-.card:active{transform:translateY(-2px) scale(0.995);}
-
-.card h2{font-family:var(--font-display);font-size:clamp(0.75rem,1.3vw,0.95rem);font-weight:300;text-transform:uppercase;letter-spacing:0.16em;color:var(--ink);margin:0 0 36px;padding-bottom:20px;border-bottom:1px solid var(--border-soft);display:flex;align-items:center;gap:16px;position:relative;}
-.card h2 span{font-family:var(--font-mono);font-size:0.55rem;color:var(--gold-500);background:rgba(236,192,58,0.1);padding:8px 14px;border-radius:var(--radius-full);font-weight:500;letter-spacing:0.04em;}
-.card h2:not(:first-child){margin-top:56px;}
-
-/* ============ FORM ELEMENTS - TACTILE, ALIVE ============ */
-.field{margin-bottom:32px;position:relative;}
-label{display:block;font-family:var(--font-mono);font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:14px;font-weight:500;transition:color var(--dur-base).}
-.field:focus-within label{color:var(--gold-400);}
-
-textarea,input[type=text],input[type=password],input[type=file],select{
-  width:100%;background:var(--void-elevated);color:var(--ink);border:1px solid var(--border);
-  border-radius:var(--radius-md);padding:20px 22px;font-family:var(--font-ui);font-size:1.05rem;min-height:60px;
-  transition:all var(--dur-fast) var(--ease-out);touch-action:manipulation;-webkit-appearance:none;appearance:none;
+@media print{
+  body::before,.tabs,.badges,.info,.cta,.toast-container,.cursor-glow,.cursor-ring,#fx{display:none!important}
+  body{background:#fff}
+  .card{box-shadow:none;border-color:#ddd}
 }
-textarea{resize:vertical;line-height:1.8;min-height:160px;font-family:var(--font-ui).}
-input::placeholder,textarea::placeholder{color:var(--ink-disabled);font-family:var(--font-ui);transition:opacity var(--dur-base).}
-input:focus::placeholder,textarea:focus::placeholder{opacity:0.5.}
-input:focus,textarea:focus,select:focus{
-  outline:none;border-color:var(--gold-500);box-shadow:0 0 0 5px rgba(236,192,58,0.2),var(--shadow-md);background:var(--surface);
-  transform:scale(1.005).
-}
-select{appearance:none;padding-right:56px;background-image:linear-gradient(45deg,transparent 50%,var(--gold-500) 50%),linear-gradient(135deg,var(--gold-500) 50%,transparent 50%);background-position:calc(100% - 24px) 50%,calc(100% - 16px) 50%;background-size:8px 8px,8px 8px;background-repeat:no-repeat;padding-right:60px;}
+</style>
+</head>
+<body>
 
-/* Password row - unified */
-.pwrow{display:flex;gap:10px;align-items:stretch.}
-.pwrow input{flex:1;min-width:0.}
-.pwrow .btn{min-width:56px;flex-shrink:0.}
+<canvas id="fx"></canvas>
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-/* File drop zone - portal */
-.drop{position:relative;border:2px dashed var(--gold-600);background:var(--grad-gold-soft);padding:64px 32px;text-align:center;color:var(--ink);font-family:var(--font-display);font-style:italic;font-size:clamp(1.1rem,2.5vw,1.4rem);border-radius:var(--radius-lg);cursor:pointer;transition:all var(--dur-base) var(--ease-out);overflow:hidden;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;touch-action:manipulation.}
-.drop::before{content:"";position:absolute;inset:0;background:var(--grad-gold);opacity:0;transition:opacity var(--dur-base).}
-.drop::after{content:"";position:absolute;inset:-2px;border-radius:calc(var(--radius-lg) + 2px);background:var(--grad-gold);opacity:0;filter:blur(20px);transition:opacity var(--dur-slow);z-index:-1.}
-.drop:hover,.drop.drag-over{border-color:var(--gold-400);background:rgba(236,192,58,0.12);transform:scale(1.015).}
-.drop:hover::before,.drop.drag-over::before{opacity:0.05.}
-.drop:hover::after,.drop.drag-over::after{opacity:0.6.}
-.drop:focus-within{border-color:var(--gold-400);box-shadow:0 0 0 5px rgba(236,192,58,0.3).}
-.drop input{display:none.}
-.drop-icon{width:56px;height:56px;opacity:0.5;stroke:currentColor;flex-shrink:0;animation:float-gentle 4s ease-in-out infinite.}
-.drop-text{font-family:var(--font-display);font-style:italic;font-size:clamp(1.1rem,2.2vw,1.35rem);line-height:1.5;color:var(--ink-soft);max-width:90%.}
-.drop-hint{font-family:var(--font-mono);font-size:0.65rem;color:var(--gold-600);text-transform:uppercase;letter-spacing:0.08em;animation:fade-in 1s var(--ease-out) 0.5s both.}
-.drop.drag-over{border-color:var(--gold-400);background:rgba(236,192,58,0.18);transform:scale(1.02);box-shadow:0 0 40px rgba(236,192,58,0.3).}
+<div class="wrap">
+  <header>
+    <div class="logo"><img src="plugnplay-icon.png" alt="plugNplay logo"></div>
+    <div class="brand">
+      <h1>plugNplay code</h1>
+      <p>Private Plates</p>
+    </div>
+    <div class="badges">
+      <span class="badge">Local</span>
+      <span class="badge">Offline</span>
+      <span class="badge">No Server</span>
+    </div>
+  </header>
 
-.file-info{font-family:var(--font-mono);font-size:0.65rem;color:var(--gold-500);margin-top:16px;word-break:break-all;letter-spacing:0.04em;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:rgba(236,192,58,0.08);border:1px solid var(--gold-600);border-radius:var(--radius-md);animation:slide-up-reveal 0.4s var(--ease-spring) both.}
+  <nav class="tabs" role="tablist">
+    <button class="tab active" id="tabEncode" role="tab" aria-selected="true">Encode</button>
+    <button class="tab" id="tabDecode" role="tab" aria-selected="false">Decode</button>
+  </nav>
 
-/* Capacity meter - breathing */
-.meter{height:8px;background:var(--border-soft);border-radius:var(--radius-full);margin:20px 0 14px;overflow:hidden;position:relative.}
-.meter span{display:block;height:100%;background:var(--grad-gold);border-radius:var(--radius-full);width:0%;transition:width 800ms cubic-bezier(0.16,1,0.3,1),background var(--dur-base);box-shadow:0 0 16px rgba(236,192,58,0.5),inset 0 -1px 4px rgba(0,0,0,0.2);position:relative.}
-.meter span::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(255,255,255,0.3) 0%,transparent 50%,rgba(0,0,0,0.1) 100%);border-radius:inherit.}
-.meter span.over{background:linear-gradient(90deg,var(--ruby),#c01a3a);box-shadow:0 0 16px rgba(240,58,90,0.5),inset 0 -1px 4px rgba(0,0,0,0.2).}
-.captext{font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.06em;color:var(--ink-muted);display:flex;justify-content:space-between;gap:16px.}
+  <!-- ENCODE -->
+  <main id="encodePage">
+    <div class="grid">
+      <section class="card animate-in stagger-1">
+        <h2><span class="num">01</span> Payload</h2>
+        <p class="sub">A message, a photograph, or any small file.</p>
+        <div class="modes">
+          <button class="mode active" id="btnText">Text</button>
+          <button class="mode" id="btnFile">File / Photo</button>
+        </div>
+        <div id="textMode">
+          <textarea id="message" placeholder="Compose your message…" maxlength="12000"></textarea>
+        </div>
+        <div id="fileMode" hidden>
+          <label class="drop" for="fileInput" id="fileDrop">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+            <span id="fileLabel">Choose a file or drop it here</span>
+            <input type="file" id="fileInput">
+          </label>
+        </div>
+      </section>
 
-/* Buttons - magnetic, living */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:var(--radius-md);font-family:var(--font-mono);font-size:0.6rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;min-height:60px;padding:0 32px;transition:all var(--dur-base) var(--ease-spring);position:relative;overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent.}
-.btn::before{content:"";position:absolute;inset:0;background:var(--grad-gold);opacity:0;transition:opacity var(--dur-fast).}
-.btn-primary{width:100%;min-height:68px;background:var(--grad-gold);color:var(--ink-on-gold);font-weight:700;font-size:0.65rem;letter-spacing:0.14em;box-shadow:0 12px 36px rgba(236,192,58,0.4),0 6px 16px rgba(0,0,0,0.3),inset 0 1px 0 rgba(255,255,255,0.2);text-shadow:0 1px 3px rgba(0,0,0,0.2);animation:gold-pulse 4s ease-in-out infinite.}
-.btn-primary:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 20px 50px rgba(236,192,58,0.5),0 10px 24px rgba(0,0,0,0.35),0 0 40px rgba(236,192,58,0.3).}
-.btn-primary:active{transform:scale(0.97).}
-.btn-primary:disabled{opacity:0.4;cursor:not-allowed;transform:none;box-shadow:var(--shadow-sm);animation:none.}
-.btn-secondary{border:1px solid var(--border);background:transparent;color:var(--ink-soft);padding:0 28px;min-height:52px.}
-.btn-secondary:hover{border-color:var(--gold-500);color:var(--gold-400);background:rgba(236,192,58,0.08);transform:translateY(-2px).}
-.btn-ghost{background:transparent;color:var(--ink-muted);padding:0 20px;min-height:48px.}
-.btn-ghost:hover{color:var(--gold-400);background:rgba(236,192,58,0.06).}
-.btn-icon{padding:16px;min-width:64px.}
-.btn:active{transform:scale(0.96).}
-.btn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(236,192,58,0.5),0 0 0 6px var(--void).}
+      <section class="card animate-in stagger-2">
+        <h2><span class="num">02</span> Key</h2>
+        <p class="sub">The password unlocks the plate. Send it by a separate channel.</p>
+        <div class="field">
+          <label class="lbl" for="password">Password</label>
+          <div class="pw-row">
+            <input type="password" id="password" placeholder="At least 6 characters" autocomplete="new-password">
+            <button class="icon-btn" id="togglePw" title="Toggle password visibility" aria-label="Toggle password visibility">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+            <button class="mini-btn" id="genPw">Generate</button>
+          </div>
+          <div class="pw-meter">
+            <div class="pw-track"><div class="pw-bar" id="pwBar"></div></div>
+            <div class="pw-label" id="pwLabel"></div>
+          </div>
+          <p class="hint">Use a unique, memorable passphrase. Never send it with the plate.</p>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label class="lbl" for="size">Grid size</label>
+            <select id="size">
+              <option value="0" selected>Auto (recommended)</option>
+              <option value="97">97 × 97 — small</option>
+              <option value="129">129 × 129 — medium</option>
+              <option value="161">161 × 161 — large</option>
+              <option value="201">201 × 201 — huge</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="lbl" for="palette">Density</label>
+            <select id="palette">
+              <option value="2" selected>4 colours — safest</option>
+              <option value="3">8 colours — denser</option>
+            </select>
+          </div>
+        </div>
+        <div class="cap">
+          <div class="cap-labels"><span class="used" id="capUsed">0 B</span><span id="capMax">0 B</span></div>
+          <div class="cap-track"><div class="cap-bar" id="capBar"></div></div>
+          <div class="cap-hint" id="capHint"></div>
+        </div>
+        <button class="cta" id="generate">Generate Encrypted Plate</button>
+      </section>
 
-/* Ripple on click */
-.btn-primary:active::after{animation:ripple-out 500ms var(--ease-out).}
+      <section class="card full animate-in stagger-3">
+        <h2><span class="num">03</span> Your Plate</h2>
+        <p class="sub">Print it, screenshot it, or send the PNG. The plate holds only ciphertext.</p>
+        <div class="preview-box">
+          <div class="preview-empty" id="previewEmpty">
+            <div class="fig">Fig. 01 — Encrypted Plate</div>
+            <p>Compose a payload and the plate will appear here.</p>
+          </div>
+          <canvas id="preview" hidden></canvas>
+        </div>
+        <div class="status" id="statusE"></div>
+        <div class="detail" id="detailE"></div>
+        <div class="cta-row">
+          <button class="cta secondary" id="download" disabled>Download PNG</button>
+          <button class="cta secondary" id="copyPlate" disabled>Copy Plate</button>
+          <button class="cta secondary" id="sharePlate" hidden>Share…</button>
+        </div>
+      </section>
+    </div>
+  </main>
 
-/* Segmented control - unified */
-.segmented{display:inline-flex;border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;background:var(--void-elevated);margin-bottom:32px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.02).}
-.segmented button{border:0;background:transparent;color:var(--ink-muted);padding:16px 28px;cursor:pointer;font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;min-height:56px;transition:all var(--dur-fast) var(--ease-out);position:relative;flex:1;touch-action:manipulation.}
-.segmented button::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--grad-gold);transform:scaleX(0);transform-origin:center;transition:transform var(--dur-magic) var(--ease-elastic).}
-.segmented button:hover{color:var(--ink-soft);background:rgba(236,192,58,0.03).}
-.segmented button.active{background:rgba(236,192,58,0.1);color:var(--gold-500).}
-.segmented button.active::after{transform:scaleX(1).}
+  <!-- DECODE -->
+  <main id="decodePage" hidden>
+    <div class="grid">
+      <section class="card animate-in stagger-1">
+        <h2><span class="num">01</span> Plate Image</h2>
+        <p class="sub">Choose a plate, paste it, photograph it, or drop it anywhere on this page.</p>
+        <label class="drop" for="decodeFile" id="decodeDrop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2.5h5L16 6"/></svg>
+          <span id="decodeLabel">Tap to choose a plate or take a photograph</span>
+          <input type="file" id="decodeFile" accept="image/*">
+        </label>
+        <div class="preview-box" style="margin-top:16px;min-height:150px" id="decodePreviewBox" hidden>
+          <img id="decodePreview" alt="Chosen plate">
+        </div>
+      </section>
 
-/* Status - living indicator */
-.status{font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.06em;text-transform:uppercase;min-height:28px;margin-top:28px;color:var(--ink-muted);display:flex;align-items:center;gap:14px.}
-.status::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--ink-muted);flex-shrink:0;animation:heartbeat 2s ease-in-out infinite;box-shadow:0 0 10px currentColor.}
-.status.ok{color:var(--emerald).}
-.status.ok::before{background:var(--emerald);animation:heartbeat 1.5s ease-in-out infinite;box-shadow:0 0 16px var(--emerald-glow).}
-.status.err{color:var(--ruby).}
-.status.err::before{background:var(--ruby);animation:heartbeat 1s ease-in-out infinite;box-shadow:0 0 16px var(--ruby-glow).}
-.status.working{color:var(--amber).}
-.status.working::before{background:var(--amber);animation:heartbeat 0.8s ease-in-out infinite;box-shadow:0 0 16px rgba(245,166,35,0.4).}
-.detail{font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.04em;color:var(--ink-muted);margin-top:14px;line-height:1.7.}
+      <section class="card animate-in stagger-2">
+        <h2><span class="num">02</span> Key</h2>
+        <p class="sub">The password the sender gave you.</p>
+        <div class="field">
+          <label class="lbl" for="decodePassword">Password</label>
+          <div class="pw-row">
+            <input type="password" id="decodePassword" placeholder="Password" autocomplete="off">
+            <button class="icon-btn" id="togglePwD" title="Toggle password visibility" aria-label="Toggle password visibility">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <button class="cta" id="decodeBtn">Decode Plate</button>
+        <div class="status" id="statusD"></div>
+        <p class="hint">Tip: copy a plate image anywhere, then press <kbd>⌘V</kbd> here.</p>
+      </section>
 
-/* Preview - sacred stage */
-.preview{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:480px;padding:28px.}
-.preview canvas{width:100%;max-width:100%;aspect-ratio:1/1;image-rendering:pixelated;background:#fff;border:1px solid var(--border-soft);border-radius:var(--radius-lg);box-shadow:var(--shadow-xl),0 0 80px rgba(236,192,58,0.1),inset 0 1px 0 rgba(255,255,255,0.03);transition:all var(--dur-base) var(--ease-out).}
-.preview canvas:hover{transform:scale(1.02) rotate(0.2deg);box-shadow:var(--shadow-xl),0 0 120px rgba(236,192,58,0.15),inset 0 1px 0 rgba(255,255,255,0.03).}
-.plate-caption{font-family:var(--font-display);font-style:italic;font-size:clamp(0.8rem,1.6vw,1.05rem);letter-spacing:0.16em;color:var(--gold-600);margin-top:28px;text-transform:uppercase;opacity:0.8;animation:fade-in 1s var(--ease-out) 0.5s both.}
-.actions{display:flex;gap:16px;margin-top:32px;width:100%;max-width:100%;}
-.actions .btn{flex:1.}
-@media (max-width:480px){.actions{flex-direction:column;}.actions .btn{width:100%;}}
+      <section class="card full animate-in stagger-3" id="resultWrap" hidden>
+        <h2><span class="num">03</span> Recovered</h2>
+        <p class="sub">The secret, decrypted locally.</p>
+        <div id="textResult" hidden>
+          <textarea class="result-text" id="resultText" readonly></textarea>
+          <div class="result-actions">
+            <button class="cta secondary" id="copyResult">Copy to Clipboard</button>
+          </div>
+        </div>
+        <div id="fileResult" hidden>
+          <p class="hint" id="fileMeta"></p>
+          <div class="result-actions">
+            <a class="cta secondary" id="fileLink" style="text-decoration:none;display:flex;align-items:center;justify-content:center">Download File</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
 
-/* Empty state - poetic, waiting */
-.empty{color:var(--ink-muted);font-family:var(--font-display);font-style:italic;font-size:clamp(1.1rem,2.2vw,1.4rem);text-align:center;max-width:90%;line-height:1.6;padding:56px 28px;opacity:0.6;animation:fade-in 1.2s var(--ease-out) 0.3s both.}
+  <div class="info">
+    <div class="card animate-in stagger-3">
+      <h3>Security</h3>
+      <p><strong>AES-256-GCM</strong> with PBKDF2-SHA256 (250,000 iterations), all inside your browser. Nothing is uploaded — there is no server. The plate contains only ciphertext: anyone who sees it still needs the password. Use a long, unique password and send it by a different channel.</p>
+    </div>
+    <div class="card animate-in stagger-4">
+      <h3>Capture</h3>
+      <p>Keep all four markers in frame — <strong>three corner squares + the lime square</strong>. Avoid glare, shoot square-on, and use the largest grid your printer or screen can show sharply. Reed-Solomon correction repairs up to <strong>16 damaged symbols per block</strong>.</p>
+      <div class="kbd-row">
+        <span><kbd>⌘/Ctrl Enter</kbd> forge / decode</span>
+        <span><kbd>⌘/Ctrl D</kbd> switch tab</span>
+        <span><kbd>⌘/Ctrl V</kbd> paste plate</span>
+      </div>
+    </div>
+  </div>
+</div>
 
-/* Result area */
-.result{margin-top:24px.}
-.result textarea{min-height:260px;font-family:var(--font-mono);font-size:0.95rem;line-height:1.8.}
-.filecard{display:flex;align-items:center;gap:18px;background:var(--abyss-elevated);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;transition:all var(--dur-base).}
-.filecard a{color:var(--gold-400);font-family:var(--font-mono);font-size:0.8rem;text-decoration:none;word-break:break-all;transition:all var(--dur-fast).}
-.filecard a:hover{color:var(--gold-200);text-decoration:underline;transform:translateX(4px).}
-
-/* Footer */
-footer{margin-top:88px;border-top:1px solid var(--border-soft);padding-top:48px;display:flex;justify-content:space-between;gap:56px;flex-wrap:wrap;color:var(--ink-muted);font-size:0.7rem;line-height:1.9.}
-footer b{color:var(--gold-400);font-weight:600;font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase.}
-footer .note{max-width:680px;line-height:1.9.}
-@media (max-width:640px){footer{flex-direction:column;gap:32px.}}
-
-/* Toast container */
-.toast-container{position:fixed;bottom:max(28px,env(safe-area-inset-bottom));right:max(28px,env(safe-area-inset-right));left:max(28px,env(safe-area-inset-left));z-index:var(--z-toast);display:flex;flex-direction:column;gap:12px;pointer-events:none;max-width:100%;}
-.toast{pointer-events:auto;display:flex;align-items:center;gap:16px;padding:18px 22px;background:var(--surface-elevated);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-xl);min-width:300px;max-width:90vw;animation:slide-up-reveal 0.5s var(--ease-spring);position:relative;overflow:hidden.}
-.toast::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--grad-gold).}
-.toast.success::before{background:linear-gradient(180deg,var(--emerald),#059669).}
-.toast.error::before{background:linear-gradient(180deg,var(--ruby),#c01a3a).}
-.toast.warning::before{background:linear-gradient(180deg,var(--amber),var(--gold-500)).}
-.toast-message{flex:1;font-family:var(--font-ui);font-size:0.9rem;color:var(--ink);line-height:1.5.}
-.toast-close{background:none;border:0;color:var(--ink-muted);cursor:pointer;padding:6px;opacity:0.5;transition:all var(--dur-fast);border-radius:var(--radius-xs);display:flex;align-items:center;justify-content:center.}
-.toast-close:hover{opacity:1;color:var(--ink);background:rgba(255,255,255,0.05);transform:rotate(90deg).}
-
-/* Staggered entrance choreography */
-.animate-in{animation:slide-up-reveal var(--dur-magic) var(--ease-out) forwards;opacity:0.}
-.stagger-1{animation-delay:100ms;}.stagger-2{animation-delay:180ms;}.stagger-3{animation-delay:260ms;}.stagger-4{animation-delay:340ms;}.stagger-5{animation-delay:420ms;}.stagger-6{animation-delay:500ms.}
-
-.card,.preview{opacity:0;transform:translateY(30px) scale(0.98).}
-.page.active .card,.page.active .preview{animation:slide-up-reveal var(--dur-magic) var(--ease-out) forwards.}
-.page.active .stagger-1{animation-delay:120ms;}.page.active .stagger-2{animation-delay:200ms;}.page.active .stagger-3{animation-delay:280ms;}.page.active .stagger-4{animation-delay:360ms;}.page.active .stagger-5{animation-delay:440ms;}.page.active .stagger-6{animation-delay:520ms.}
-
-/* Mobile refinements - thumb zone, safe areas */
-@media (max-width:640px){
-  body{padding:env(safe-area-inset-top) 16px max(48px,env(safe-area-inset-bottom)) 16px.}
-  .shell{padding-top:max(40px,env(safe-area-inset-top)).}
-  header{gap:24px;margin-bottom:44px;padding-bottom:24px.}
-  .card{padding:32px;}.card::before{left:24px;right:24px.}
-  .actions{flex-direction:column;}.actions .btn{width:100%;}
-  .pwrow{flex-direction:column;}.pwrow .btn{min-width:auto;width:100%;}
-  footer{flex-direction:column;gap:32px.}
-  .toast-container{left:16px;right:16px;bottom:max(20px,env(safe-area-inset-bottom)).}
-  .toast{min-width:0;max-width:none.}
-}
-
-/* Drag states - celebration */
-.drop.drag-over{border-color:var(--gold-400);background:rgba(236,192,58,0.2);transform:scale(1.025);box-shadow:0 0 50px rgba(236,192,58,0.35).}
-.drop.drag-over::before{opacity:0.1.}
-.drop.drag-over::after{opacity:0.8.}
-.drag-over{cursor:copy.}
-
-/* Utility */
-[hidden]{display:none !important.}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0.}
-</style><script>
-/* ============ CORE CODEC (unchanged) ============ */
-(function (global) { 'use strict'; // ---------------- GF(256) ---------------- var EXP = new Uint8Array(512), LOG = new Uint8Array(256); (function () { var x = 1; for (var i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; } for (var j = 255; j < 512; j++) EXP[j] = EXP[j - 255]; })(); function gfMul(a, b) { return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; } function gfDiv(a, b) { return a === 0 ? 0 : EXP[(LOG[a] - LOG[b] + 255) % 255]; } function gfPow(k) { k %= 255; if (k < 0) k += 255; return EXP[k]; } // ---------------- Reed-Solomon ---------------- var PARITY = 32, DATA_BYTES = 223, CODEWORD = 255; function rsGenerator(t) { var g = [1]; for (var i = 0; i < t; i++) { var r = gfPow(i), ng = new Array(g.length + 1).fill(0); for (var j = 0; j < g.length; j++) { ng[j] ^= gfMul(r, g[j]); ng[j + 1] ^= g[j]; } g = ng; } var gh = [1]; for (var k = t - 1; k >= 0; k--) gh.push(g[k]); return gh; } var GEN = rsGenerator(PARITY); function rsEncode(data, t) { var parity = new Array(t).fill(0); for (var i = 0; i < data.length; i++) { var factor = data[i] ^ parity[0]; parity.shift(); parity.push(0); if (factor !== 0) { for (var j = 0; j < t; j++) parity[j] ^= gfMul(GEN[j + 1], factor); } } var out = new Uint8Array(data.length + t); out.set(data, 0); out.set(parity, data.length); return out; } function rsSyndromes(cw, t) { var S = new Array(t); for (var i = 0; i < t; i++) { var x = gfPow(i), s = 0; for (var j = 0; j < cw.length; j++) s = gfMul(s, x) ^ cw[j]; S[i] = s; } return S; } function allZero(arr) { for (var i = 0; i < arr.length; i++) if (arr[i] !== 0) return false; return true; } function berlekampMassey(S) { var C = [1], B = [1], L = 0, m = 1, b = 1; for (var n = 0; n < S.length; n++) { var d = S[n]; for (var i = 1; i <= L; i++) d ^= gfMul(C[i], S[n - i]); if (d === 0) { m++; continue; } var T = C.slice(), coef = gfDiv(d, b); for (var j = 0; j < B.length; j++) { var idx = j + m; while (C.length <= idx) C.push(0); C[idx] ^= gfMul(coef, B[j]); } if (2 * L <= n) { L = n + 1 - L; B = T; b = d; m = 1; } else m++; } return C; } function chien(C, n) { var pos = []; for (var i = 0; i < n; i++) { var z = gfPow(255 - i), sum = 0; for (var j = 0; j < C.length; j++) sum ^= gfMul(C[j], gfPow((255 - ((i * j) % 255)) % 255)); if (sum === 0) pos.push(n - 1 - i); } return pos; } function solveMagnitudes(S, pos, n) { var v = pos.length, t = S.length; var rows = []; for (var k = 0; k < t; k++) { var row = new Uint8Array(v + 1); for (var j = 0; j < v; j++) row[j] = gfPow(k * (n - 1 - pos[j])); row[v] = S[k]; rows.push(row); } var where = -1; for (var col = 0; col < v; col++) { var pivot = -1; for (var r = col; r < t; r++) if (rows[r][col] !== 0) { pivot = r; break; } if (pivot < 0) return null; var tmp = rows[col]; rows[col] = rows[pivot]; rows[pivot] = tmp; var inv = gfDiv(1, rows[col][col]); for (var c2 = col; c2 <= v; c2++) rows[col][c2] = gfMul(rows[col][c2], inv); for (var r2 = 0; r2 < t; r2++) { if (r2 === col) continue; var f = rows[r2][col]; if (f === 0) continue; for (var c3 = col; c3 <= v; c3++) rows[r2][c3] ^= gfMul(f, rows[col][c3]); } } var mags = new Array(v); for (var q = 0; q < v; q++) mags[q] = rows[q][v]; return mags; } function rsDecode(cw, t) { var S = rsSyndromes(cw, t); if (allZero(S)) return { data: cw.slice(0, cw.length - t), corrections: 0 }; var C = berlekampMassey(S); while (C.length > 1 && C[C.length - 1] === 0) C.pop(); var L = C.length - 1; if (L === 0 || L * 2 > t) return null; var pos = chien(C, cw.length); if (pos.length !== L) return null; var mags = solveMagnitudes(S, pos, cw.length); if (!mags) return null; var out = cw.slice(); for (var i = 0; i < pos.length; i++) out[pos[i]] ^= mags[i]; if (!allZero(rsSyndromes(out, t))) return null; return { data: out.slice(0, out.length - t), corrections: pos.length }; } // ---------------- CRC32 ---------------- var CRC_TABLE = (function () { var tab = new Uint32Array(256); for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1); tab[n] = c >>> 0; } return tab; })(); function crc32(bytes) { var c = 0xffffffff; for (var i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; } // ---------------- Barcode constants ---------------- var MAGIC = [0x50, 0x52, 0x53, 0x4d]; var PLAIN_MAGIC = [0x50, 0x52, 0x53, 0x31]; var HEADER_LEN = 16, HEADER_COPIES = 5; var SALT_LEN = 16, NONCE_LEN = 12; var GRIDS = [129, 161, 201]; var PALETTES = { 2: [[11, 18, 32], [0, 184, 212], [214, 0, 110], [242, 180, 0]], 3: [[11, 18, 32], [0, 184, 212], [214, 0, 110], [242, 180, 0], [229, 57, 53], [46, 158, 91], [61, 90, 254], [123, 63, 228]] }; var FINDER_RGB = { TL: [150, 0, 80], TR: [0, 95, 115], BL: [110, 55, 0] }; var ALIGN_RGB = [139, 195, 74]; function buildReserved(N) { var R = Array.from({ length: N }, function () { return new Uint8Array(N); }); function mark(r0, c0, h, w) { for (var r = r0; r < r0 + h; r++) for (var c = c0; c < c0 + w; c++) if (r >= 0 && r < N && c >= 0 && c < N) R[r][c] = 1; } mark(0, 0, 8, 8); mark(0, N - 8, 8, 8); mark(N - 8, 0, 8, 8); mark(N - 7, N - 7, 5, 5); for (var c = 0; c < N; c++) R[7][c] = 1; for (var r = 0; r < N; r++) R[r][7] = 1; return R; } function dataPositions(N, bpc) { var R = buildReserved(N), pos = []; for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) if (!R[r][c]) pos.push(r * N + c); var seed = (0xc0ffee ^ Math.imul(N, 2654435761) ^ Math.imul(bpc, 40503)) >>> 0; function rnd() { seed ^= seed << 13; seed >>>= 0; seed ^= seed >>> 17; seed ^= seed << 5; seed >>>= 0; return seed / 4294967296; } for (var i = pos.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), tmp = pos[i]; pos[i] = pos[j]; pos[j] = tmp; } return pos; } function bytesToSymbols(bytes, bpc) { var out = [], mask = (1 << bpc) - 1, acc = 0, n = 0; for (var i = 0; i < bytes.length; i++) { acc = (acc << 8) | bytes[i]; n += 8; while (n >= bpc) { n -= bpc; out.push((acc >> n) & mask); } } if (n > 0) out.push((acc << (bpc - n)) & mask); return out; } function symbolsToBytes(syms, bpc) { var out = [], acc = 0, n = 0, mask = (1 << bpc) - 1; for (var i = 0; i < syms.length; i++) { acc = ((acc << bpc) | (syms[i] & mask)) >>> 0; n += bpc; while (n >= 8) { n -= 8; out.push((acc >> n) & 0xff); } } return new Uint8Array(out); } function buildHeader(bpc, N, totalLen) { var h = new Uint8Array(HEADER_LEN); h.set(MAGIC, 0); h[4] = 1; h[5] = bpc; h[6] = (N >>> 8) & 255; h[7] = N & 255; h[8] = PARITY; h[9] = (totalLen >>> 16) & 255; h[10] = (totalLen >>> 8) & 255; h[11] = totalLen & 255; var crc = crc32(h.subarray(0, 12)); h[12] = (crc >>> 24) & 255; h[13] = (crc >>> 16) & 255; h[14] = (crc >>> 8) & 255; h[15] = crc & 255; return h; } function readMajorityHeader(bytes) { var h = new Uint8Array(HEADER_LEN); for (var b = 0; b < HEADER_LEN; b++) { var counts = new Uint16Array(256); for (var c = 0; c < HEADER_COPIES; c++) counts[bytes[c * HEADER_LEN + b]]++; var best = 0, bestV = -1; for (var v = 0; v < 256; v++) if (counts[v] > bestV) { bestV = counts[v]; best = v; } h[b] = best; } return h; } function validateHeader(h) { for (var i = 0; i < 4; i++) if (h[i] !== MAGIC[i]) return null; if (h[4] !== 1) return null; var crc = ((h[12] << 24) | (h[13] << 16) | (h[14] << 8) | h[15]) >>> 0; if (crc32(h.subarray(0, 12)) !== crc) return null; return { bpc: h[5], N: (h[6] << 8) | h[7], parity: h[8], totalLen: (h[9] << 16) | (h[10] << 8) | h[11] }; } function capacityForBlob(N, bpc) { var cells = dataPositions(N, bpc).length; var bestBlob = 0; for (var blocks = 1; blocks * CODEWORD <= cells * 8; blocks++) { var need = HEADER_LEN * HEADER_COPIES + blocks * CODEWORD; if (need * 8 > cells * bpc) break; var maxLast = Math.floor((cells * bpc - need * 8) / 8) + DATA_BYTES; var blob = (blocks - 1) * DATA_BYTES + Math.min(DATA_BYTES, maxLast); if (blob > bestBlob) bestBlob = blob; } return bestBlob; } function capacityFor(N, bpc, nameLen) { var overhead = SALT_LEN + NONCE_LEN + 16 + 11 + (nameLen || 0); return Math.max(0, capacityForBlob(N, bpc) - overhead); } // ---------------- Encode / decode grid ---------------- function encodeGrid(blob, bpc, N) { var cap = capacityForBlob(N, bpc); if (blob.length > cap) throw new Error('Payload too large for this barcode (' + blob.length + ' > ' + cap + ' bytes)'); var header = buildHeader(bpc, N, blob.length); var stream = new Uint8Array(HEADER_LEN * HEADER_COPIES + Math.ceil(blob.length / DATA_BYTES) * CODEWORD); for (var i = 0; i < HEADER_COPIES; i++) stream.set(header, i * HEADER_LEN); var off = HEADER_LEN * HEADER_COPIES; for (var p = 0; p < blob.length; p += DATA_BYTES) { var data = new Uint8Array(DATA_BYTES); data.set(blob.subarray(p, Math.min(p + DATA_BYTES, blob.length))); stream.set(rsEncode(data, PARITY), off); off += CODEWORD; } var syms = bytesToSymbols(stream, bpc); var pos = dataPositions(N, bpc); if (syms.length > pos.length) throw new Error('Internal capacity mismatch'); var grid = new Uint8Array(N * N).fill(255); for (var k = 0; k < syms.length; k++) grid[pos[k]] = syms[k]; var seed = (0x5eed1234 ^ N ^ bpc) >>> 0; function rnd() { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; } for (; k < pos.length; k++) grid[pos[k]] = Math.floor(rnd() * (1 << bpc)); return grid; } function decodeGrid(grid, bpc, N) { var pos = dataPositions(N, bpc), syms = new Array(pos.length); for (var i = 0; i < pos.length; i++) { var v = grid[pos[i]]; if (v === undefined || v === 255 || v < 0 || v >= (1 << bpc)) throw new Error('Invalid module in barcode'); syms[i] = v; } var bytes = symbolsToBytes(syms, bpc); if (bytes.length < HEADER_LEN * HEADER_COPIES) throw new Error('Barcode too short'); var info = validateHeader(readMajorityHeader(bytes)); if (!info) throw new Error('Barcode header check failed'); if (info.bpc !== bpc || info.N !== N || info.parity !== PARITY) throw new Error('Barcode format mismatch'); var blocks = Math.ceil(info.totalLen / DATA_BYTES); var need = HEADER_LEN * HEADER_COPIES + blocks * CODEWORD; if (bytes.length < need) throw new Error('Barcode truncated'); var blob = new Uint8Array(info.totalLen), off = 0, corrections = 0; for (var b = 0; b < blocks; b++) { var cw = bytes.subarray(HEADER_LEN * HEADER_COPIES + b * CODEWORD, HEADER_LEN * HEADER_COPIES + (b + 1) * CODEWORD); var res = rsDecode(cw, PARITY); if (!res) throw new Error('Unrecoverable damage in data block ' + (b + 1)); corrections += res.corrections; var take = Math.min(DATA_BYTES, info.totalLen - off); blob.set(res.data.subarray(0, take), off); off += take; } return { blob: blob, corrections: corrections, info: info }; } // ---------------- Plaintext framing ---------------- function makePlaintext(kind, name, data) { var nb = new TextEncoder().encode(String(name || '').slice(0, 60)); var out = new Uint8Array(11 + nb.length + data.length), o = 0; out.set(PLAIN_MAGIC, o); o += 4; out[o++] = 1; out[o++] = (kind === 'text') ? 1 : 0; out[o++] = nb.length; out[o++] = (data.length >>> 16) & 255; out[o++] = (data.length >>> 8) & 255; out[o++] = data.length & 255; out.set(nb, o); o += nb.length; out.set(data, o); return out; } function parsePlaintext(pt) { if (pt.length < 11) throw new Error('Bad decrypted payload'); for (var i = 0; i < 4; i++) if (pt[i] !== PLAIN_MAGIC[i]) throw new Error('Wrong password or corrupt payload'); if (pt[4] !== 1) throw new Error('Unsupported payload version'); var flags = pt[5], nameLen = pt[6]; var len = (pt[7] << 16) | (pt[8] << 8) | pt[9]; if (pt.length < 10 + nameLen + len) throw new Error('Truncated decrypted payload'); var name = new TextDecoder().decode(pt.subarray(10, 10 + nameLen)); var data = pt.subarray(10 + nameLen, 10 + nameLen + len); return { kind: (flags & 1) ? 'text' : 'file', name: name, data: data }; } // ---------------- Linear algebra / homography ---------------- function solveLinear(A, b, n) { var M = []; for (var i = 0; i < n; i++) M.push(Array.from(A[i]).concat([b[i]])); for (var col = 0; col < n; col++) { var piv = -1; for (var r = col; r < n; r++) if (Math.abs(M[r][col]) > 1e-9) { piv = r; break; } if (piv < 0) return null; var tmp = M[col]; M[col] = M[piv]; M[piv] = tmp; var d = M[col][col]; for (var c = col; c <= n; c++) M[col][c] /= d; for (var r2 = 0; r2 < n; r2++) { if (r2 === col) continue; var f = M[r2][col]; if (Math.abs(f) < 1e-12) continue; for (var c2 = col; c2 <= n; c2++) M[r2][c2] -= f * M[col][c2]; } } return M.map(function (row) { return row[n]; }); } function homography(from, to) { var A = [], b = []; for (var i = 0; i < from.length; i++) { var x = from[i][0], y = from[i][1], u = to[i][0], v = to[i][1]; A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u); A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v); } var h = solveLinear(A, b, 8); if (!h) return null; return function (x, y) { var d = h[6] * x + h[7] * y + 1; if (Math.abs(d) < 1e-9) d = 1e-9; return [(h[0] * x + h[1] * y + h[2]) / d, (h[3] * x + h[4] * y + h[5]) / d]; }; } // ---------------- Image helpers ---------------- function otsuThreshold(gray, n) { var hist = new Uint32Array(256); for (var i = 0; i < n; i++) hist[gray[i]]++; var total = n, sum = 0; for (var t = 0; t < 256; t++) sum += t * hist[t]; var sumB = 0, wB = 0, best = 0, thr = 128; for (var k = 0; k < 256; k++) { wB += hist[k]; if (wB === 0) continue; var wF = total - wB; if (wF === 0) break; sumB += k * hist[k]; var mB = sumB / wB, mF = (sum - sumB) / wF; var between = wB * wF * (mB - mF) * (mB - mF); if (between > best) { best = between; thr = k; } } return thr; } function getRunsRow(bin, w, y) { var runs = [], start = 0, cur = bin[y * w]; for (var x = 1; x < w; x++) { if (bin[y * w + x] !== cur) { runs.push({ c: cur, s: start, l: x - start }); start = x; cur = bin[y * w + x]; } } runs.push({ c: cur, s: start, l: w - start }); return runs; } function getRunsCol(bin, w, h, x) { var runs = [], start = 0, cur = bin[x]; for (var y = 1; y < h; y++) { if (bin[y * w + x] !== cur) { runs.push({ c: cur, s: start, l: y - start }); start = y; cur = bin[y * w + x]; } } runs.push({ c: cur, s: start, l: h - start }); return runs; } function patternScore(r) { if (!r || r.length < 5) return -1; var a = r[0].l, b = r[1].l, c = r[2].l, d = r[3].l, e = r[4].l; if (r[0].c !== 1 || r[1].c !== 0 || r[2].c !== 1 || r[3].c !== 0 || r[4].c !== 1) return -1; var m = (a + b + d + e) / 4; if (m < 2) return -1; var err = Math.abs(a - m) + Math.abs(b - m) + Math.abs(d - m) + Math.abs(e - m) + Math.abs(c - 3 * m) / 3; if (err > m * 2.2) return -1; return 1 - err / (m * 2.2); } function detectFinders(data, w, h) { var n = w * h, gray = new Uint8Array(n); for (var i = 0, p = 0; i < n; i++, p += 4) gray[i] = (data[p] * 77 + data[p + 1] * 150 + data[p + 2] * 29) >> 8; var thr = otsuThreshold(gray, n), bin = new Uint8Array(n); for (var j = 0; j < n; j++) bin[j] = gray[j] < thr ? 1 : 0; var cands = [], stepY = Math.max(1, Math.floor(h / 500)); for (var y = 3; y < h - 3; y += stepY) { var rr = getRunsRow(bin, w, y), hits = []; for (var q = 0; q + 4 < rr.length; q++) { var s1 = patternScore(rr.slice(q, q + 5)); if (s1 < 0) continue; var cx = Math.round(rr[q].s + (rr[q].l + rr[q + 1].l + rr[q + 2].l + rr[q + 3].l + rr[q + 4].l) / 2); if (cx < 3 || cx >= w - 3) continue; hits.push({ q: q, s1: s1, cx: cx }); } hits.sort(function (a, b) { return b.s1 - a.s1; }); for (var hi = 0; hi < Math.min(3, hits.length); hi++) { var q = hits[hi].q, s1 = hits[hi].s1, cx = hits[hi].cx; var cr = getRunsCol(bin, w, h, cx); var best = -1, bestCy = -1, bestMod = 0; for (var t = 0; t + 4 < cr.length; t++) { var s2 = patternScore(cr.slice(t, t + 5)); if (s2 < 0) continue; var cy = cr[t].s + (cr[t].l + cr[t + 1].l + cr[t + 2].l + cr[t + 3].l + cr[t + 4].l) / 2; var closer = (s2 > best) || (Math.abs(s2 - best) < 1e-9 && (bestCy < 0 || Math.abs(cy - y) < Math.abs(bestCy - y))); if (closer) { best = s2; bestCy = cy; bestMod = (rr[q].l + rr[q + 1].l + rr[q + 3].l + rr[q + 4].l) / 4; } } if (best > 0.35 && bestCy > 3 && bestCy < h - 3) cands.push({ x: cx, y: bestCy, score: (s1 + best) / 2, m: bestMod }); } } if (!cands.length) return []; var strong = cands.filter(function (c) { return c.score > 0.6; }); if (!strong.length) strong = cands.slice(); var mods = strong.map(function (c) { return c.m; }).sort(function (a, b) { return a - b; }); var medM = mods[Math.floor(mods.length / 2)] || 4; var radius = Math.max(10, Math.min(medM * 3, 30)); var clusters = []; strong.sort(function (a, b) { return (b.score * b.n) - (a.score * a.n) || b.n - a.n; }).forEach(function (c) { var found = null; for (var i = 0; i < clusters.length; i++) { if (Math.hypot(c.x - clusters[i].rx, c.y - clusters[i].ry) < radius) { found = clusters[i]; break; } } if (!found) { found = { x: 0, y: 0, rx: c.x, ry: c.y, n: 0, score: 0, m: 0 }; clusters.push(found); } found.x += c.x; found.y += c.y; found.score += c.score; found.m += c.m; found.n++; }); clusters.forEach(function (c) { c.x /= c.n; c.y /= c.n; c.score /= c.n; c.m /= c.n; }); clusters.sort(function (a, b) { return (b.score * b.n) - (a.score * a.n) || b.n - a.n; }); return clusters.filter(function (c) { return c.n >= 2; }).slice(0, 80); } function sampleAvg(data, w, h, cx, cy, r) { var sr = 0, sg = 0, sb = 0, n = 0; var x0 = Math.max(0, Math.floor(cx - r)), x1 = Math.min(w - 1, Math.ceil(cx + r)); var y0 = Math.max(0, Math.floor(cy - r)), y1 = Math.min(h - 1, Math.ceil(cy + r)); for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) { var p = (y * w + x) * 4; sr += data[p]; sg += data[p + 1]; sb += data[p + 2]; n++; } return n ? [sr / n, sg / n, sb / n] : [0, 0, 0]; } function nearestKey(rgb, table) { var best = null, bd = Infinity; Object.keys(table).forEach(function (k) { var c = table[k], d = (rgb[0] - c[0]) ** 2 + (rgb[1] - c[1]) ** 2 + (rgb[2] - c[2]) ** 2; if (d < bd) { bd = d; best = k; } }); return { key: best, dist: Math.sqrt(bd) }; } // Color-first finder detection function detectFindersByColor(data, w, h) { var n = w * h, out = []; Object.keys(FINDER_RGB).forEach(function (key) { var target = FINDER_RGB[key], mask = new Uint8Array(n); for (var i = 0, p = 0; i < n; i++, p += 4) { var d = (data[p] - target[0]) ** 2 + (data[p + 1] - target[1]) ** 2 + (data[p + 2] - target[2]) ** 2; if (d < 55 * 55) mask[i] = 1; } var seen = new Uint8Array(n), comps = []; for (var s = 0; s < n; s++) { if (!mask[s] || seen[s]) continue; var stack = [s], area = 0, sx = 0, sy = 0, minx = w, maxx = 0, miny = h, maxy = 0; seen[s] = 1; while (stack.length) { var idx = stack.pop(), yy = (idx / w) | 0, xx = idx - yy * w; area++; sx += xx; sy += yy; if (xx < minx) minx = xx; if (xx > maxx) maxx = xx; if (yy < miny) miny = yy; if (yy > maxy) maxy = yy; var nb = [idx - 1, idx + 1, idx - w, idx + w]; for (var k = 0; k < 4; k++) { var q = nb[k]; if (q < 0 || q >= n || seen[q] || !mask[q]) continue; if ((k === 0 && xx === 0) || (k === 1 && xx === w - 1)) continue; seen[q] = 1; stack.push(q); } } var bw = maxx - minx + 1, bh = maxy - miny + 1; if (area >= 4 && area / (bw * bh) > 0.45) comps.push({ x: sx / area, y: sy / area, area: area, bw: bw, bh: bh }); } comps.sort(function (a, b) { return b.area - a.area; }); if (comps.length) { var c = comps[0]; out.push({ key: key, x: c.x, y: c.y, m: Math.sqrt(c.area / 9), n: c.area, score: 1 }); } }); return out.length === 3 ? out : null; } // Pick the three finder clusters function selectFinders(data, w, h, clusters) { var best = null; var info = clusters.map(function (c) { return { c: c, key: nearestKey(sampleAvg(data, w, h, c.x, c.y, Math.max(1, c.m)), FINDER_RGB).key, strength: c.score * c.n }; }); function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); } var D = info.map(function (a, i) { return info.map(function (b, j) { return i === j ? 0 : dist(a.c, b.c); }); }); for (var i = 0; i < info.length; i++) for (var j = i + 1; j < info.length; j++) for (var k = j + 1; k < info.length; k++) { var keys = [info[i].key, info[j].key, info[k].key]; if (keys[0] === keys[1] || keys[1] === keys[2] || keys[0] === keys[2]) continue; var d = [D[i][j], D[i][k], D[j][k]].sort(function (a, b) { return a - b; }); if (d[0] < 10) continue; var geom = Math.abs(d[1] / d[0] - 1) + Math.abs(d[2] / d[0] - 1.4142); if (geom > 0.08) continue; var score = info[i].strength + info[j].strength + info[k].strength - geom * 60; if (!best || score > best.score) best = { i: i, j: j, k: k, keys: keys, score: score, geom: geom }; } if (!best) return null; var map = {}; [best.i, best.j, best.k].forEach(function (idx, n) { map[best.keys[n]] = info[idx].c; }); if (!map.TL || !map.TR || !map.BL) return null; return { TL: map.TL, TR: map.TR, BL: map.BL, geom: best.geom }; } // Refine a finder center function refineFinder(data, w, h, p, target) { var r = Math.max(2, (p.m || 4) * 2), sx = 0, sy = 0, n = 0; var x0 = Math.max(0, Math.floor(p.x - r)), x1 = Math.min(w - 1, Math.ceil(p.x + r)); var y0 = Math.max(0, Math.floor(p.y - r)), y1 = Math.min(h - 1, Math.ceil(p.y + r)); for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) { var q = (y * w + x) * 4; var d = (data[q] - target[0]) ** 2 + (data[q + 1] - target[1]) ** 2 + (data[q + 2] - target[2]) ** 2; if (d < 70 * 70) { sx += x; sy += y; n++; } } if (n < 4) return null; return { x: sx / n, y: sy / n, m: p.m, n: p.n, score: p.score }; } // Alignment marker function detectAlign(data, w, h, module, expected) { var n = w * h, mask = new Uint8Array(n); for (var i = 0, p = 0; i < n; i++, p += 4) { var r = data[p], g = data[p + 1], b = data[p + 2]; if (g > 150 && g > r + 40 && g > b + 80 && r > 80) mask[i] = 1; } var seen = new Uint8Array(n), comps = []; for (var s = 0; s < n; s++) { if (!mask[s] || seen[s]) continue; var stack = [s], area = 0, sx = 0, sy = 0; seen[s] = 1; while (stack.length) { var idx = stack.pop(), yy = (idx / w) | 0, xx = idx - yy * w; area++; sx += xx; sy += yy; var nb = [idx - 1, idx + 1, idx - w, idx + w]; for (var k = 0; k < 4; k++) { var q = nb[k]; if (q < 0 || q >= n || seen[q] || !mask[q]) continue; if ((k === 0 && xx === 0) || (k === 1 && xx === w - 1)) continue; seen[q] = 1; stack.push(q); } } if (area >= 4 && area < module * module * 80) comps.push({ x: sx / area, y: sy / area, area: area }); } if (expected) { comps.sort(function (a, b) { var da = Math.hypot(a.x - expected[0], a.y - expected[1]); var db = Math.hypot(b.x - expected[0], b.y - expected[1]); return (da - db) || (b.area - a.area); }); } else comps.sort(function (a, b) { return b.area - a.area; }); return comps[0] || null; } function nearestPalette(rgb, bpc) { var pal = PALETTES[bpc], best = 0, bd = Infinity; for (var i = 0; i < pal.length; i++) { var c = pal[i], d = (rgb[0] - c[0]) ** 2 + (rgb[1] - c[1]) ** 2 + (rgb[2] - c[2]) ** 2; if (d < bd) { bd = d; best = i; } } return best; } var core = { PARITY: PARITY, DATA_BYTES: DATA_BYTES, CODEWORD: CODEWORD, HEADER_LEN: HEADER_LEN, HEADER_COPIES: HEADER_COPIES, SALT_LEN: SALT_LEN, NONCE_LEN: NONCE_LEN, GRIDS: GRIDS, PALETTES: PALETTES, FINDER_RGB: FINDER_RGB, ALIGN_RGB: ALIGN_RGB, gfMul: gfMul, gfDiv: gfDiv, gfPow: gfPow, rsEncode: rsEncode, rsDecode: rsDecode, crc32: crc32, buildReserved: buildReserved, dataPositions: dataPositions, bytesToSymbols: bytesToSymbols, symbolsToBytes: symbolsToBytes, buildHeader: buildHeader, readMajorityHeader: readMajorityHeader, validateHeader: validateHeader, capacityFor: capacityFor, capacityForBlob: capacityForBlob, encodeGrid: encodeGrid, decodeGrid: decodeGrid, makePlaintext: makePlaintext, parsePlaintext: parsePlaintext, solveLinear: solveLinear, homography: homography, otsuThreshold: otsuThreshold, detectFinders: detectFinders, sampleAvg: sampleAvg, nearestKey: nearestKey, selectFinders: selectFinders, detectFindersByColor: detectFindersByColor, refineFinder: refineFinder, detectAlign: detectAlign, nearestPalette: nearestPalette }; if (typeof module !== 'undefined' && module.exports) module.exports = core; if (typeof window !== 'undefined') window.PrismCore = core;
-})(typeof globalThis !== 'undefined' ? globalThis : this); </script><script>// ============ LIVING INTERACTIONS ============
+<script>
+/* ============================================================
+   SCRIPT 1 — PrismCore: pure computation, no DOM.
+   GF(256) Reed-Solomon, AES-256-GCM via WebCrypto, grid codec,
+   homography plate scanner.
+   ============================================================ */
 (function () {
-  'use strict';
-  
-  // --- Particle System ---
-  const particleCanvas = document.getElementById('particleCanvas');
-  const pctx = particleCanvas.getContext('2d');
-  let particles = [];
-  let dpr = window.devicePixelRatio || 1;
-  
-  function resizeParticleCanvas() {
-    particleCanvas.width = window.innerWidth * dpr;
-    particleCanvas.height = window.innerHeight * dpr;
-    particleCanvas.style.width = window.innerWidth + 'px';
-    particleCanvas.style.height = window.innerHeight + 'px';
-    pctx.scale(dpr, dpr);
+'use strict';
+
+/* ---------- GF(256) ---------- */
+var EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+(function () {
+  var x = 1;
+  for (var i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+  for (var j = 255; j < 512; j++) EXP[j] = EXP[j - 255];
+})();
+function gmul(a, b) { return (a && b) ? EXP[LOG[a] + LOG[b]] : 0; }
+function gdiv(a, b) { if (!b) throw new Error('GF div by zero'); return a ? EXP[(LOG[a] + 255 - LOG[b]) % 255] : 0; }
+function ginv(a) { return EXP[255 - LOG[a]]; }
+function gpow2(n) { return EXP[((n % 255) + 255) % 255]; }
+
+/* polynomials: index 0 = HIGHEST degree (wikiversity convention) */
+function polyMul(p, q) {
+  var r = new Uint8Array(p.length + q.length - 1);
+  for (var j = 0; j < q.length; j++)
+    for (var i = 0; i < p.length; i++)
+      r[i + j] ^= gmul(p[i], q[j]);
+  return Array.from(r);
+}
+function polyAdd(p, q) {
+  var r = new Uint8Array(Math.max(p.length, q.length));
+  for (var i = 0; i < p.length; i++) r[i + r.length - p.length] = p[i];
+  for (var j = 0; j < q.length; j++) r[j + r.length - q.length] ^= q[j];
+  return Array.from(r);
+}
+function polyScale(p, x) { return Array.from(p, function (c) { return gmul(c, x); }); }
+function polyEval(poly, x) {
+  var y = poly[0];
+  for (var i = 1; i < poly.length; i++) y = gmul(y, x) ^ poly[i];
+  return y;
+}
+
+/* ---------- Reed-Solomon (255, 223), nsym = 32 ---------- */
+var NSYM = 32, NDATA = 223, NCODE = 255;
+var _gen = null;
+function genPoly() {
+  if (_gen) return _gen;
+  var g = [1];
+  for (var i = 0; i < NSYM; i++) g = polyMul(g, [1, EXP[i]]);
+  _gen = g; return g;
+}
+function rsEncodeBlock(data) { /* data: Uint8Array(223) → Uint8Array(255) */
+  var gen = genPoly();
+  var out = new Uint8Array(NCODE);
+  out.set(data);
+  for (var i = 0; i < data.length; i++) {
+    var coef = out[i];
+    if (coef) for (var j = 1; j < gen.length; j++) out[i + j] ^= gmul(gen[j], coef);
   }
-  resizeParticleCanvas();
-  window.addEventListener('resize', resizeParticleCanvas);
-  
-  function spawnParticles(x, y, count, color) {
-    for (let i = 0; i < count; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const speed = 1 + Math.random() * 3;
-      const size = 2 + Math.random() * 4;
-      const life = 600 + Math.random() * 600;
-      particles.push({
-        x, y,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed,
-        size,
-        life,
-        maxLife: life,
-        color: color || 'hsl(' + (45 + Math.random() * 30) + ', 100%, ' + (50 + Math.random() * 30) + '%)',
-        rotation: Math.random() * Math.PI * 2,
-        rotationSpeed: (Math.random() - 0.5) * 0.1
-      });
+  out.set(data, 0);
+  return out;
+}
+function rsSyndromes(msg) {
+  var s = [0];
+  for (var i = 0; i < NSYM; i++) s.push(polyEval(msg, EXP[i]));
+  return s;
+}
+function rsFindErrLoc(synd) {
+  var errLoc = [1], oldLoc = [1];
+  var shift = synd.length - NSYM; /* synd carries leading 0 */
+  for (var i = 0; i < NSYM; i++) {
+    var K = i + shift;
+    var delta = synd[K];
+    for (var j = 1; j < errLoc.length; j++) delta ^= gmul(errLoc[errLoc.length - 1 - j], synd[K - j]);
+    oldLoc.push(0);
+    if (delta) {
+      if (oldLoc.length > errLoc.length) {
+        var nl = polyScale(oldLoc, delta);
+        oldLoc = polyScale(errLoc, ginv(delta));
+        errLoc = nl;
+      }
+      errLoc = polyAdd(errLoc, polyScale(oldLoc, delta));
     }
   }
-  
-  function animateParticles() {
-    pctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    particles = particles.filter(p => {
-      p.life -= 16;
-      if (p.life <= 0) return false;
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vy += 0.02;
-      p.vx *= 0.99;
-      p.rotation += p.rotationSpeed;
-      const alpha = p.life / p.maxLife;
-      pctx.save();
-      pctx.translate(p.x, p.y);
-      pctx.rotate(p.rotation);
-      pctx.globalAlpha = alpha * 0.8;
-      pctx.fillStyle = p.color;
-      pctx.beginPath();
-      const s = p.size * alpha;
-      pctx.rect(-s/2, -s/2, s, s);
-      pctx.fill();
-      pctx.restore();
-      return true;
+  while (errLoc.length > 1 && errLoc[0] === 0) errLoc.shift();
+  var errs = errLoc.length - 1;
+  if (errs * 2 > NSYM) throw new Error('Too many errors to correct');
+  return errLoc;
+}
+function rsFindErrataLoc(coefPos) {
+  var eLoc = [1];
+  for (var i = 0; i < coefPos.length; i++) eLoc = polyMul(eLoc, [1, gpow2(coefPos[i])]);
+  return eLoc;
+}
+function rsFindErrEval(syndRev, errLoc, nsym) {
+  var p = polyMul(syndRev, errLoc);
+  return p.slice(p.length - (nsym + 1));
+}
+function rsCorrectErrata(msg, synd, errPos) {
+  var nmess = msg.length; /* always 255 for our blocks */
+  /* Self-consistent Forney with R(x) = sum r_i x^(nmess-1-i), S_j = R(2^j):
+     e_l = Omega(X_l^-1) / prod_{m!=l}(1 - X_m X_l^-1),  X_l = 2^(nmess-1-p_l),
+     Omega(x) = S(x) * Lambda(x)  (exact, deg < #errors) */
+  var L = errPos.map(function (p) { return gpow2(nmess - 1 - p); });
+  var lambdaLo = [1]; /* lowest-degree-first */
+  for (var i = 0; i < L.length; i++) lambdaLo = polyMul(lambdaLo, [1, L[i]]);
+  var S = Array.from(synd.slice(1)); /* [S_0..S_31], lowest-first */
+  /* deg Omega < #errors — truncate hard, the tail is uncancelled mod-x^32 residue */
+  var omegaHi = polyMul(S, lambdaLo).slice(0, L.length).reverse(); /* polyEval wants highest-first */
+  var E = new Uint8Array(nmess);
+  for (var k = 0; k < L.length; k++) {
+    var Li = ginv(L[k]);
+    var prime = 1;
+    for (var j = 0; j < L.length; j++) if (j !== k) prime = gmul(prime, 1 ^ gmul(L[j], Li));
+    if (!prime) throw new Error('RS decode failed (singular)');
+    E[errPos[k]] = gdiv(polyEval(omegaHi, Li), prime);
+  }
+  var out = new Uint8Array(nmess);
+  for (var m = 0; m < nmess; m++) out[m] = msg[m] ^ E[m];
+  return out;
+}
+function rsDecodeBlock(code) { /* Uint8Array(255) → Uint8Array(223), corrects ≤16 errors */
+  var synd = rsSyndromes(code);
+  var max = 0; for (var i = 0; i < synd.length; i++) max |= synd[i];
+  if (!max) return code.slice(0, NDATA); /* clean */
+  var errLoc = rsFindErrLoc(synd);
+  /* Chien search — BM polynomial roots sit at 2^(errPos+1) */
+  var errPos = [];
+  for (var p = 0; p < code.length; p++) {
+    if (polyEval(errLoc, gpow2(p)) === 0) errPos.push((p + 254) % 255);
+  }
+  if (errPos.length !== errLoc.length - 1) throw new Error('Could not locate errors');
+  var fixed = rsCorrectErrata(code, synd, errPos);
+  /* verify */
+  var s2 = rsSyndromes(fixed);
+  var m2 = 0; for (var q = 0; q < s2.length; q++) m2 |= s2[q];
+  if (m2) throw new Error('RS correction failed');
+  return fixed.slice(0, NDATA);
+}
+
+/* ---------- CRC-32 ---------- */
+var CRC_T = (function () {
+  var t = new Uint32Array(256);
+  for (var n = 0; n < 256; n++) {
+    var c = n;
+    for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+function crc32(bytes) {
+  var c = 0xFFFFFFFF;
+  for (var i = 0; i < bytes.length; i++) c = CRC_T[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+/* ---------- Crypto: PBKDF2-SHA256 (250k) → AES-256-GCM ---------- */
+function keyFromPassword(password, salt) {
+  return crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey'])
+    .then(function (base) {
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: salt, iterations: 250000, hash: 'SHA-256' },
+        base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
     });
-    requestAnimationFrame(animateParticles);
+}
+function encryptBlob(plain, password) {
+  var salt = crypto.getRandomValues(new Uint8Array(16));
+  var iv = crypto.getRandomValues(new Uint8Array(12));
+  return keyFromPassword(password, salt).then(function (key) {
+    return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, plain).then(function (ct) {
+      var blob = new Uint8Array(16 + 12 + ct.byteLength);
+      blob.set(salt, 0); blob.set(iv, 16); blob.set(new Uint8Array(ct), 28);
+      return blob;
+    });
+  });
+}
+function decryptBlob(blob, password) {
+  if (blob.length < 45) return Promise.reject(new Error('Plate data too short'));
+  var salt = blob.slice(0, 16), iv = blob.slice(16, 28), ct = blob.slice(28);
+  return keyFromPassword(password, salt).then(function (key) {
+    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, key, ct).then(function (p) {
+      return new Uint8Array(p);
+    }, function () { throw new Error('Wrong password or damaged plate'); });
+  });
+}
+
+/* ---------- Plaintext envelope ---------- */
+function makePlaintext(kind, name, data) {
+  var nb = new TextEncoder().encode(name || 'file');
+  var out = new Uint8Array(6 + nb.length + data.length);
+  out[0] = 0x50; out[1] = 0x46; out[2] = 1;                 /* 'P','F',v1 */
+  out[3] = kind === 'text' ? 0 : 1;
+  out[4] = nb.length & 0xFF; out[5] = (nb.length >> 8) & 0xFF;
+  out.set(nb, 6); out.set(data, 6 + nb.length);
+  return out;
+}
+function parsePlaintext(buf) {
+  if (buf.length < 6 || buf[0] !== 0x50 || buf[1] !== 0x46) throw new Error('Bad payload header');
+  var nl = buf[4] | (buf[5] << 8);
+  return {
+    kind: buf[3] === 0 ? 'text' : 'file',
+    name: new TextDecoder().decode(buf.slice(6, 6 + nl)),
+    data: buf.slice(6 + nl)
+  };
+}
+
+/* ---------- Grid geometry ---------- */
+var SIZES = [97, 129, 161, 201];
+var BOX = 9; /* corner marker footprint (modules) */
+function isReserved(N, r, c) {
+  var inR = r < BOX, inB = r >= N - BOX, inL = c < BOX, inRt = c >= N - BOX;
+  return (inR && inL) || (inR && inRt) || (inB && inL) || (inB && inRt);
+}
+function dataPositions(N) {
+  var pos = [];
+  for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) if (!isReserved(N, r, c)) pos.push([r, c]);
+  return pos;
+}
+function streamBytesFor(N, bpc) {
+  return Math.floor(dataPositions(N).length * bpc / 8);
+}
+function capacityForBlob(N, bpc) {
+  var avail = streamBytesFor(N, bpc);
+  var blocks = Math.floor((avail - 48) / NCODE);
+  return Math.max(0, blocks * NDATA);
+}
+function capacityFor(N, bpc, nameLen) {
+  var overhead = 16 + 12 + 16 + 6 + (nameLen || 0); /* salt+iv+tag+envelope+name */
+  return Math.max(0, capacityForBlob(N, bpc) - overhead);
+}
+function pickSize(blobLen, bpc) {
+  for (var i = 0; i < SIZES.length; i++) if (capacityForBlob(SIZES[i], bpc) >= blobLen) return SIZES[i];
+  return 0;
+}
+
+/* ---------- Bit stream <-> grid ---------- */
+var PRNG = function (seed) { var s = seed || 0x9e3779b9; return function () { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s & 0xFF; }; };
+
+function buildStream(blob, bpc, N) {
+  var avail = streamBytesFor(N, bpc);
+  var nblocks = Math.ceil(blob.length / NDATA);
+  var need = 48 + nblocks * NCODE;
+  if (need > avail) throw new Error('Payload too large for this grid');
+  /* header: 'P','L','T', bpc, sizeIdx, blobLen u32, crc32 u32, rsv3 = 16 B, ×3 */
+  var hdr = new Uint8Array(16);
+  hdr[0] = 0x50; hdr[1] = 0x4C; hdr[2] = 0x54;
+  hdr[3] = bpc; hdr[4] = SIZES.indexOf(N);
+  hdr[5] = blob.length & 0xFF; hdr[6] = (blob.length >> 8) & 0xFF; hdr[7] = (blob.length >> 16) & 0xFF; hdr[8] = (blob.length >>> 24) & 0xFF;
+  var crc = crc32(blob);
+  hdr[9] = crc & 0xFF; hdr[10] = (crc >> 8) & 0xFF; hdr[11] = (crc >> 16) & 0xFF; hdr[12] = (crc >>> 24) & 0xFF;
+  var stream = new Uint8Array(avail);
+  stream.set(hdr, 0); stream.set(hdr, 16); stream.set(hdr, 32);
+  /* RS blocks, interleaved by column */
+  var blocks = [];
+  for (var b = 0; b < nblocks; b++) {
+    var d = new Uint8Array(NDATA);
+    d.set(blob.slice(b * NDATA, Math.min(blob.length, (b + 1) * NDATA)));
+    blocks.push(rsEncodeBlock(d));
   }
-  animateParticles();
-  
-  // --- Custom Cursor (Desktop) ---
-  const cursorGlow = document.getElementById('cursorGlow');
-  const cursorRing = document.getElementById('cursorRing');
-  let cursorX = 0, cursorY = 0;
-  let ringX = 0, ringY = 0;
-  let cursorVisible = false;
-  
-  function updateCursor(e) {
-    cursorX = e.clientX;
-    cursorY = e.clientY;
-    if (!cursorVisible) {
-      cursorVisible = true;
-      cursorGlow.style.opacity = '1';
-      cursorRing.style.opacity = '0.8';
+  var o = 48;
+  for (var i = 0; i < NCODE; i++) for (var b2 = 0; b2 < nblocks; b2++) stream[o++] = blocks[b2][i];
+  /* deterministic fill for the remainder */
+  var rnd = PRNG(crc ^ (blob.length << 8) ^ 0x5A5A);
+  for (var k = need; k < avail; k++) stream[k] = rnd();
+  return stream;
+}
+function parseStream(stream, wantBpc) {
+  if (stream.length < 48) throw new Error('Grid too small');
+  /* majority vote over 3 header copies */
+  var hdr = new Uint8Array(16);
+  for (var i = 0; i < 16; i++) {
+    var a = stream[i], b = stream[16 + i], c = stream[32 + i];
+    hdr[i] = (a === b || a === c) ? a : b;
+  }
+  if (hdr[0] !== 0x50 || hdr[1] !== 0x4C || hdr[2] !== 0x54) throw new Error('NO_HEADER');
+  var bpc = hdr[3], blobLen = hdr[5] | (hdr[6] << 8) | (hdr[7] << 16) | (hdr[8] << 8 * 3) >>> 0;
+  blobLen = (hdr[5] | (hdr[6] << 8) | (hdr[7] << 16)) + hdr[8] * 16777216;
+  var crc = (hdr[9] | (hdr[10] << 8) | (hdr[11] << 16)) + hdr[12] * 16777216;
+  if (bpc !== wantBpc) throw new Error('NO_HEADER'); /* wrong density assumption */
+  if (blobLen < 45 || blobLen > capacityForBlob(SIZES[SIZES.length - 1], 3)) throw new Error('NO_HEADER');
+  var nblocks = Math.ceil(blobLen / NDATA);
+  if (48 + nblocks * NCODE > stream.length) throw new Error('NO_HEADER');
+  /* deinterleave + RS decode */
+  var blocks = [];
+  var o = 48;
+  for (var i2 = 0; i2 < NCODE; i2++) {
+    for (var b2 = 0; b2 < nblocks; b2++) {
+      if (!blocks[b2]) blocks[b2] = new Uint8Array(NCODE);
+      blocks[b2][i2] = stream[o++];
     }
-    cursorGlow.style.transform = 'translate(' + cursorX + 'px, ' + cursorY + 'px) translate(-50%, -50%)';
   }
-  
-  function animateCursorRing() {
-    ringX += (cursorX - ringX) * 0.25;
-    ringY += (cursorY - ringY) * 0.25;
-    cursorRing.style.transform = 'translate(' + ringX + 'px, ' + ringY + 'px) translate(-50%, -50%)';
-    requestAnimationFrame(animateCursorRing);
+  var blob = new Uint8Array(nblocks * NDATA);
+  var corrected = 0;
+  for (var b3 = 0; b3 < nblocks; b3++) {
+    var clean = 0, s = rsSyndromes(blocks[b3]);
+    for (var t = 0; t < s.length; t++) clean |= s[t];
+    if (clean) corrected++;
+    blob.set(rsDecodeBlock(blocks[b3]), b3 * NDATA);
   }
-  
-  const interactiveSelectors = 'button, a, input, select, textarea, .tab, .drop, .btn, .segmented button';
-  let currentInteractive = null;
-  
-  document.addEventListener('mousemove', (e) => {
-    updateCursor(e);
-    const target = e.target.closest(interactiveSelectors);
-    if (target !== currentInteractive) {
-      currentInteractive = target;
-      if (target) {
-        cursorRing.classList.add('active');
-      } else {
-        cursorRing.classList.remove('active');
+  blob = blob.slice(0, blobLen);
+  if (crc32(blob) !== crc) throw new Error('Plate data failed integrity check');
+  return { blob: blob, blocksCorrected: corrected };
+}
+
+/* grid: Uint8Array(N*N) palette indices */
+function streamToGrid(stream, N, bpc) {
+  var pos = dataPositions(N);
+  var grid = new Uint8Array(N * N);
+  var mask = (1 << bpc) - 1;
+  var bitIdx = 0;
+  for (var i = 0; i < pos.length; i++) {
+    var byteI = bitIdx >> 3, bitOff = bitIdx & 7;
+    var v;
+    if (bitOff + bpc <= 8) v = (stream[byteI] >> (8 - bitOff - bpc)) & mask;
+    else v = ((stream[byteI] << (bitOff + bpc - 8)) | (stream[byteI + 1] >> (16 - bitOff - bpc))) & mask;
+    grid[pos[i][0] * N + pos[i][1]] = v;
+    bitIdx += bpc;
+  }
+  return grid;
+}
+function gridToStream(grid, N, bpc) {
+  var pos = dataPositions(N);
+  var stream = new Uint8Array(streamBytesFor(N, bpc));
+  var bitIdx = 0;
+  for (var i = 0; i < pos.length; i++) {
+    var v = grid[pos[i][0] * N + pos[i][1]];
+    var byteI = bitIdx >> 3, bitOff = bitIdx & 7;
+    if (bitOff + bpc <= 8) stream[byteI] |= v << (8 - bitOff - bpc);
+    else { stream[byteI] |= v >> (bitOff + bpc - 8); stream[byteI + 1] |= (v << (16 - bitOff - bpc)) & 0xFF; }
+    bitIdx += bpc;
+  }
+  return stream;
+}
+
+/* ---------- Palette ---------- */
+var INK = [20, 16, 10], PAPER = [242, 232, 207], LIME = [157, 255, 0];
+var PAL4 = [[20, 16, 10], [212, 168, 67], [242, 232, 207], [122, 59, 30]];
+var PAL8 = PAL4.concat([[30, 92, 70], [43, 74, 111], [92, 42, 82], [107, 111, 118]]);
+function palette(bpc) { return bpc === 3 ? PAL8 : PAL4; }
+function nearestColor(px, pal) {
+  var best = 0, bd = Infinity;
+  for (var i = 0; i < pal.length; i++) {
+    var dr = px[0] - pal[i][0], dg = px[1] - pal[i][1], db = px[2] - pal[i][2];
+    var d = dr * dr + dg * dg + db * db;
+    if (d < bd) { bd = d; best = i; }
+  }
+  return best;
+}
+
+/* ---------- Render ---------- */
+function renderPlate(canvas, grid, N, bpc, pxPerModule) {
+  var m = pxPerModule || 4, QZ = 4;
+  var size = (N + QZ * 2) * m;
+  canvas.width = size; canvas.height = size;
+  var ctx = canvas.getContext('2d');
+  ctx.fillStyle = 'rgb(' + PAPER + ')'; ctx.fillRect(0, 0, size, size);
+  function cell(r, c, rgb) {
+    ctx.fillStyle = 'rgb(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ')';
+    ctx.fillRect((c + QZ) * m, (r + QZ) * m, m, m);
+  }
+  function finder(r0, c0) {
+    for (var r = 0; r < 7; r++) for (var c = 0; c < 7; c++) {
+      var dark = (r === 0 || r === 6 || c === 0 || c === 6) || (r >= 2 && r <= 4 && c >= 2 && c <= 4);
+      cell(r0 + r, c0 + c, dark ? INK : PAPER);
+    }
+  }
+  finder(0, 0); finder(0, N - 7); finder(N - 7, 0);
+  /* lime square, 5×5 centered in BR box → rows N-6..N-2 */
+  for (var lr = N - 6; lr <= N - 2; lr++) for (var lc = N - 6; lc <= N - 2; lc++) cell(lr, lc, LIME);
+  var pal = palette(bpc);
+  for (var r2 = 0; r2 < N; r2++) for (var c2 = 0; c2 < N; c2++) {
+    if (!isReserved(N, r2, c2)) cell(r2, c2, pal[grid[r2 * N + c2]]);
+  }
+}
+
+/* ---------- Homography ---------- */
+function homography(src, dst) {
+  var A = [], b = [];
+  for (var i = 0; i < 4; i++) {
+    var x = src[i][0], y = src[i][1], u = dst[i][0], v = dst[i][1];
+    A.push([-x, -y, -1, 0, 0, 0, x * u, y * u]); b.push(-u);
+    A.push([0, 0, 0, -x, -y, -1, x * v, y * v]); b.push(-v);
+  }
+  for (var col = 0; col < 8; col++) {
+    var piv = col;
+    for (var r = col + 1; r < 8; r++) if (Math.abs(A[r][col]) > Math.abs(A[piv][col])) piv = r;
+    var t = A[col]; A[col] = A[piv]; A[piv] = t;
+    var tb = b[col]; b[col] = b[piv]; b[piv] = tb;
+    if (Math.abs(A[col][col]) < 1e-12) throw new Error('Homography singular');
+    for (var r2 = col + 1; r2 < 8; r2++) {
+      var f = A[r2][col] / A[col][col];
+      for (var c2 = col; c2 < 8; c2++) A[r2][c2] -= f * A[col][c2];
+      b[r2] -= f * b[col];
+    }
+  }
+  var h = new Array(8);
+  for (var row = 7; row >= 0; row--) {
+    var s = b[row];
+    for (var c3 = row + 1; c3 < 8; c3++) s -= A[row][c3] * h[c3];
+    h[row] = s / A[row][row];
+  }
+  return [[h[0], h[1], h[2]], [h[3], h[4], h[5]], [h[6], h[7], 1]];
+}
+function applyH(H, x, y) {
+  var w = H[2][0] * x + H[2][1] * y + H[2][2];
+  return [(H[0][0] * x + H[0][1] * y + H[0][2]) / w, (H[1][0] * x + H[1][1] * y + H[1][2]) / w];
+}
+
+/* ---------- Plate scanner ---------- */
+function scanPlate(imgData, W, H) {
+  /* luminance + threshold */
+  var lum = new Uint8Array(W * H);
+  var d = imgData.data, mn = 255, mx = 0;
+  for (var i = 0, p = 0; i < d.length; i += 4, p++) {
+    var l = (d[i] * 299 + d[i + 1] * 587 + d[i + 2] * 114) / 1000;
+    lum[p] = l; if (l < mn) mn = l; if (l > mx) mx = l;
+  }
+  var thr = (mn + mx) / 2;
+  /* finder runs: rows then vertical cross-check */
+  var cands = [];
+  for (var y = 0; y < H; y += 2) {
+    var runs = [], cur = lum[y * W] < thr ? 0 : 1, cnt = 0, start = 0;
+    for (var x = 0; x < W; x++) {
+      var v = lum[y * W + x] < thr ? 0 : 1;
+      if (v === cur) cnt++;
+      else { runs.push({ v: cur, n: cnt, s: start }); cur = v; cnt = 1; start = x; }
+    }
+    runs.push({ v: cur, n: cnt, s: start });
+    for (var k = 0; k + 4 < runs.length; k++) {
+      var r0 = runs[k], r1 = runs[k + 1], r2 = runs[k + 2], r3 = runs[k + 3], r4 = runs[k + 4];
+      if (r0.v !== 0 || r2.v !== 0 || r4.v !== 0 || r1.v !== 1 || r3.v !== 1) continue;
+      var m = r2.n / 3;
+      if (m < 1.5) continue;
+      function ok(n) { return Math.abs(n - m) < m * 0.6; }
+      if (ok(r0.n) && ok(r1.n) && ok(r3.n) && ok(r4.n)) {
+        var cx = (r0.s + r4.s + r4.n) / 2;
+        cands.push({ x: cx, y: y, m: m, total: r0.n + r1.n + r2.n + r3.n + r4.n });
       }
     }
+  }
+  /* vertical cross-check + cluster */
+  function vcheck(cx, cy) {
+    var x0 = Math.round(cx), y0 = Math.round(cy);
+    if (x0 < 0 || x0 >= W) return null;
+    function dark(y) { return y >= 0 && y < H && lum[y * W + x0] < thr; }
+    if (!dark(y0)) return null;
+    var seq = [0, 0, 0, 0, 0], y;
+    /* central dark run (3) */
+    y = y0; while (dark(y)) { seq[2]++; y--; }
+    var top = y + 1;
+    y = y0 + 1; while (dark(y)) { seq[2]++; y++; }
+    var bot = y - 1;
+    /* up: light (1) then dark (1) */
+    y = top - 1; while (y >= 0 && !dark(y)) { seq[1]++; y--; }
+    while (dark(y)) { seq[0]++; y--; }
+    /* down: light (1) then dark (1) */
+    y = bot + 1; while (y < H && !dark(y)) { seq[3]++; y++; }
+    while (dark(y)) { seq[4]++; y++; }
+    return { seq: seq, cy: (top + bot) / 2 };
+  }
+  var pts = [];
+  for (var ci = 0; ci < cands.length; ci++) {
+    var c = cands[ci];
+    var vc = vcheck(c.x, c.y);
+    if (!vc) continue;
+    var seq = vc.seq, m2 = seq[2] / 3;
+    if (m2 < 1.2) continue;
+    var good = seq[0] > 0 && seq[1] > 0 && seq[3] > 0 && seq[4] > 0;
+    [0, 1, 3, 4].forEach(function (si) { if (Math.abs(seq[si] - m2) > m2 * 0.8) good = false; });
+    if (!good) continue;
+    /* merge into cluster — tight radius so data noise can't drag the centroid */
+    var merged = false;
+    for (var pi = 0; pi < pts.length; pi++) {
+      var P = pts[pi];
+      var rad = Math.min(c.m, P.m) * 2;
+      if (Math.abs(P.x - c.x) < rad && Math.abs(P.y - vc.cy) < rad) {
+        P.x = (P.x * P.n + c.x) / (P.n + 1); P.y = (P.y * P.n + vc.cy) / (P.n + 1);
+        P.m = (P.m * P.n + m2) / (P.n + 1); P.n++;
+        merged = true; break;
+      }
+    }
+    if (!merged) pts.push({ x: c.x, y: vc.cy, m: m2, n: 1 });
+  }
+  /* finders persist across ~14 scan rows; noise doesn't */
+  pts = pts.filter(function (P) { return P.n >= 4; });
+  if (pts.length < 3) throw new Error('Could not find the three corner markers');
+  /* pick TL/TR/BL among all triples: right angle, consistent module size, similar legs.
+     Score rewards persistence (n) so noise clusters lose. */
+  var best = null;
+  for (var a = 0; a < pts.length; a++) for (var b = 0; b < pts.length; b++) for (var c2 = 0; c2 < pts.length; c2++) {
+    if (a === b || b === c2 || a === c2) continue;
+    var A = pts[a], B = pts[b], Cc = pts[c2];
+    var mMin = Math.min(A.m, B.m, Cc.m), mMax = Math.max(A.m, B.m, Cc.m);
+    if (mMax > mMin * 1.5) continue; /* same plate scale */
+    var v1 = [B.x - A.x, B.y - A.y], v2 = [Cc.x - A.x, Cc.y - A.y];
+    var l1 = Math.hypot(v1[0], v1[1]), l2 = Math.hypot(v2[0], v2[1]);
+    if (!l1 || !l2) continue;
+    if (l1 / l2 > 1.4 || l2 / l1 > 1.4) continue; /* square layout */
+    var cos = Math.abs((v1[0] * v2[0] + v1[1] * v2[1]) / (l1 * l2));
+    if (cos > 0.25) continue; /* right angle at A */
+    var score = (l1 + l2) * Math.min(A.n, B.n, Cc.n);
+    if (!best || score > best.score) best = { A: A, B: B, C: Cc, score: score };
+  }
+  if (!best) throw new Error('Corner markers are not in a right-angle layout');
+  var TL = best.A, P1 = best.B, P2 = best.C;
+  /* P1 vs P2: which is TR (right) and which is BL (down)? cross product z: (P1-TL)x(P2-TL) */
+  var cross = (P1.x - TL.x) * (P2.y - TL.y) - (P1.y - TL.y) * (P2.x - TL.x);
+  var TR = cross > 0 ? P1 : P2, BL = cross > 0 ? P2 : P1;
+  /* lime square — tight mask (gold must not leak in) + parallelogram sanity check */
+  var limePts = [];
+  for (var py = 0; py < H; py += 2) for (var px = 0; px < W; px += 2) {
+    var o = (py * W + px) * 4;
+    if (d[o + 1] > 190 && d[o + 1] > d[o] + 30 && d[o] > 100 && d[o + 2] < 90) limePts.push([px, py]);
+  }
+  var BRest = { x: TR.x + BL.x - TL.x, y: TR.y + BL.y - TL.y };
+  var plateSpan = Math.hypot(TR.x - TL.x, TR.y - TL.y);
+  var BR = BRest;
+  if (limePts.length > 30) {
+    var sx = 0, sy = 0;
+    limePts.forEach(function (p) { sx += p[0]; sy += p[1]; });
+    var limeBR = { x: sx / limePts.length, y: sy / limePts.length };
+    if (Math.hypot(limeBR.x - BRest.x, limeBR.y - BRest.y) < plateSpan * 0.15) BR = limeBR;
+  }
+  /* module size + N */
+  var modPx = (TL.m + TR.m + BL.m) / 3;
+  var distTR = Math.hypot(TR.x - TL.x, TR.y - TL.y);
+  var distBL = Math.hypot(BL.x - TL.x, BL.y - TL.y);
+  var nEst = ((distTR + distBL) / 2) / modPx + 7;
+  var N = SIZES[0], bd = Infinity;
+  SIZES.forEach(function (s) { if (Math.abs(s - nEst) < bd) { bd = Math.abs(s - nEst); N = s; } });
+  if (bd > 6) throw new Error('Grid size not recognised — is this a PlateForge plate?');
+  /* homography: module coords → image px */
+  var src = [[3.5, 3.5], [N - 3.5, 3.5], [3.5, N - 3.5], [N - 3.5, N - 3.5]];
+  var dst = [[TL.x, TL.y], [TR.x, TR.y], [BL.x, BL.y], [BR.x, BR.y]];
+  var Hm = homography(src, dst);
+  return { N: N, H: Hm, modPx: modPx };
+}
+function sampleGrid(imgData, W, Hh, scan, bpc) {
+  var N = scan.N, pal = palette(bpc), d = imgData.data;
+  var grid = new Uint8Array(N * N);
+  var pos = dataPositions(N);
+  for (var i = 0; i < pos.length; i++) {
+    var r = pos[i][0], c = pos[i][1];
+    var pt = applyH(scan.H, c + 0.5, r + 0.5);
+    var x = Math.round(pt[0]), y = Math.round(pt[1]);
+    if (x < 0 || y < 0 || x >= W || y >= Hh) { grid[r * N + c] = 0; continue; }
+    var o = (y * W + x) * 4;
+    grid[r * N + c] = nearestColor([d[o], d[o + 1], d[o + 2]], pal);
+  }
+  return grid;
+}
+function decodeImageData(imgData, W, H) {
+  var scan = scanPlate(imgData, W, H);
+  var lastErr = null;
+  for (var bi = 0; bi < 2; bi++) {
+    var bpc = bi === 0 ? 2 : 3;
+    try {
+      var grid = sampleGrid(imgData, W, H, scan, bpc);
+      var stream = gridToStream(grid, scan.N, bpc);
+      var out = parseStream(stream, bpc);
+      out.N = scan.N; out.bpc = bpc;
+      return out;
+    } catch (e) {
+      if (e.message !== 'NO_HEADER') throw e;
+      lastErr = e;
+    }
+  }
+  throw new Error('Could not read a plate header — check the photo is sharp and square-on');
+}
+
+/* ---------- Self test ---------- */
+function selfTest() {
+  var log = [];
+  /* RS: random block, corrupt up to 16 bytes */
+  var rnd = PRNG(12345);
+  for (var trial = 0; trial < 5; trial++) {
+    var d2 = new Uint8Array(NDATA); for (var i = 0; i < NDATA; i++) d2[i] = rnd();
+    var code = rsEncodeBlock(d2);
+    var nErr = 1 + trial * 3;
+    var posUsed = {};
+    for (var e = 0; e < nErr; e++) {
+      var p = rnd() % NCODE;
+      if (posUsed[p]) { e--; continue; }
+      posUsed[p] = 1; code[p] ^= (1 + rnd() % 255);
+    }
+    var back = rsDecodeBlock(code);
+    for (var k = 0; k < NDATA; k++) if (back[k] !== d2[k]) return { ok: false, log: log.concat(['RS FAIL trial ' + trial]) };
+    log.push('RS +' + nErr + ' errors corrected');
+  }
+  /* stream/grid round-trip */
+  SIZES.forEach(function (N) {
+    [2, 3].forEach(function (bpc) {
+      var cap = capacityForBlob(N, bpc);
+      var blob = new Uint8Array(Math.min(cap, 300));
+      for (var i = 0; i < blob.length; i++) blob[i] = rnd();
+      var stream = buildStream(blob, bpc, N);
+      var grid = streamToGrid(stream, N, bpc);
+      var s2 = gridToStream(grid, N, bpc);
+      var out = parseStream(s2, bpc);
+      if (out.blob.length !== blob.length) throw new Error('grid len mismatch');
+      for (var j = 0; j < blob.length; j++) if (out.blob[j] !== blob[j]) throw new Error('grid data mismatch @' + N + '/' + bpc);
+    });
   });
-  
-  if (window.matchMedia('(pointer: fine)').matches) {
-    animateCursorRing();
-  }
-  
-  // --- Haptic Feedback ---
-  function haptic(pattern) {
-    if (navigator.vibrate) {
-      navigator.vibrate(pattern);
-    }
-  }
-  
-  // --- Sound Feedback (Web Audio API) ---
-  let audioCtx = null;
-  function initAudio() {
-    if (!audioCtx) {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume();
-    }
-  }
-  
-  function playTone(freq, duration, type, gain) {
-    initAudio();
-    if (!audioCtx) return;
-    const osc = audioCtx.createOscillator();
-    const g = audioCtx.createGain();
-    osc.type = type || 'sine';
-    osc.frequency.value = freq;
+  log.push('grid codec round-trip OK (all sizes, 4+8 colours)');
+  return { ok: true, log: log };
+}
+
+window.PrismCore = {
+  encryptBlob: encryptBlob, decryptBlob: decryptBlob,
+  makePlaintext: makePlaintext, parsePlaintext: parsePlaintext,
+  buildStream: buildStream, parseStream: parseStream,
+  streamToGrid: streamToGrid, gridToStream: gridToStream,
+  renderPlate: renderPlate, decodeImageData: decodeImageData,
+  capacityFor: capacityFor, capacityForBlob: capacityForBlob,
+  pickSize: pickSize, SIZES: SIZES, palette: palette,
+  selfTest: selfTest,
+  _debug: { scanPlate: scanPlate, sampleGrid: sampleGrid, gridToStream: gridToStream, dataPositions: dataPositions }
+};
+})();
+</script>
+<script>
+/* ============================================================
+   SCRIPT 2 — plugNplay code: living UI
+   All DOM logic, sound, haptics, cursor, particles, smart features.
+   ============================================================ */
+(function () {
+'use strict';
+var C = window.PrismCore;
+function $(id) { return document.getElementById(id); }
+
+var currentTab = 'encode';
+var currentMode = 'text';
+var currentFile = null;
+var lastPlate = null;
+var REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- sound engine (lazy AudioContext) ---------- */
+var audioCtx = null;
+function initAudio() {
+  if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+}
+function playTone(freq, dur, type, gain) {
+  initAudio(); if (!audioCtx || REDUCED) return;
+  try {
+    var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type || 'sine'; o.frequency.value = freq;
     g.gain.value = gain || 0.05;
-    osc.connect(g);
-    g.connect(audioCtx.destination);
-    osc.start();
-    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-    osc.stop(audioCtx.currentTime + duration);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start();
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+function playClick() { playTone(800, 0.05, 'square', 0.03); }
+function playGenerate() { playTone(523.25, 0.15); setTimeout(function () { playTone(659.25, 0.15); }, 55); setTimeout(function () { playTone(783.99, 0.28); }, 110); }
+function playDecode() { playTone(783.99, 0.1); setTimeout(function () { playTone(659.25, 0.1); }, 55); setTimeout(function () { playTone(523.25, 0.22); }, 110); }
+function playError() { playTone(200, 0.3, 'sawtooth', 0.07); }
+function playCopy() { playTone(1000, 0.1, 'sine', 0.04); }
+
+/* ---------- haptics ---------- */
+function haptic(p) { if (navigator.vibrate) { try { navigator.vibrate(p); } catch (e) {} } }
+var HAP = { click: [10], success: [20, 50, 20, 50, 20], error: [50, 50, 50] };
+
+/* ---------- toasts ---------- */
+function toast(message, type) {
+  var t = document.createElement('div');
+  t.className = 'toast ' + (type || 'info');
+  t.innerHTML = '<span class="toast-message"></span><button class="toast-close" aria-label="Dismiss">×</button>';
+  t.querySelector('.toast-message').textContent = message;
+  t.querySelector('.toast-close').addEventListener('click', function () { dismissToast(t); });
+  $('toastContainer').appendChild(t);
+  setTimeout(function () { dismissToast(t); }, 5000);
+}
+function dismissToast(t) {
+  if (!t.parentNode) return;
+  t.classList.add('out');
+  setTimeout(function () { t.remove(); }, 250);
+}
+
+/* ---------- particles ---------- */
+var fx = $('fx'), fctx = fx.getContext('2d'), parts = [];
+function sizeFx() { fx.width = innerWidth; fx.height = innerHeight; }
+sizeFx(); addEventListener('resize', sizeFx);
+function burst(x, y, n) {
+  if (REDUCED) return;
+  for (var i = 0; i < (n || 30); i++) {
+    var a = (Math.PI * 2 * i) / (n || 30) + Math.random() * 0.3, s = 2 + Math.random() * 4;
+    parts.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 1, life: 1,
+      color: 'hsl(' + (45 + Math.random() * 30) + ',85%,' + (50 + Math.random() * 30) + '%)',
+      size: 3 + Math.random() * 4 });
   }
-  
-  function playGenerateSound() {
-    playTone(523.25, 0.15);
-    setTimeout(() => playTone(659.25, 0.15), 50);
-    setTimeout(() => playTone(783.99, 0.25), 100);
+}
+(function tick() {
+  fctx.clearRect(0, 0, fx.width, fx.height);
+  parts = parts.filter(function (p) { return p.life > 0; });
+  parts.forEach(function (p) {
+    p.x += p.vx; p.y += p.vy; p.vy += 0.15; p.life -= 0.02;
+    fctx.globalAlpha = Math.max(0, p.life);
+    fctx.fillStyle = p.color;
+    fctx.beginPath();
+    fctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+    fctx.fill();
+  });
+  fctx.globalAlpha = 1;
+  requestAnimationFrame(tick);
+})();
+
+/* ---------- magnetic cursor (desktop) ---------- */
+if (matchMedia('(pointer: fine)').matches && !REDUCED) {
+  var glow = $('cursorGlow'), ring = $('cursorRing');
+  var mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; glow.style.opacity = '0.9'; });
+  (function cur() {
+    rx += (mx - rx) * 0.22; ry += (my - ry) * 0.22;
+    glow.style.transform = 'translate(' + (mx - 150) + 'px,' + (my - 150) + 'px)';
+    ring.style.transform = 'translate(' + (rx - 20) + 'px,' + (ry - 20) + 'px)';
+    requestAnimationFrame(cur);
+  })();
+  document.querySelectorAll('button, .tab, .drop, input, select, textarea, a').forEach(function (el) {
+    el.addEventListener('mouseenter', function () { ring.classList.add('active'); });
+    el.addEventListener('mouseleave', function () { ring.classList.remove('active'); });
+  });
+}
+
+/* ---------- status helpers ---------- */
+function status(msg, kind) {
+  var el = currentTab === 'encode' ? $('statusE') : $('statusD');
+  el.textContent = msg; el.className = 'status ' + (kind || '');
+}
+function detail(msg) { $('detailE').textContent = msg || ''; }
+function fail(e) {
+  var m = e.message || String(e);
+  status(m, 'err'); toast(m, 'error'); playError(); haptic(HAP.error);
+}
+
+/* ---------- tabs ---------- */
+function setTab(which) {
+  currentTab = which;
+  $('tabEncode').classList.toggle('active', which === 'encode');
+  $('tabDecode').classList.toggle('active', which === 'decode');
+  $('tabEncode').setAttribute('aria-selected', which === 'encode');
+  $('tabDecode').setAttribute('aria-selected', which === 'decode');
+  $('encodePage').hidden = which !== 'encode';
+  $('decodePage').hidden = which !== 'decode';
+  if (!REDUCED) {
+    $(which === 'encode' ? 'encodePage' : 'decodePage').querySelectorAll('.card').forEach(function (el, i) {
+      el.style.animation = 'none'; void el.offsetWidth;
+      el.style.animation = 'slide-up-reveal 600ms cubic-bezier(0.16,1,0.3,1) ' + (i * 90) + 'ms forwards';
+    });
   }
-  
-  function playDecodeSound() {
-    playTone(783.99, 0.1);
-    setTimeout(() => playTone(659.25, 0.1), 50);
-    setTimeout(() => playTone(523.25, 0.2), 100);
+}
+$('tabEncode').addEventListener('click', function () { setTab('encode'); playClick(); haptic(HAP.click); });
+$('tabDecode').addEventListener('click', function () { setTab('decode'); playClick(); haptic(HAP.click); });
+/* PWA shortcut: ?tab=decode */
+if (new URLSearchParams(location.search).get('tab') === 'decode') setTab('decode');
+
+/* ---------- mode toggle ---------- */
+function setMode(m) {
+  currentMode = m;
+  $('btnText').classList.toggle('active', m === 'text');
+  $('btnFile').classList.toggle('active', m === 'file');
+  $('textMode').hidden = m !== 'text';
+  $('fileMode').hidden = m !== 'file';
+  updateCapacity();
+}
+$('btnText').addEventListener('click', function () { setMode('text'); playClick(); });
+$('btnFile').addEventListener('click', function () { setMode('file'); playClick(); });
+
+/* ---------- password ---------- */
+$('togglePw').addEventListener('click', function () { var p = $('password'); p.type = p.type === 'password' ? 'text' : 'password'; playClick(); });
+$('togglePwD').addEventListener('click', function () { var p = $('decodePassword'); p.type = p.type === 'password' ? 'text' : 'password'; playClick(); });
+
+var WORDS = ('amber anvil apple arrow ashen basil beach birch blade blaze bloom brass brave brook cedar chest cider cliff cloud clover coast comet coral crane creek crest crown dawn delta drift dune eagle earth ember fable falcon fern field flame flint forge frost garnet gate glade glass gleam grove harbor hazel hearth heron holly honey ivory jasper jewel juniper kelp lagoon lark laurel lily linen lotus lunar maple marble meadow mercy meteor misty molten moss noble north oasis onyx opal orchid otter pearl pebble pepper pine plaza plume quartz quill rain raven reef ridge river robin rowan royal saffron sage salmon sand sapphire scarlet shadow shell shore sierra silk silver slate solar spirit spring star stone storm summit temple thorn tide timber topaz trail tulip umber vale velvet vertex viper vista walnut wave willow winter wren yellow yonder zephyr').split(' ');
+$('genPw').addEventListener('click', function () {
+  var a = crypto.getRandomValues(new Uint32Array(4));
+  var pw = WORDS[a[0] % WORDS.length] + '-' + WORDS[a[1] % WORDS.length] + '-' + WORDS[a[2] % WORDS.length] + '-' + (a[3] % 900 + 100);
+  $('password').value = pw; $('password').type = 'text';
+  $('decodePassword').value = pw;
+  pwStrength();
+  toast('Strong passphrase generated', 'success');
+  playCopy(); haptic(HAP.click);
+});
+
+/* password strength meter */
+function pwStrength() {
+  var pw = $('password').value;
+  var bar = $('pwBar'), lbl = $('pwLabel');
+  if (!pw) { bar.style.width = '0%'; lbl.textContent = ''; bar.className = 'pw-bar'; return; }
+  var pool = 26;
+  if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) pool += 26;
+  if (/[A-Z]/.test(pw) && !/[a-z]/.test(pw)) pool += 26;
+  if (/\d/.test(pw)) pool += 10;
+  if (/[^a-zA-Z0-9]/.test(pw)) pool += 32;
+  var bits = pw.length * Math.log2(pool);
+  var score = Math.min(1, bits / 100);
+  bar.style.width = Math.max(6, score * 100) + '%';
+  bar.className = 'pw-bar ' + (bits < 40 ? 'weak' : bits < 70 ? 'mid' : 'strong');
+  lbl.textContent = bits < 40 ? 'Weak — add length' : bits < 70 ? 'Good' : 'Strong — ' + Math.round(bits) + ' bits';
+}
+$('password').addEventListener('input', pwStrength);
+
+/* ---------- file picking ---------- */
+function fmtSize(n) {
+  if (n < 1024) return n + ' B';
+  if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+  return (n / 1048576).toFixed(2) + ' MB';
+}
+$('fileInput').addEventListener('change', function () {
+  currentFile = this.files[0] || null;
+  $('fileLabel').textContent = currentFile ? currentFile.name + ' · ' + fmtSize(currentFile.size) : 'Choose a file or drop it here';
+  $('fileLabel').className = currentFile ? 'file-name' : '';
+  if (currentFile) { toast('File selected: ' + currentFile.name, 'info'); playClick(); }
+  updateCapacity();
+});
+function wireDrop(zone, input, cb) {
+  ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(function (ev) {
+    zone.addEventListener(ev, function (e) { e.preventDefault(); e.stopPropagation(); });
+  });
+  ['dragenter', 'dragover'].forEach(function (ev) { zone.addEventListener(ev, function () { zone.classList.add('drag-over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { zone.addEventListener(ev, function () { zone.classList.remove('drag-over'); }); });
+  zone.addEventListener('drop', function (e) {
+    if (e.dataTransfer.files.length) {
+      input.files = e.dataTransfer.files;
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+      if (cb) cb(e.dataTransfer.files[0]);
+    }
+  });
+}
+wireDrop($('fileDrop'), $('fileInput'));
+
+/* smart: drop a plate anywhere on the decode page */
+wireDrop($('decodePage'), $('decodeFile'), showDecodePreview);
+
+/* smart: paste a plate straight from the clipboard */
+document.addEventListener('paste', function (e) {
+  if (currentTab !== 'decode') return;
+  var items = (e.clipboardData || {}).items || [];
+  for (var i = 0; i < items.length; i++) {
+    if (items[i].type.indexOf('image/') === 0) {
+      var f = items[i].getAsFile();
+      if (f) {
+        var dt = new DataTransfer();
+        dt.items.add(new File([f], 'pasted-plate.png', { type: f.type }));
+        $('decodeFile').files = dt.files;
+        $('decodeFile').dispatchEvent(new Event('change', { bubbles: true }));
+        toast('Plate pasted from clipboard', 'info');
+        playClick(); haptic(HAP.click);
+      }
+      break;
+    }
   }
-  
-  function playErrorSound() {
-    playTone(200, 0.3, 'sawtooth', 0.08);
+});
+
+/* ---------- capacity ---------- */
+function payloadSize() {
+  if (currentMode === 'text') return new TextEncoder().encode($('message').value).length;
+  return currentFile ? currentFile.size : 0;
+}
+function nameLen() { return currentMode === 'file' && currentFile ? Math.min(60, currentFile.name.length) : 11; }
+function updateCapacity() {
+  var bpc = +$('palette').value, sel = +$('size').value, used = payloadSize();
+  var cap;
+  if (sel === 0) {
+    var blobLen = used + 16 + 12 + 16 + 6 + nameLen();
+    var N = C.pickSize(blobLen, bpc);
+    cap = N ? C.capacityFor(N, bpc, nameLen()) : C.capacityFor(C.SIZES[C.SIZES.length - 1], bpc, nameLen());
+  } else {
+    cap = C.capacityFor(sel, bpc, nameLen());
   }
-  
-  function playClickSound() {
-    playTone(800, 0.05, 'square', 0.03);
+  $('capUsed').textContent = fmtSize(used);
+  $('capMax').textContent = fmtSize(cap);
+  var pct = cap ? Math.min(100, used / cap * 100) : 0;
+  $('capBar').style.width = pct + '%';
+  $('capBar').classList.toggle('over', used > cap);
+  /* smart: hint when 8 colours would fit */
+  $('capHint').textContent = (used > cap && bpc === 2) ? 'Tip: 8 colours roughly doubles capacity' : '';
+}
+['message', 'size', 'palette'].forEach(function (id) {
+  $(id).addEventListener('input', updateCapacity);
+  $(id).addEventListener('change', updateCapacity);
+});
+
+/* ---------- image prep ---------- */
+function dataURItoBytes(uri) {
+  var b64 = uri.split(',')[1], bin = atob(b64), out = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+function prepareFile(file, capBytes) {
+  return file.arrayBuffer().then(function (buf) {
+    var data = new Uint8Array(buf);
+    if (data.length <= capBytes || !/^image\//.test(file.type)) return { name: file.name, data: data, note: '' };
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () {
+        var scale = 1, quality = 0.85;
+        (function attempt() {
+          var cv = document.createElement('canvas');
+          cv.width = Math.max(1, Math.round(img.width * scale));
+          cv.height = Math.max(1, Math.round(img.height * scale));
+          cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+          var out = dataURItoBytes(cv.toDataURL('image/jpeg', quality));
+          if (out.length <= capBytes) { resolve({ name: file.name.replace(/\.\w+$/, '') + '.jpg', data: out, note: 'compressed to fit' }); return; }
+          if (quality > 0.45) { quality -= 0.13; attempt(); return; }
+          if (scale > 0.25) { scale *= 0.7; quality = 0.85; attempt(); return; }
+          reject(new Error('File too large even after compression (' + fmtSize(capBytes) + ' max)'));
+        })();
+      };
+      img.onerror = function () { reject(new Error('Could not read image')); };
+      img.src = URL.createObjectURL(file);
+    });
+  });
+}
+
+/* ---------- ENCODE ---------- */
+function generate() {
+  var password = $('password').value;
+  if (password.length < 6) { fail(new Error('Use a password of at least 6 characters.')); return; }
+
+  var bpc = +$('palette').value, sel = +$('size').value;
+
+  function withPayload(p) {
+    status('Encrypting with AES-256-GCM…', 'working');
+    var plain = C.makePlaintext(currentMode === 'text' ? 'text' : 'file', p.name, p.data);
+    return C.encryptBlob(plain, password).then(function (blob) {
+      var N = sel || C.pickSize(blob.length, bpc);
+      /* smart: auto-escalate to 8 colours when it would make the payload fit */
+      if (!N && bpc === 2) {
+        var N8 = sel || C.pickSize(blob.length, 3);
+        if (N8) {
+          bpc = 3; N = N8;
+          $('palette').value = '3';
+          toast('Switched to 8 colours to fit your payload', 'info');
+          updateCapacity();
+        }
+      }
+      if (!N) throw new Error('Payload too large — the biggest plate holds ~' + fmtSize(C.capacityFor(201, 3, p.name.length)) + '.');
+      status('Building error-corrected plate…', 'working');
+      var stream = C.buildStream(blob, bpc, N);
+      var grid = C.streamToGrid(stream, N, bpc);
+      var cv = $('preview');
+      C.renderPlate(cv, grid, N, bpc, N >= 161 ? 3 : 4);
+      cv.hidden = false; $('previewEmpty').hidden = true;
+      lastPlate = { N: N, bpc: bpc };
+      ;['download', 'copyPlate'].forEach(function (id) { $(id).disabled = false; });
+      if (navigator.canShare) $('sharePlate').hidden = false;
+      var cap2 = C.capacityFor(N, bpc, p.name.length);
+      detail(p.name + ' · ' + fmtSize(p.data.length) + ' of ' + fmtSize(cap2) + ' · ' + N + '×' + N + ' · ' + (bpc === 2 ? '4 colours' : '8 colours') + (p.note ? ' · ' + p.note : ''));
+      status('Ready. Download the PNG and send it to your recipient.', 'ok');
+      toast('Plate forged successfully', 'success');
+      playGenerate(); haptic(HAP.success);
+      var r = cv.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 2, 36);
+    });
   }
-  
-  function playCopySound() {
-    playTone(1000, 0.1, 'sine', 0.04);
+
+  var work;
+  if (currentMode === 'text') {
+    var txt = $('message').value;
+    if (!txt) { fail(new Error('Type a message first.')); return; }
+    work = Promise.resolve({ name: 'message.txt', data: new TextEncoder().encode(txt) });
+  } else {
+    if (!currentFile) { fail(new Error('Choose a file first.')); return; }
+    var capN = sel || C.SIZES[C.SIZES.length - 1];
+    var capBpc = (+$('palette').value === 2) ? 3 : +$('palette').value; /* smart: compress against best case */
+    work = prepareFile(currentFile, C.capacityFor(capN, capBpc, nameLen()));
   }
-  
-  // ============ ORIGINAL UI LOGIC (with living enhancements) ============
-  (function () { 'use strict'; var C = window.PrismCore; var $ = function (id) { return document.getElementById(id); }; var currentTab = 'encode'; var currentMode = 'text'; var currentFile = null; var lastGrid = null; var lastParams = null; var toastContainer = $('toastContainer'); function fmtSize(n) { if (n < 1024) return n + ' B'; if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB'; return (n / 1048576).toFixed(2) + ' MB'; } function rgb(c) { return 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')'; } function b64url(bytes) { var s = ''; for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_'); } function statusNode() { return $(currentTab === 'encode' ? 'status' : 'statusDecode'); } function detailNode() { return $(currentTab === 'encode' ? 'detail' : 'detailDecode'); } function status(msg, kind) { var el = statusNode(); el.textContent = msg; el.className = 'status ' + (kind || ''); } function detail(msg) { detailNode().textContent = msg || ''; } function toast(message, type) { type = type || 'info'; var t = document.createElement('div'); t.className = 'toast ' + type; t.innerHTML = '<span class=\"toast-message\">' + message + '</span><button class=\"toast-close\" aria-label=\"Dismiss\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg></button>'; t.querySelector('.toast-close').addEventListener('click', function () { dismissToast(t); }); toastContainer.appendChild(t); setTimeout(function () { dismissToast(t); }, 5000); } function dismissToast(t) { t.style.animation = 'slide-up-reveal 200ms cubic-bezier(0.4, 0, 1, 1) reverse'; setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 200); } function setTab(which) { currentTab = which; var enc = which === 'encode'; $('tabEncode').classList.toggle('active', enc); $('tabDecode').classList.toggle('active', !enc); $('tabEncode').setAttribute('aria-selected', String(enc)); $('tabDecode').setAttribute('aria-selected', String(!enc)); $('encodePage').classList.toggle('active', enc); $('decodePage').classList.toggle('active', !enc); var page = $(enc ? 'encodePage' : 'decodePage'); page.querySelectorAll('.card, .preview').forEach(function (el, i) { el.style.opacity = '0'; el.style.transform = 'translateY(30px) scale(0.98)'; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = 'slide-up-reveal 1200ms cubic-bezier(0.16,1,0.3,1) ' + (i * 80) + 'ms forwards'; }); playClickSound(); } function setMode(mode) { currentMode = mode; $('textWrap').hidden = mode !== 'text'; $('fileWrap').hidden = mode !== 'file'; $('btnText').classList.toggle('active', mode === 'text'); $('btnFile').classList.toggle('active', mode === 'file'); updateCapacity(); playClickSound(); } function requireCrypto() { if (!window.crypto || !crypto.subtle) throw new Error('WebCrypto unavailable. Open this file over http:'); } function deriveKey(password, salt) { var enc = new TextEncoder(); return crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']) .then(function (base) { return crypto.subtle.deriveKey( { name: 'PBKDF2', salt: salt, iterations: 250000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt'] ); }); } async function encryptBlob(plain, password) { requireCrypto(); var salt = crypto.getRandomValues(new Uint8Array(C.SALT_LEN)); var nonce = crypto.getRandomValues(new Uint8Array(12)); var key = await deriveKey(password, salt); var ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce }, key, plain)); var out = new Uint8Array(salt.length + nonce.length + ct.length); out.set(salt, 0); out.set(nonce, salt.length); out.set(ct, salt.length + nonce.length); return out; } async function decryptBlob(blob, password) { requireCrypto(); if (blob.length < C.SALT_LEN + 12 + 16) throw new Error('Encrypted payload is too short'); var salt = blob.subarray(0, C.SALT_LEN); var nonce = blob.subarray(C.SALT_LEN, C.SALT_LEN + 12); var ct = blob.subarray(C.SALT_LEN + 12); var key = await deriveKey(password, salt); return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: nonce }, key, ct)); } function loadImage(src) { return new Promise(function (resolve, reject) { var img = new Image(); img.onload = function () { resolve(img); }; img.onerror = function () { reject(new Error('Could not load that image')); }; img.src = (typeof src === 'string') ? src : URL.createObjectURL(src); }); } function canvasBlob(canvas, type, q) { return new Promise(function (resolve, reject) { canvas.toBlob(function (b) { b ? resolve(b) : reject(new Error('Canvas export failed')); }, type, q); }); } function renameExt(name, ext) { var i = String(name || '').lastIndexOf('.'); return (i > 0 ? name.slice(0, i) : (name || 'image')) + ext; } async function prepareFile(file, cap) { if (file.type && file.type.indexOf('image/') === 0) { var img = await loadImage(file); var scale = Math.min(1, 1400 / Math.max(img.width, img.height)); for (var q = 0.84; q >= 0.2; q -= 0.08) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.width * scale)); c.height = Math.max(1, Math.round(img.height * scale)); var ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height); var blob = await canvasBlob(c, 'image/jpeg', q); if (blob.size <= cap) { return { data: new Uint8Array(await blob.arrayBuffer()), name: renameExt(file.name, '.jpg'), note: 'image compressed ' + fmtSize(file.size) + ' \u2192 ' + fmtSize(blob.size) }; } scale *= 0.82; if (scale < 0.06) break; } throw new Error('Image too large. Use a smaller/lower-detail photo or a larger barcode setting.'); } var buf = new Uint8Array(await file.arrayBuffer()); if (buf.length > cap) throw new Error('File is ' + fmtSize(buf.length) + ', capacity is ' + fmtSize(cap) + '. Use a smaller file or an image (images are auto-compressed).'); return { data: buf, name: file.name || 'file.bin' }; } function renderBarcode(canvas, grid, N, bpc) { var cell = N <= 129 ? 6 : (N <= 161 ? 5 : 4); var quiet = 4, size = (N + quiet * 2) * cell; canvas.width = size; canvas.height = size; canvas.style.width = '100%'; canvas.style.height = 'auto'; var ctx = canvas.getContext('2d'); ctx.imageSmoothingEnabled = false; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, size, size); var pal = C.PALETTES[bpc].map(rgb); var X = function (c) { return (c + quiet) * cell; }; var Y = function (r) { return (r + quiet) * cell; }; var r, c, v; for (r = 0; r < N; r++) for (c = 0; c < N; c++) { v = grid[r * N + c]; if (v === 255) continue; ctx.fillStyle = pal[v]; ctx.fillRect(X(c), Y(r), cell, cell); } for (c = 8; c < N - 8; c++) { ctx.fillStyle = (c % 2) ? '#0b1220' : '#f2b400'; ctx.fillRect(X(c), Y(7), cell, cell); } for (r = 8; r < N - 8; r++) { ctx.fillStyle = (r % 2) ? '#0b1220' : '#f2b400'; ctx.fillRect(X(7), Y(r), cell, cell); } function finder(gr, gc, color) { for (var rr = 0; rr < 7; rr++) for (var cc = 0; cc < 7; cc++) { var f; if (rr === 0 || rr === 6 || cc === 0 || cc === 6) f = '#0b1220'; else if (rr >= 2 && rr <= 4 && cc >= 2 && cc <= 4) f = rgb(color); else f = '#ffffff'; ctx.fillStyle = f; ctx.fillRect(X(gc + cc), Y(gr + rr), cell, cell); } } finder(0, 0, C.FINDER_RGB.TL); finder(0, N - 7, C.FINDER_RGB.TR); finder(N - 7, 0, C.FINDER_RGB.BL); var ab = N - 7; for (var ar = 0; ar < 5; ar++) for (var ac = 0; ac < 5; ac++) { var f2; if (ar === 0 || ar === 4 || ac === 0 || ac === 4) f2 = '#0b1220'; else if (ar === 2 && ac === 2) f2 = rgb(C.ALIGN_RGB); else f2 = '#ffffff'; ctx.fillStyle = f2; ctx.fillRect(X(ab + ac), Y(ab + ar), cell, cell); } } function orderedFinders(data, w, h, finders) { var colorFs = C.detectFindersByColor(data, w, h); if (colorFs) { var m = {}; colorFs.forEach(function (f) { m[f.key] = f; }); if (m.TL && m.TR && m.BL) return { TL: m.TL, TR: m.TR, BL: m.BL, classified: true, geom: 0 }; } var sel = C.selectFinders(data, w, h, finders); if (sel) return { TL: sel.TL, TR: sel.TR, BL: sel.BL, classified: true, geom: sel.geom }; var fs = finders.slice(0, 3); var best = null; for (var i = 0; i < fs.length; i++) for (var j = i + 1; j < fs.length; j++) { var d = Math.hypot(fs[i].x - fs[j].x, fs[i].y - fs[j].y); if (!best || d > best.d) best = { d: d, a: i, b: j }; } if (!best) return null; var tlIdx = [0, 1, 2].filter(function (k) { return k !== best.a && k !== best.b; })[0]; return { TL: fs[tlIdx], TR: fs[best.a], BL: fs[best.b], classified: false }; } async function decodeImage(src, password, log) { requireCrypto(); if (!password) throw new Error('Enter the password to decrypt.'); var img = await loadImage(src); var scale = Math.min(1, 1400 / Math.max(img.width, img.height)); var w = Math.max(1, Math.round(img.width * scale)), h = Math.max(1, Math.round(img.height * scale)); var cv = document.createElement('canvas'); cv.width = w; cv.height = h; var ctx = cv.getContext('2d', { willReadFrequently: true }); ctx.drawImage(img, 0, 0, w, h); var id = ctx.getImageData(0, 0, w, h); if (log) log('Locating finder markers...'); var finders = C.detectFinders(id.data, w, h); if (finders.length < 3) throw new Error('No plugNplay code found. Show the full barcode with all three corner markers and the lime marker in frame.'); var ordered = orderedFinders(id.data, w, h, finders); if (!ordered) throw new Error('Could not identify barcode corners.'); if (ordered.classified) { ordered.TL = C.refineFinder(id.data, w, h, ordered.TL, C.FINDER_RGB.TL) || ordered.TL; ordered.TR = C.refineFinder(id.data, w, h, ordered.TR, C.FINDER_RGB.TR) || ordered.TR; ordered.BL = C.refineFinder(id.data, w, h, ordered.BL, C.FINDER_RGB.BL) || ordered.BL; } var mods = finders.map(function (f) { return f.m; }).sort(function (a, b) { return a - b; }); var medMod = mods[Math.floor(mods.length / 2)] || 4; if (log) log('Reading alignment marker...'); var f = 0.99; var expectedAlign = [ f * (ordered.TR.x + ordered.BL.x) - (2 * f - 1) * ordered.TL.x, f * (ordered.TR.y + ordered.BL.y) - (2 * f - 1) * ordered.TL.y ]; var align = C.detectAlign(id.data, w, h, medMod, expectedAlign); var lastErr = null; var trials = []; C.GRIDS.forEach(function (N) { [2, 3].forEach(function (bpc) { trials.push({ N: N, bpc: bpc }); }); }); for (var ti = 0; ti < trials.length; ti++) { var N = trials[ti].N, bpc = trials[ti].bpc; var gpts = [[3.5, 3.5], [N - 3.5, 3.5], [3.5, N - 3.5]]; var ipts = [[ordered.TL.x, ordered.TL.y], [ordered.TR.x, ordered.TR.y], [ordered.BL.x, ordered.BL.y]]; if (align) { gpts.push([N - 4.5, N - 4.5]); ipts.push([align.x, align.y]); } else { gpts.push([N - 0.5, N - 0.5]); ipts.push([ordered.TR.x + ordered.BL.x - ordered.TL.x, ordered.TR.y + ordered.BL.y - ordered.TL.y]); } var H = C.homography(gpts, ipts); if (!H) continue; var grid = new Uint8Array(N * N).fill(255), reserved = C.buildReserved(N); var modPx = Math.hypot(ordered.TR.x - ordered.TL.x, ordered.TR.y - ordered.TL.y) / (N - 7); var rad = Math.max(1, modPx * 0.22); for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) { if (reserved[r][c]) continue; var pt = H(c + 0.5, r + 0.5); if (pt[0] < 0 || pt[1] < 0 || pt[0] >= w || pt[1] >= h) continue; var col = C.sampleAvg(id.data, w, h, pt[0], pt[1], rad); grid[r * N + c] = C.nearestPalette(col, bpc); } try { var dec = C.decodeGrid(grid, bpc, N); if (log) log('Correcting errors (' + dec.corrections + ' symbols) and decrypting...'); var plain = await decryptBlob(dec.blob, password); var out = C.parsePlaintext(plain); return { result: out, corrections: dec.corrections, N: N, bpc: bpc, orientation: ordered.classified }; } catch (e) { if (e && e.name === 'OperationError') throw new Error('Wrong password or corrupted barcode.'); lastErr = e; } } throw lastErr || new Error('Could not decode this barcode.'); } var currentMode = 'text', currentFile = null, lastGrid = null, lastParams = null; function setMode(mode) { currentMode = mode; $('textWrap').hidden = mode !== 'text'; $('fileWrap').hidden = mode !== 'file'; $('btnText').classList.toggle('active', mode === 'text'); $('btnFile').classList.toggle('active', mode === 'file'); updateCapacity(); } function updateCapacity() { var N = +$('size').value, bpc = +$('palette').value; var used = currentMode === 'text' ? new TextEncoder().encode($('message').value).length : (currentFile ? currentFile.size : 0); var cap = C.capacityFor(N, bpc, 20); var pct = Math.min(100, cap ? used / cap * 100 : 0); $('capBar').style.width = pct + '%'; $('capBar').classList.toggle('over', used > cap); $('capText').innerHTML = '<span>' + fmtSize(used) + '</span><span>' + fmtSize(cap) + (used > cap ? ' \u2014 too large' : '') + '</span>'; } function autoGrow(el) { el.style.height = 'auto'; el.style.height = Math.min(260, Math.max(110, el.scrollHeight)) + 'px'; } function genPassword() { var words = ['amber', 'basalt', 'cobalt', 'delta', 'ember', 'flint', 'granite', 'harbor', 'indigo', 'jade', 'kernel', 'lunar', 'maple', 'nebula', 'onyx', 'prism', 'quartz', 'raven', 'sable', 'topaz', 'umber', 'vivid', 'willow', 'xenon', 'yarrow', 'zephyr']; var a = crypto.getRandomValues(new Uint32Array(4)); $('password').value = words[a[0] % words.length] + '-' + words[a[1] % words.length] + '-' + words[a[2] % words.length] + '-' + (a[3] % 1000); $('decodePassword').value = $('password').value; toast('Strong passphrase generated', 'success'); playClickSound(); haptic([10, 50, 10]); } async function generate() { try { var N = +$('size').value, bpc = +$('palette').value; var password = $('password').value; if (password.length < 6) throw new Error('Use a password of at least 6 characters.'); var name, data, note = ''; if (currentMode === 'text') { var txt = $('message').value; if (!txt) throw new Error('Type a message first.'); data = new TextEncoder().encode(txt); name = 'message.txt'; } else { if (!currentFile) throw new Error('Choose a file first.'); var cap = C.capacityFor(N, bpc, Math.min(60, currentFile.name.length)); var prep = await prepareFile(currentFile, cap); data = prep.data; name = prep.name; note = prep.note || ''; } status('Encrypting with AES-256-GCM...', 'working'); var plain = C.makePlaintext(currentMode === 'text' ? 'text' : 'file', name, data); var blob = await encryptBlob(plain, password); status('Building error-corrected barcode...', 'working'); var grid = C.encodeGrid(blob, bpc, N); lastGrid = grid; lastParams = { N: N, bpc: bpc }; renderBarcode($('preview'), grid, N, bpc); $('previewWrap').hidden = false; $('previewEmpty').hidden = true; $('download').disabled = false; var cap2 = C.capacityFor(N, bpc, name.length); detail(name + ' \u00b7 ' + fmtSize(data.length) + ' of ' + fmtSize(cap2) + ' \u00b7 ' + N + '\u00d7' + N + ' \u00b7 ' + (bpc === 2 ? '4 colours' : '8 colours') + (note ? ' \u00b7 ' + note : '')); status('Ready. Download the PNG and send it to your recipient.', 'ok'); toast('Plate generated successfully', 'success'); playGenerateSound(); haptic([20, 50, 20, 50, 20]); spawnParticles(window.innerWidth / 2, window.innerHeight / 2, 40, 'hsl(45, 100%, 60%)'); } catch (e) { status(e.message || String(e), 'err'); detail(''); toast(e.message || String(e), 'error'); playErrorSound(); haptic([50, 50, 50]); } } function downloadBarcode() { if (!lastGrid) return; $('preview').toBlob(function (b) { var url = URL.createObjectURL(b), a = document.createElement('a'); a.href = url; a.download = 'plugnplay-' + lastParams.N + '-' + Date.now() + '.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000); toast('PNG downloaded', 'success'); playClickSound(); haptic([10]); }, 'image/png'); } async function doDecode() { try { var f = $('decodeFile').files[0]; if (!f) throw new Error('Choose or photograph a plugNplay code image first.'); $('resultWrap').hidden = true; status('Reading barcode...', 'working'); var out = await decodeImage(f, $('decodePassword').value, function (m) { status(m, 'working'); }); var r = out.result; if (r.kind === 'text') { $('resultText').value = new TextDecoder().decode(r.data); $('textResult').hidden = false; $('fileResult').hidden = true; } else { var blob = new Blob([r.data], { type: 'application/octet-stream' }); var url = URL.createObjectURL(blob); $('fileLink').href = url; $('fileLink').download = r.name || 'decoded-file.bin'; $('fileLink').textContent = 'Download ' + (r.name || 'decoded-file.bin') + ' (' + fmtSize(r.data.length) + ')'; $('textResult').hidden = true; $('fileResult').hidden = false; } $('resultWrap').hidden = false; $('resultEmpty').hidden = true; detail('Decoded ' + out.N + '\u00d7' + out.N + ' / ' + (out.bpc === 2 ? '4' : '8') + '-colour \u00b7 ' + out.corrections + ' symbol corrections \u00b7 orientation ' + (out.orientation ? 'confirmed' : 'inferred')); status('Decrypted successfully.', 'ok'); toast('Decrypted successfully', 'success'); playDecodeSound(); haptic([20, 50, 20, 50, 20]); spawnParticles(window.innerWidth / 2, window.innerHeight / 2, 30, 'hsl(140, 100%, 50%)'); } catch (e) { status(e.message || String(e), 'err'); detail(''); toast(e.message || String(e), 'error'); playErrorSound(); haptic([50, 50, 50]); } } function init() { $('tabEncode').addEventListener('click', function () { setTab('encode'); }); $('tabDecode').addEventListener('click', function () { setTab('decode'); }); $('btnText').addEventListener('click', function () { setMode('text'); }); $('btnFile').addEventListener('click', function () { setMode('file'); }); $('message').addEventListener('input', function () { autoGrow(this); updateCapacity(); }); $('size').addEventListener('change', updateCapacity); $('palette').addEventListener('change', updateCapacity); $('fileInput').addEventListener('change', function () { currentFile = this.files[0] || null; $('fileInfo').textContent = currentFile ? (currentFile.name + ' \u00b7 ' + fmtSize(currentFile.size)) : 'No file chosen'; updateCapacity(); if (currentFile) { toast('File selected: ' + currentFile.name, 'info'); playClickSound(); } }); $('generate').addEventListener('click', generate); $('download').addEventListener('click', downloadBarcode); $('decodeBtn').addEventListener('click', doDecode); $('togglePw').addEventListener('click', function () { var p = $('password'); p.type = p.type === 'password' ? 'text' : 'password'; this.innerHTML = p.type === 'password' ? '<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg>' : '<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.94 17.94A10.07 10.07 0 0 1 12 20c-4.47 0-8.26-3.63-9.93-8.07M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z\"></path><line x1=\"1\" y1=\"1\" x2=\"23\" y2=\"23\"></line></svg>'; playClickSound(); }); $('toggleDecodePw').addEventListener('click', function () { var p = $('decodePassword'); p.type = p.type === 'password' ? 'text' : 'password'; this.innerHTML = p.type === 'password' ? '<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg>' : '<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.94 17.94A10.07 10.07 0 0 1 12 20c-4.47 0-8.26-3.63-9.93-8.07M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z\"></path><line x1=\"1\" y1=\"1\" x2=\"23\" y2=\"23\"></line></svg>'; playClickSound(); }); $('genPw').addEventListener('click', genPassword); $('copyText').addEventListener('click', function () { navigator.clipboard.writeText($('resultText').value).then(function () { toast('Copied to clipboard', 'success'); status('Copied to clipboard.', 'ok'); playCopySound(); haptic([10]); }).catch(function () { toast('Copy failed', 'error'); playErrorSound(); }); }); var dropZone = document.querySelector('.drop'); ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(function (evt) { dropZone.addEventListener(evt, function (e) { e.preventDefault(); e.stopPropagation(); }, false); }); ['dragenter', 'dragover'].forEach(function (evt) { dropZone.addEventListener(evt, function () { dropZone.classList.add('drag-over'); playClickSound(); }, false); }); ['dragleave', 'drop'].forEach(function (evt) { dropZone.addEventListener(evt, function () { dropZone.classList.remove('drag-over'); }, false); }); dropZone.addEventListener('drop', function (e) { var files = e.dataTransfer.files; if (files.length) { document.getElementById('fileInput').files = files; var event = new Event('change', { bubbles: true }); document.getElementById('fileInput').dispatchEvent(event); } }, false); var decodeDrop = document.querySelector('#decodePage .drop'); ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(function (evt) { decodeDrop.addEventListener(evt, function (e) { e.preventDefault(); e.stopPropagation(); }, false); }); ['dragenter', 'dragover'].forEach(function (evt) { decodeDrop.addEventListener(evt, function () { decodeDrop.classList.add('drag-over'); playClickSound(); }, false); }); ['dragleave', 'drop'].forEach(function (evt) { decodeDrop.addEventListener(evt, function () { decodeDrop.classList.remove('drag-over'); }, false); }); decodeDrop.addEventListener('drop', function (e) { var files = e.dataTransfer.files; if (files.length) { document.getElementById('decodeFile').files = files; var event = new Event('change', { bubbles: true }); document.getElementById('decodeFile').dispatchEvent(event); } }, false); document.addEventListener('keydown', function (e) { if (e.ctrlKey || e.metaKey) { if (e.key === 'Enter') { e.preventDefault(); if (currentTab === 'encode') generate(); else doDecode(); } if (e.key === 'd') { e.preventDefault(); setTab(currentTab === 'encode' ? 'decode' : 'encode'); } } if (e.key === 'Escape') { document.querySelectorAll('input, textarea, select').forEach(function (el) { el.blur(); }); } }); document.querySelectorAll('input, textarea, select').forEach(function(el) { el.addEventListener('focus', function() { playClickSound(); }); }); autoGrow($('message')); updateCapacity(); if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js') .then(function (reg) { console.log('SW registered:', reg.scope); }) .catch(function (err) { console.log('SW registration failed:', err); }); } } window.__prism = { C: C, encryptBlob: encryptBlob, decryptBlob: decryptBlob, renderBarcode: renderBarcode, decodeImage: decodeImage, encodeBarcode: async function (text, password, opts) { opts = opts || {}; var N = opts.N || 129, bpc = opts.bpc || 2; var plain = C.makePlaintext('text', 'message.txt', new TextEncoder().encode(text)); var blob = await encryptBlob(plain, password); var grid = C.encodeGrid(blob, bpc, N); var cv = document.createElement('canvas'); renderBarcode(cv, grid, N, bpc); return { canvas: cv, dataURL: cv.toDataURL('image/png'), grid: grid, N: N, bpc: bpc }; }, decodeDataURL: async function (url, password) { return decodeImage(url, password); } }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init(); })(); })();</script></head><body><div class="cursor-glow" id="cursorGlow"></div><div class="cursor-ring" id="cursorRing"></div><canvas id="particleCanvas" style="position:fixed;inset:0;pointer-events:none;z-index:1;"></canvas><div class="shell"><header><div class="brand"><img src="plugnplay-icon.png" alt="plugNplay code" class="brand-logo" id="brandLogo"/><div><h1>plugNplay code</h1><div class="tag">A private plate for messages, photographs, and files.</div></div></header><div class="offline-badge">Local - Offline - No server</div></header><div class="tabs" role="tablist"><button class="tab active" id="tabEncode" role="tab" aria-selected="true" aria-controls="encodePage">Encode</button><button class="tab" id="tabDecode" role="tab" aria-selected="false" aria-controls="decodePage">Decode</button></div><section class="page active" id="encodePage" role="tabpanel" aria-labelledby="tabEncode"><div class="card animate-in stagger-1"><h2><span>01</span> Payload</h2><div class="segmented" role="tablist"><button class="active" id="btnText" role="tab" aria-selected="true" aria-controls="textPanel">Text</button><button id="btnFile" role="tab" aria-selected="false" aria-controls="filePanel">File / Photo</button></div><div class="field" id="textWrap"><label for="message">Message</label><textarea id="message" rows="7" placeholder="Compose your message..."></textarea></div><div class="field" id="fileWrap" hidden><label>File</label><label class="drop" for="fileInput" id="dropZone"><svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg><span class="drop-text">Tap or drag a file - images compress automatically</span><span class="drop-hint">or choose from your library</span><input type="file" id="fileInput" accept="*/*" capture="environment"></label><div class="fileInfo" id="fileInfo" aria-live="polite"></div></div><h2><span>02</span> Key</h2><div class="field"><label for="password">Password - send by a separate channel</label><div class="pwrow"><input type="password" id="password" placeholder="At least 6 characters" autocomplete="off" aria-describedby="pwHelp"><button class="btn btn-secondary btn-icon" id="togglePw" title="Show / hide" aria-label="Toggle password visibility"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button><button class="btn btn-secondary" id="genPw" title="Generate a strong passphrase">Generate</button></div><span id="pwHelp" style="font-family:var(--font-mono);font-size:0.55rem;color:var(--ink-muted);margin-top:10px;display:block;">Use a unique, memorable passphrase. Send separately from the plate.</span></div><h2><span>03</span> Plate</h2><div class="row" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;"><div class="field"><label for="size">Grid</label><select id="size"><option value="129">129 x 129 - Compact</option><option value="161" selected>161 x 161 - Balanced</option><option value="201">201 x 201 - Large</option></select></div><div class="field"><label for="palette">Palette</label><select id="palette"><option value="2" selected>4 Colours - Robust</option><option value="3">8 Colours - Dense</option></select></div></div><div class="meter"><span id="capBar"></span></div><div class="captext" id="capText"><span>0 B</span><span>0 B</span></div><button class="btn btn-primary" id="generate" style="margin-top:10px;">Generate Encrypted Plate</button><div class="status" id="status" aria-live="polite"></div><div class="detail" id="detail" aria-live="polite"></div></div><div class="card preview animate-in stagger-2"><h2>Your Plate</h2><div id="previewWrap" hidden style="width:100%;display:flex;flex-direction:column;align-items:center;"><canvas id="preview" aria-label="Generated barcode"></canvas><div class="plate-caption">Fig. 01 - Encrypted Plate</div><div class="actions"><button class="btn btn-primary" id="download">Download Plate</button></div></div><div class="empty" id="previewEmpty">Compose a payload and the plate will appear here. Print it, screenshot it, or send the PNG.</div></div></section><section class="page" id="decodePage" role="tabpanel" aria-labelledby="tabDecode"><div class="card animate-in stagger-1"><h2><span>01</span> Plate Image</h2><div class="field"><label class="drop" for="decodeFile" id="decodeDrop"><svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg><span class="drop-text">Tap to choose a plate or take a photograph</span><span class="drop-hint">Camera or photo library</span><input type="file" id="decodeFile" accept="image/*" capture="environment"></label></div><h2><span>02</span> Key</h2><div class="field"><label for="decodePassword">Password</label><div class="pwrow"><input type="password" id="decodePassword" placeholder="The password the sender gave you" autocomplete="off"><button class="btn btn-secondary btn-icon" id="toggleDecodePw" title="Show / hide" aria-label="Toggle password visibility"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div><button class="btn btn-primary" id="decodeBtn" style="margin-top:10px;">Decode &amp; Decrypt</button><div class="status" id="statusDecode" aria-live="polite"></div></div><div class="card animate-in stagger-2"><h2>Recovered</h2><div id="resultWrap" hidden><div id="textResult" class="result"><textarea id="resultText" readonly></textarea><button class="btn btn-secondary" id="copyText" style="margin-top:16px; width: 100%;">Copy Text</button></div><div id="fileResult" class="result filecard" hidden><a id="fileLink" href="#" download>Download File</a></div><div class="detail" id="detailDecode" aria-live="polite"></div></div><div class="empty" id="resultEmpty">Load a plate, enter the password, and the secret appears here.</div></div></section><footer><div class="note"><b>Security</b><br>AES-256-GCM with PBKDF2-SHA256 (250,000 iterations). The plate contains only ciphertext - anyone who sees it still needs the password. Use a long, unique password and send it by a different channel.</div><div class="note"><b>Capture</b><br>Keep all four markers (three corners + lime square) in frame. Avoid glare. Use the largest grid your printer or screen can show sharply. Reed-Solomon corrects up to 16 damaged symbols per 223-byte block.</div></footer></div><div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div></body></html>
+  work.then(withPayload).catch(function (e) { detail(''); fail(e); });
+}
+$('generate').addEventListener('click', generate);
+
+function plateBlob() {
+  return new Promise(function (res) { $('preview').toBlob(res, 'image/png'); });
+}
+$('download').addEventListener('click', function () {
+  if (!lastPlate) return;
+  plateBlob().then(function (b) {
+    var url = URL.createObjectURL(b), a = document.createElement('a');
+    a.href = url; a.download = 'plugnplay-' + lastPlate.N + '-' + Date.now() + '.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    toast('PNG downloaded', 'success'); playClick(); haptic(HAP.click);
+  });
+});
+$('copyPlate').addEventListener('click', function () {
+  if (!lastPlate || !navigator.clipboard || !window.ClipboardItem) return;
+  plateBlob().then(function (b) {
+    navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]).then(function () {
+      toast('Plate copied to clipboard', 'success'); playCopy(); haptic(HAP.click);
+    }, function () { toast('Clipboard blocked by the browser', 'warning'); });
+  });
+});
+$('sharePlate').addEventListener('click', function () {
+  if (!lastPlate) return;
+  plateBlob().then(function (b) {
+    var f = new File([b], 'plugnplay-plate.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) {
+      navigator.share({ files: [f], title: 'plugNplay plate' }).catch(function () {});
+    }
+  });
+});
+
+/* ---------- DECODE ---------- */
+wireDrop($('decodeDrop'), $('decodeFile'), showDecodePreview);
+$('decodeFile').addEventListener('change', function () { showDecodePreview(this.files[0]); });
+function showDecodePreview(f) {
+  if (!f) return;
+  $('decodeLabel').textContent = f.name + ' · ' + fmtSize(f.size);
+  $('decodeLabel').className = 'file-name';
+  $('decodePreview').src = URL.createObjectURL(f);
+  $('decodePreviewBox').hidden = false;
+  /* smart: password carried over from encode side */
+  if (!$('decodePassword').value && $('password').value) $('decodePassword').value = $('password').value;
+  status('Plate loaded — enter the key and decode.', '');
+}
+function doDecode() {
+  var f = $('decodeFile').files[0];
+  if (!f) { fail(new Error('Choose, paste, or photograph a plate image first.')); return; }
+  $('resultWrap').hidden = true;
+  status('Reading plate…', 'working');
+  var img = new Image();
+  img.onload = function () {
+    try {
+      var MAX = 1600, scale = Math.min(1, MAX / Math.max(img.width, img.height));
+      var cv = document.createElement('canvas');
+      cv.width = Math.round(img.width * scale); cv.height = Math.round(img.height * scale);
+      var ctx = cv.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0, cv.width, cv.height);
+      var imgData = ctx.getImageData(0, 0, cv.width, cv.height);
+      status('Locating markers…', 'working');
+      var out = C.decodeImageData(imgData, cv.width, cv.height);
+      status('Decrypting…', 'working');
+      C.decryptBlob(out.blob, $('decodePassword').value).then(function (plain) {
+        var r = C.parsePlaintext(plain);
+        $('resultWrap').hidden = false;
+        if (r.kind === 'text') {
+          $('resultText').value = new TextDecoder().decode(r.data);
+          $('textResult').hidden = false; $('fileResult').hidden = true;
+        } else {
+          var blob = new Blob([r.data], { type: 'application/octet-stream' });
+          var link = $('fileLink');
+          if (link.href) URL.revokeObjectURL(link.href);
+          link.href = URL.createObjectURL(blob);
+          link.download = r.name || 'decoded-file.bin';
+          link.textContent = 'Download ' + (r.name || 'decoded-file.bin') + ' (' + fmtSize(r.data.length) + ')';
+          $('fileMeta').textContent = 'Recovered a file payload from a ' + out.N + '×' + out.N + ' plate.';
+          $('textResult').hidden = true; $('fileResult').hidden = false;
+        }
+        status('Recovered — ' + out.N + '×' + out.N + ' plate' + (out.blocksCorrected ? ', ' + out.blocksCorrected + ' block(s) repaired' : '') + '.', 'ok');
+        toast('Plate decoded successfully', 'success');
+        playDecode(); haptic(HAP.success);
+        var rw = $('resultWrap').getBoundingClientRect();
+        burst(rw.left + rw.width / 2, Math.min(innerHeight - 40, Math.max(80, rw.top + 40)), 30);
+        if (!REDUCED) {
+          $('resultWrap').style.animation = 'none'; void $('resultWrap').offsetWidth;
+          $('resultWrap').style.animation = 'slide-up-reveal 600ms cubic-bezier(0.16,1,0.3,1) forwards';
+        }
+      }).catch(fail);
+    } catch (e) { fail(e); }
+    URL.revokeObjectURL(img.src);
+  };
+  img.onerror = function () { fail(new Error('Could not read that image.')); };
+  img.src = URL.createObjectURL(f);
+}
+$('decodeBtn').addEventListener('click', doDecode);
+$('copyResult').addEventListener('click', function () {
+  navigator.clipboard.writeText($('resultText').value).then(function () {
+    toast('Copied to clipboard', 'success'); playCopy(); haptic(HAP.click);
+  });
+});
+
+/* ---------- shortcuts ---------- */
+document.addEventListener('keydown', function (e) {
+  if (e.ctrlKey || e.metaKey) {
+    if (e.key === 'Enter') { e.preventDefault(); currentTab === 'encode' ? generate() : doDecode(); }
+    if (e.key === 'd' || e.key === 'D') { e.preventDefault(); setTab(currentTab === 'encode' ? 'decode' : 'encode'); }
+  }
+  if (e.key === 'Escape') document.querySelectorAll('input, textarea, select').forEach(function (el) { el.blur(); });
+});
+
+/* ---------- PWA ---------- */
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  navigator.serviceWorker.register('sw.js').catch(function () {});
+}
+
+updateCapacity();
+})();
+</script>
+
+</body>
+</html>
