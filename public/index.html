@@ -358,10 +358,11 @@ footer .note{max-width:680px;line-height:1.9.}
   let pctx = null;
   
   function initParticleCanvas() {
-    particleCanvas = document.getElementById('particleCanvas');
-    if (!particleCanvas) return;
-    pctx = particleCanvas.getContext('2d');
+    const canvas = document.getElementById('particleCanvas');
+    if (!canvas) return;
+    pctx = canvas.getContext('2d');
     if (!pctx) return;
+    particleCanvas = canvas;
     resizeParticleCanvas();
     window.addEventListener('resize', resizeParticleCanvas);
     animateParticles();
