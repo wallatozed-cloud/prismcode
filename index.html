@@ -23,7 +23,7 @@
   --grad-gold-soft:linear-gradient(135deg,rgba(236,192,58,0.1) 0%,rgba(236,192,58,0.02) 100%);
   --grad-gold-radial:radial-gradient(ellipse at center,rgba(236,192,58,0.2) 0%,transparent 70%);
   --grad-surface:linear-gradient(155deg,#1a1622 0%,#0f0d14 100%);
-  --grad-void:radial-gradient(ellipse 120% 80% at 50% -40%,rgba(236,192,58,0.06) 0%,transparent 55%),radial-gradient(ellipse 80% 60% at 100% 120%,rgba(14,201,122,0.025) 0%,transparent 50%),radial-gradient(ellipse 60% 40% at -20% 40%,rgba(58,142,255,0.02) 0%,transparent 45%),#040306;
+  --grad-void:radial-gradient(ellipse 120% 80% at 50% -40%,rgba(236,192,58,0.06) 0%,transparent 55%),radial-gradient(ellipse 80% 60% at 100% 120%,rgba(14,201,122,0.025) 0%,transparent 50%),radial-gradient(ellipse 60% 40% at -20% 40%,rgba(58,142,255,0.015) 0%,transparent 45%),#040306;
   --grad-gold-text:linear-gradient(135deg,#fffef8 0%,#fdf0c8 20%,#f5d45c 40%,#ecc03a 60%,#c8a02e 80%,#9d7d24 100%);
   --grad-card:linear-gradient(155deg,#1e1a28 0%,#121018 100%);
   --grad-breath:linear-gradient(180deg,rgba(236,192,58,0.03) 0%,transparent 50%,rgba(14,201,122,0.02) 100%);
@@ -350,32 +350,21 @@ footer .note{max-width:680px;line-height:1.9.}
 (function () {
   'use strict';
   
-  // --- Particle System (initialized in init) ---
-  let particleCanvas = null;
-  let pctx = null;
+  // --- Particle System ---
+  const particleCanvas = document.getElementById('particleCanvas');
+  const pctx = particleCanvas.getContext('2d');
   let particles = [];
   let dpr = window.devicePixelRatio || 1;
-  let pctx = null;
-  
-  function initParticleCanvas() {
-    const canvas = document.getElementById('particleCanvas');
-    if (!canvas) return;
-    pctx = canvas.getContext('2d');
-    if (!pctx) return;
-    particleCanvas = canvas;
-    resizeParticleCanvas();
-    window.addEventListener('resize', resizeParticleCanvas);
-    animateParticles();
-  }
   
   function resizeParticleCanvas() {
-    if (!particleCanvas) return;
     particleCanvas.width = window.innerWidth * dpr;
     particleCanvas.height = window.innerHeight * dpr;
     particleCanvas.style.width = window.innerWidth + 'px';
     particleCanvas.style.height = window.innerHeight + 'px';
     pctx.scale(dpr, dpr);
   }
+  resizeParticleCanvas();
+  window.addEventListener('resize', resizeParticleCanvas);
   
   function spawnParticles(x, y, count, color) {
     for (let i = 0; i < count; i++) {
