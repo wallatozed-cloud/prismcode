@@ -378,7 +378,10 @@ kbd{font-family:var(--font-mono);font-size:10px;background:var(--abyss-elevated)
               <option value="129">129 × 129 — medium</option>
               <option value="161">161 × 161 — large</option>
               <option value="201">201 × 201 — huge</option>
-            </select>
+              <option value="301">301 × 301 — epic</option>
+              <option value="401">401 × 401 — colossal</option>
+              <option value="501">501 × 501 — maximum</option>
+              </select>
           </div>
           <div class="field">
             <label class="lbl" for="palette">Density</label>
@@ -673,11 +676,11 @@ function decryptBlob(blob, password) {
 }
 
 /* ---------- Plaintext envelope ---------- */
-function makePlaintext(kind, name, data) {
+function makePlaintext(kind, name, data, deflated) {
   var nb = new TextEncoder().encode(name || 'file');
   var out = new Uint8Array(6 + nb.length + data.length);
   out[0] = 0x50; out[1] = 0x46; out[2] = 1;                 /* 'P','F',v1 */
-  out[3] = kind === 'text' ? 0 : 1;
+  out[3] = (kind === 'text' ? 0 : 1) | (deflated ? 2 : 0);
   out[4] = nb.length & 0xFF; out[5] = (nb.length >> 8) & 0xFF;
   out.set(nb, 6); out.set(data, 6 + nb.length);
   return out;
@@ -686,14 +689,23 @@ function parsePlaintext(buf) {
   if (buf.length < 6 || buf[0] !== 0x50 || buf[1] !== 0x46) throw new Error('Bad payload header');
   var nl = buf[4] | (buf[5] << 8);
   return {
-    kind: buf[3] === 0 ? 'text' : 'file',
+    kind: (buf[3] & 1) === 0 ? 'text' : 'file',
+    deflated: !!(buf[3] & 2),
     name: new TextDecoder().decode(buf.slice(6, 6 + nl)),
     data: buf.slice(6 + nl)
   };
 }
 
+/* ---------- Deflate helpers (fit bigger payloads on a plate) ---------- */
+function _streamThrough(u8, Ctor) {
+  var stream = new Blob([u8]).stream().pipeThrough(new Ctor('deflate'));
+  return new Response(stream).arrayBuffer().then(function (b) { return new Uint8Array(b); });
+}
+function deflateBytes(u8) { return _streamThrough(u8, CompressionStream); }
+function inflateBytes(u8) { return _streamThrough(u8, DecompressionStream); }
+
 /* ---------- Grid geometry ---------- */
-var SIZES = [97, 129, 161, 201];
+var SIZES = [97, 129, 161, 201, 301, 401, 501];
 var BOX = 9; /* corner marker footprint (modules) */
 function isReserved(N, r, c) {
   var inR = r < BOX, inB = r >= N - BOX, inL = c < BOX, inRt = c >= N - BOX;
@@ -1096,6 +1108,7 @@ function selfTest() {
 window.PrismCore = {
   encryptBlob: encryptBlob, decryptBlob: decryptBlob,
   makePlaintext: makePlaintext, parsePlaintext: parsePlaintext,
+  deflateBytes: deflateBytes, inflateBytes: inflateBytes,
   buildStream: buildStream, parseStream: parseStream,
   streamToGrid: streamToGrid, gridToStream: gridToStream,
   renderPlate: renderPlate, decodeImageData: decodeImageData,
@@ -1378,27 +1391,43 @@ function dataURItoBytes(uri) {
 function prepareFile(file, capBytes) {
   return file.arrayBuffer().then(function (buf) {
     var data = new Uint8Array(buf);
-    if (data.length <= capBytes || !/^image\//.test(file.type)) return { name: file.name, data: data, note: '' };
+    if (data.length <= capBytes || !/^image\//.test(file.type)) return { name: file.name, data: data, note: '', type: file.type };
     return new Promise(function (resolve, reject) {
       var img = new Image();
       img.onload = function () {
         var scale = 1, quality = 0.85;
         (function attempt() {
+          var w = Math.max(1, Math.round(img.width * scale));
+          var h = Math.max(1, Math.round(img.height * scale));
           var cv = document.createElement('canvas');
-          cv.width = Math.max(1, Math.round(img.width * scale));
-          cv.height = Math.max(1, Math.round(img.height * scale));
-          cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+          cv.width = w; cv.height = h;
+          cv.getContext('2d').drawImage(img, 0, 0, w, h);
           var out = dataURItoBytes(cv.toDataURL('image/jpeg', quality));
-          if (out.length <= capBytes) { resolve({ name: file.name.replace(/\.\w+$/, '') + '.jpg', data: out, note: 'compressed to fit' }); return; }
-          if (quality > 0.45) { quality -= 0.13; attempt(); return; }
-          if (scale > 0.25) { scale *= 0.7; quality = 0.85; attempt(); return; }
-          reject(new Error('File too large even after compression (' + fmtSize(capBytes) + ' max)'));
+          if (out.length <= capBytes) {
+            resolve({ name: file.name.replace(/\.\w+$/, '') + '.jpg', data: out, type: 'image/jpeg', note: 'resized to ' + w + '×' + h + ' to fit' });
+            return;
+          }
+          if (quality > 0.3) { quality = Math.max(0.3, quality - 0.15); attempt(); return; }
+          if (Math.min(w, h) > 48) { scale *= 0.7; quality = 0.85; attempt(); return; }
+          reject(new Error('Image too complex to fit this grid — set Grid size to Auto for maximum capacity.'));
         })();
       };
       img.onerror = function () { reject(new Error('Could not read image')); };
       img.src = URL.createObjectURL(file);
     });
   });
+}
+/* smart: deflate any non-image payload when it actually shrinks it */
+function maybeCompress(p) {
+  if (/^image\//.test(p.type || '') || typeof CompressionStream === 'undefined' || p.data.length < 512) {
+    return Promise.resolve(p);
+  }
+  return C.deflateBytes(p.data).then(function (z) {
+    if (z.length < p.data.length * 0.92) {
+      return { name: p.name, data: z, type: p.type, deflated: true, note: (p.note ? p.note + ' · ' : '') + 'packed ' + fmtSize(p.data.length) + ' → ' + fmtSize(z.length) };
+    }
+    return p;
+  }, function () { return p; });
 }
 
 /* ---------- ENCODE ---------- */
@@ -1410,7 +1439,7 @@ function generate() {
 
   function withPayload(p) {
     status('Encrypting with AES-256-GCM…', 'working');
-    var plain = C.makePlaintext(currentMode === 'text' ? 'text' : 'file', p.name, p.data);
+    var plain = C.makePlaintext(currentMode === 'text' ? 'text' : 'file', p.name, p.data, p.deflated);
     return C.encryptBlob(plain, password).then(function (blob) {
       var N = sel || C.pickSize(blob.length, bpc);
       /* smart: auto-escalate to 8 colours when it would make the payload fit */
@@ -1423,7 +1452,7 @@ function generate() {
           updateCapacity();
         }
       }
-      if (!N) throw new Error('Payload too large — the biggest plate holds ~' + fmtSize(C.capacityFor(201, 3, p.name.length)) + '.');
+      if (!N) throw new Error('Payload too large — the biggest plate holds ~' + fmtSize(C.capacityFor(C.SIZES[C.SIZES.length - 1], 3, p.name.length)) + '.');
       status('Building error-corrected plate…', 'working');
       var stream;
       try { stream = C.buildStream(blob, bpc, N); }
@@ -1452,12 +1481,12 @@ function generate() {
   if (currentMode === 'text') {
     var txt = $('message').value;
     if (!txt) { fail(new Error('Type a message first.')); return; }
-    work = Promise.resolve({ name: 'message.txt', data: new TextEncoder().encode(txt) });
+    work = maybeCompress({ name: 'message.txt', data: new TextEncoder().encode(txt), type: 'text/plain' });
   } else {
     if (!currentFile) { fail(new Error('Choose a file first.')); return; }
     var capN = sel || C.SIZES[C.SIZES.length - 1];
     var capBpc = (+$('palette').value === 2) ? 3 : +$('palette').value; /* smart: compress against best case */
-    work = prepareFile(currentFile, C.capacityFor(capN, capBpc, nameLen()));
+    work = prepareFile(currentFile, C.capacityFor(capN, capBpc, nameLen())).then(maybeCompress);
   }
   work.then(withPayload).catch(function (e) { detail(''); fail(e); });
 }
@@ -1515,7 +1544,7 @@ function doDecode() {
   var img = new Image();
   img.onload = function () {
     try {
-      var MAX = 1600, scale = Math.min(1, MAX / Math.max(img.width, img.height));
+      var MAX = 2048, scale = Math.min(1, MAX / Math.max(img.width, img.height));
       var cv = document.createElement('canvas');
       cv.width = Math.round(img.width * scale); cv.height = Math.round(img.height * scale);
       var ctx = cv.getContext('2d', { willReadFrequently: true });
@@ -1526,28 +1555,36 @@ function doDecode() {
       status('Decrypting…', 'working');
       C.decryptBlob(out.blob, $('decodePassword').value).then(function (plain) {
         var r = C.parsePlaintext(plain);
-        $('resultWrap').hidden = false;
-        if (r.kind === 'text') {
-          $('resultText').value = new TextDecoder().decode(r.data);
-          $('textResult').hidden = false; $('fileResult').hidden = true;
+        var show = function (data) {
+          $('resultWrap').hidden = false;
+          if (r.kind === 'text') {
+            $('resultText').value = new TextDecoder().decode(data);
+            $('textResult').hidden = false; $('fileResult').hidden = true;
+          } else {
+            var blob = new Blob([data], { type: 'application/octet-stream' });
+            var link = $('fileLink');
+            if (link.href) URL.revokeObjectURL(link.href);
+            link.href = URL.createObjectURL(blob);
+            link.download = r.name || 'decoded-file.bin';
+            link.textContent = 'Download ' + (r.name || 'decoded-file.bin') + ' (' + fmtSize(data.length) + ')';
+            $('fileMeta').textContent = 'Recovered a file payload from a ' + out.N + '×' + out.N + ' plate.';
+            $('textResult').hidden = true; $('fileResult').hidden = false;
+          }
+          status('Recovered — ' + out.N + '×' + out.N + ' plate' + (out.blocksCorrected ? ', ' + out.blocksCorrected + ' block(s) repaired' : '') + '.', 'ok');
+          toast('Plate decoded successfully', 'success');
+          playDecode(); haptic(HAP.success);
+          var rw = $('resultWrap').getBoundingClientRect();
+          burst(rw.left + rw.width / 2, Math.min(innerHeight - 40, Math.max(80, rw.top + 40)), 30);
+          if (!REDUCED) {
+            $('resultWrap').style.animation = 'none'; void $('resultWrap').offsetWidth;
+            $('resultWrap').style.animation = 'slide-up-reveal 600ms cubic-bezier(0.16,1,0.3,1) forwards';
+          }
+        };
+        if (r.deflated) {
+          status('Decompressing…', 'working');
+          C.inflateBytes(r.data).then(show).catch(function () { fail(new Error('Could not decompress the payload')); });
         } else {
-          var blob = new Blob([r.data], { type: 'application/octet-stream' });
-          var link = $('fileLink');
-          if (link.href) URL.revokeObjectURL(link.href);
-          link.href = URL.createObjectURL(blob);
-          link.download = r.name || 'decoded-file.bin';
-          link.textContent = 'Download ' + (r.name || 'decoded-file.bin') + ' (' + fmtSize(r.data.length) + ')';
-          $('fileMeta').textContent = 'Recovered a file payload from a ' + out.N + '×' + out.N + ' plate.';
-          $('textResult').hidden = true; $('fileResult').hidden = false;
-        }
-        status('Recovered — ' + out.N + '×' + out.N + ' plate' + (out.blocksCorrected ? ', ' + out.blocksCorrected + ' block(s) repaired' : '') + '.', 'ok');
-        toast('Plate decoded successfully', 'success');
-        playDecode(); haptic(HAP.success);
-        var rw = $('resultWrap').getBoundingClientRect();
-        burst(rw.left + rw.width / 2, Math.min(innerHeight - 40, Math.max(80, rw.top + 40)), 30);
-        if (!REDUCED) {
-          $('resultWrap').style.animation = 'none'; void $('resultWrap').offsetWidth;
-          $('resultWrap').style.animation = 'slide-up-reveal 600ms cubic-bezier(0.16,1,0.3,1) forwards';
+          show(r.data);
         }
       }).catch(fail);
     } catch (e) { fail(e); }

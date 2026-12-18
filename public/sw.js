@@ -1,4 +1,4 @@
-const CACHE_NAME = 'plugnplay-code-v3';
+const CACHE_NAME = 'plugnplay-code-v4';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
