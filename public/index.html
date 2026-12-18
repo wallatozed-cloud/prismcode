@@ -390,6 +390,13 @@ kbd{font-family:var(--font-mono);font-size:10px;background:var(--abyss-elevated)
               <option value="3">8 colours — denser</option>
             </select>
           </div>
+          <div class="field">
+            <label class="lbl" for="plates">Plates</label>
+            <select id="plates">
+              <option value="1" selected>One plate — shrink to fit</option>
+              <option value="0">Auto — split up to 5 MB</option>
+            </select>
+          </div>
         </div>
         <div class="cap">
           <div class="cap-labels"><span class="used" id="capUsed">0 B</span><span id="capMax">0 B</span></div>
@@ -1363,27 +1370,36 @@ function payloadSize() {
 function nameLen() { return currentMode === 'file' && currentFile ? Math.min(60, currentFile.name.length) : 11; }
 function updateCapacity() {
   var bpc = +$('palette').value, sel = +$('size').value, used = payloadSize();
+  var onePlate = $('plates').value === '1';
+  var isImg = currentMode === 'file' && currentFile && /^image\//.test(currentFile.type);
+  var bigN = C.SIZES[C.SIZES.length - 1];
   var cap, single;
-  if (sel === 0) {
+  if (onePlate) {
+    /* best single-plate case: auto-escalates to 8 colours */
+    single = cap = C.capacityFor(sel || bigN, 3, nameLen());
+  } else if (sel === 0) {
     var blobLen = used + 16 + 12 + 16 + 6 + nameLen();
     var N = C.pickSize(blobLen, bpc);
-    single = C.capacityFor(C.SIZES[C.SIZES.length - 1], bpc, nameLen());
+    single = C.capacityFor(bigN, bpc, nameLen());
     cap = N ? C.capacityFor(N, bpc, nameLen()) : Math.min(MAX_PAYLOAD, MAX_PARTS * single);
   } else {
     single = C.capacityFor(sel, bpc, nameLen());
     cap = used > single ? Math.min(MAX_PAYLOAD, MAX_PARTS * single) : single;
   }
+  var over = used > cap && !(onePlate && isImg); /* images always shrink to fit one plate */
   $('capUsed').textContent = fmtSize(used);
   $('capMax').textContent = fmtSize(cap);
   var pct = cap ? Math.min(100, used / cap * 100) : 0;
   $('capBar').style.width = pct + '%';
-  $('capBar').classList.toggle('over', used > cap);
+  $('capBar').classList.toggle('over', over);
   /* smart hints */
-  $('capHint').textContent = (used > cap) ? 'The limit is 5 MB of payload'
-    : (used > single ? 'Will split across ' + Math.min(MAX_PARTS, Math.ceil((used + 50 + nameLen()) / Math.max(1, single))) + ' plates'
-    : (used > C.capacityFor(sel || C.SIZES[0], bpc, nameLen()) && bpc === 2 ? 'Tip: 8 colours roughly doubles capacity' : ''));
+  $('capHint').textContent =
+    over ? (onePlate ? 'Too big for one plate even packed — switch Plates to Auto' : 'The limit is 5 MB of payload')
+    : (onePlate && isImg && used > cap ? 'Will auto-resize to fit one plate'
+    : (!onePlate && used > single ? 'Will split across ' + Math.min(MAX_PARTS, Math.ceil((used + 50 + nameLen()) / Math.max(1, single))) + ' plates'
+    : (used > C.capacityFor(sel || C.SIZES[0], bpc, nameLen()) && bpc === 2 ? 'Tip: 8 colours roughly doubles capacity' : '')));
 }
-['message', 'size', 'palette'].forEach(function (id) {
+['message', 'size', 'palette', 'plates'].forEach(function (id) {
   $(id).addEventListener('input', updateCapacity);
   $(id).addEventListener('change', updateCapacity);
 });
@@ -1442,6 +1458,7 @@ function generate() {
   if (password.length < 6) { fail(new Error('Use a password of at least 6 characters.')); return; }
 
   var bpc = +$('palette').value, sel = +$('size').value;
+  var onePlate = $('plates').value === '1';
 
   function withPayload(p) {
     status('Encrypting with AES-256-GCM…', 'working');
@@ -1485,6 +1502,7 @@ function generate() {
         return;
       }
       /* ---------- multi-plate (up to 5 MB across 64 plates) ---------- */
+      if (onePlate) throw new Error('Does not fit on one plate even after packing — switch Plates to Auto to split it across plates.');
       if (blob.length > MAX_PAYLOAD + 64) throw new Error('Payload too large — the limit is 5 MB.');
       if (bpc === 2) {
         bpc = 3; $('palette').value = '3';
@@ -1540,7 +1558,7 @@ function generate() {
     work = maybeCompress({ name: 'message.txt', data: new TextEncoder().encode(txt), type: 'text/plain' });
   } else {
     if (!currentFile) { fail(new Error('Choose a file first.')); return; }
-    work = prepareFile(currentFile, MAX_PAYLOAD).then(maybeCompress);
+    work = prepareFile(currentFile, onePlate ? C.capacityFor(sel || C.SIZES[C.SIZES.length - 1], 3, nameLen()) : MAX_PAYLOAD).then(maybeCompress);
   }
   work.then(withPayload).catch(function (e) { detail(''); fail(e); });
 }
